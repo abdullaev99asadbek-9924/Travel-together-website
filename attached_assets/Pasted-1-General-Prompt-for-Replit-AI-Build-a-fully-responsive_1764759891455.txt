@@ -1,0 +1,61 @@
+1️⃣ General Prompt for Replit AI
+Build a fully responsive travel agency website using React and Tailwind CSS. 
+Website structure should be inspired by Minzifa Travel, but unique. 
+Use the following color scheme:
+- Dark Grey Blue (#303e59) for headers, navbar, and footers
+- Azure (#37a8c4) for buttons, links, and highlights
+- Light Azure (#cddfeb) as the main page background
+
+Website should include:
+- Sticky navbar with links: Home, Destinations, Tours, About, B2B Partners, Blog, Contact
+- Homepage hero section with large background image, headline, subheadline, and CTA buttons
+- Popular Destinations grid (6 cards) with image, title, short description, and "View Tours" button
+- Featured Tours carousel (4–6 tours) with image, title, duration, price
+- "Why Choose Us" section with 3–4 icons and short descriptions
+- Customer Testimonials slider
+- Floating Trip Inquiry Modal (auto-popup) after visitor scrolls 20–30 seconds
+- Modal form fields: Name, Email, Phone, Preferred Destinations (multi-select), Travel Dates, Number of People, Budget Range, Accommodation Level, Custom Message, Submit button
+- About Us page with company history, mission, and team
+- B2B Partners page with partnership info and form
+- Tours page with search/filter bar and grid layout
+- Destination detail pages
+- Blog page with article cards
+- Contact page with map placeholder and contact form
+- Footer with company info and quick links
+
+Use **Tailwind CSS classes** for styling. Components must be reusable (DestinationCard, TourCard, TestimonialCard, ModalForm). Add smooth animations using Framer Motion. Include dummy JSON data for tours and destinations for testing. Background of pages is Light Azure (#cddfeb). Buttons and interactive elements use Azure (#37a8c4). Text and headings use Dark Grey Blue (#303e59).
+
+Make the code modular and structured, ready to run in React/Next.js environment.
+2️⃣ Component Breakdown for AI Prompts
+You can feed Replit AI separate prompts for each component:
+a) Navbar
+Create a sticky responsive navbar using Tailwind CSS with links: Home, Destinations, Tours, About, B2B Partners, Blog, Contact. 
+Use Dark Grey Blue (#303e59) background. 
+Highlight hovered links with Azure (#37a8c4). 
+Include a mobile hamburger menu.
+b) Hero Section
+Create a full-width hero section with background image, headline, subheadline, and two CTA buttons ("Explore Tours", "Contact Us"). 
+Use Light Azure (#cddfeb) overlay behind text for readability. 
+Headings in Dark Grey Blue (#303e59), buttons in Azure (#37a8c4) with hover effect.
+c) DestinationCard
+Create a responsive DestinationCard component: image, destination name, short description, and "View Tours" button. 
+Card should have soft shadow, rounded corners, and hover effect that slightly lifts the card. 
+Primary color Dark Grey Blue (#303e59) for text, button in Azure (#37a8c4).
+d) TourCard
+Create a TourCard component: image, tour name, duration, price. 
+Hover effect: lift and shadow. 
+Text Dark Grey Blue (#303e59), price highlighted in Azure (#37a8c4).
+e) Testimonials
+Create a testimonial slider component with customer image, name, and comment. 
+Background card in Light Azure (#cddfeb), text Dark Grey Blue (#303e59), slide animation smooth.
+f) Trip Inquiry Modal
+Create a floating modal that auto-opens after user scrolls 20–30 seconds. 
+Form fields: Name, Email, Phone, Preferred Destinations (multi-select), Travel Dates, Number of People, Budget, Accommodation Level, Custom Message, Submit button. 
+Modal background white with shadow, text Dark Grey Blue (#303e59), buttons Azure (#37a8c4). 
+Modal can be closed and reopened.
+g) Footer
+Create footer with Dark Grey Blue (#303e59) background, Light Azure (#cddfeb) links, and Azure (#37a8c4) highlights. Include company info, quick links, social icons.
+3️⃣ Data Prompts (JSON for AI)
+Generate dummy JSON data for 6 destinations and 6 tours. 
+Include fields: id, name, image URL, short description, duration, price, key attractions.
+do i need to ask replits build option ot for just design
