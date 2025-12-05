@@ -9,6 +9,7 @@ import shahiZindaImage from '@assets/Screenshot_2025-11-21_at_17.23.07_176494154
 import kokandImage from '@assets/Screenshot_2025-11-19_at_17.24.54_1764941586401.png';
 import ferganaValleyImage from '@assets/generated_images/fergana_valley_destination.png';
 import chimganImage from '@assets/generated_images/chimgan_mountains_destination.png';
+import darwazeImage from '@assets/generated_images/darvaza_gas_crater_turkmenistan.png';
 
 import testimonial1 from '@assets/stock_images/professional_woman_p_b30e7e36.jpg';
 import testimonial2 from '@assets/stock_images/professional_man_por_72f2f550.jpg';
@@ -121,7 +122,7 @@ export const destinations: Destination[] = [
   {
     id: '7',
     name: 'Darwaze (Turkmenistan)',
-    image: aralSeaImage,
+    image: darwazeImage,
     description: 'The famous "Door to Hell" - a natural gas crater that has been burning since 1971, creating an otherworldly spectacle in the desert.',
     attractions: ['Gates of Hell Crater', 'Desert Camping', 'Stargazing', 'Nomadic Experience']
   },
