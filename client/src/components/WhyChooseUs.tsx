@@ -1,13 +1,13 @@
-import { Users, Settings, Award, Headphones } from 'lucide-react';
+import { Building2, Network, MessageCircle, Leaf, LucideIcon } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
-import { whyChooseUs } from '@/data/mockData';
+import { whyChooseUs, companyInfo } from '@/data/mockData';
 import { motion } from 'framer-motion';
 
-const iconMap: Record<string, typeof Users> = {
-  Users,
-  Settings,
-  Award,
-  Headphones
+const iconMap: Record<string, LucideIcon> = {
+  Building2,
+  Network,
+  MessageCircle,
+  Leaf
 };
 
 export default function WhyChooseUs() {
@@ -16,7 +16,7 @@ export default function WhyChooseUs() {
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-12">
           <h2 className="font-serif text-3xl md:text-4xl font-bold text-foreground mb-4" data-testid="text-why-title">
-            Why Choose Silk Road Journeys
+            Why Travel With {companyInfo.name}
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto" data-testid="text-why-subtitle">
             We are dedicated to creating unforgettable travel experiences that go beyond the ordinary
@@ -25,7 +25,7 @@ export default function WhyChooseUs() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {whyChooseUs.map((item, index) => {
-            const Icon = iconMap[item.icon];
+            const Icon = iconMap[item.icon] || Building2;
             return (
               <motion.div
                 key={item.id}

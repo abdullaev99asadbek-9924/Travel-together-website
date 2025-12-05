@@ -1,5 +1,5 @@
 import { Button } from '@/components/ui/button';
-import { heroImage } from '@/data/mockData';
+import { heroImage, companyInfo } from '@/data/mockData';
 import { motion } from 'framer-motion';
 import { Link } from 'wouter';
 
@@ -25,44 +25,44 @@ export default function HeroSection({ onInquiryClick }: HeroSectionProps) {
           className="max-w-2xl"
         >
           <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6" data-testid="text-hero-title">
-            Discover the Magic of the Silk Road
+            {companyInfo.tagline}
           </h1>
           <p className="text-lg md:text-xl text-white/90 mb-8 leading-relaxed" data-testid="text-hero-subtitle">
-            Journey through ancient cities, breathtaking landscapes, and timeless traditions. Let us guide you through the wonders of Uzbekistan and Central Asia.
+            {companyInfo.description}
           </p>
           <div className="flex flex-wrap gap-4">
-            <Link href="/tours">
-              <Button size="lg" data-testid="button-explore-tours">
-                Explore Tours
-              </Button>
-            </Link>
             <Button
               size="lg"
-              variant="outline"
-              className="bg-white/10 backdrop-blur-sm border-white/30 text-white hover:bg-white/20"
-              onClick={() => {
-                console.log('Contact clicked');
-                onInquiryClick?.();
-              }}
-              data-testid="button-contact-hero"
+              onClick={() => onInquiryClick?.()}
+              data-testid="button-plan-trip"
             >
-              Contact Us
+              Plan My Trip
             </Button>
+            <Link href="/tours">
+              <Button
+                size="lg"
+                variant="outline"
+                className="bg-white/10 backdrop-blur-sm border-white/30 text-white hover:bg-white/20"
+                data-testid="button-view-tours"
+              >
+                View All Tours
+              </Button>
+            </Link>
           </div>
 
           <div className="flex items-center gap-8 mt-12">
             <div className="text-center">
-              <div className="text-3xl font-bold text-white" data-testid="stat-tours">50+</div>
+              <div className="text-3xl font-bold text-white" data-testid="stat-tours">{companyInfo.stats.uniqueTours}</div>
               <div className="text-white/70 text-sm">Unique Tours</div>
             </div>
             <div className="w-px h-12 bg-white/30" />
             <div className="text-center">
-              <div className="text-3xl font-bold text-white" data-testid="stat-travelers">5000+</div>
+              <div className="text-3xl font-bold text-white" data-testid="stat-travelers">{companyInfo.stats.happyTravelers}</div>
               <div className="text-white/70 text-sm">Happy Travelers</div>
             </div>
             <div className="w-px h-12 bg-white/30" />
             <div className="text-center">
-              <div className="text-3xl font-bold text-white" data-testid="stat-rating">4.9</div>
+              <div className="text-3xl font-bold text-white" data-testid="stat-rating">{companyInfo.stats.averageRating}</div>
               <div className="text-white/70 text-sm">Average Rating</div>
             </div>
           </div>

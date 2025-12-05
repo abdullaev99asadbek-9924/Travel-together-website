@@ -1,6 +1,7 @@
 import { Link } from 'wouter';
-import { Compass, Mail, Phone, MapPin } from 'lucide-react';
+import { Mail, Phone, MapPin } from 'lucide-react';
 import { SiFacebook, SiInstagram, SiYoutube, SiX } from 'react-icons/si';
+import { logoImage, companyInfo } from '@/data/mockData';
 
 export default function Footer() {
   return (
@@ -9,8 +10,11 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           <div>
             <Link href="/" className="flex items-center gap-2 mb-4" data-testid="link-footer-logo">
-              <Compass className="h-8 w-8 text-primary" />
-              <span className="font-serif text-xl font-bold">Silk Road Journeys</span>
+              <img 
+                src={logoImage} 
+                alt="Travel Together" 
+                className="h-12 w-auto object-contain"
+              />
             </Link>
             <p className="text-sidebar-foreground/70 text-sm leading-relaxed">
               Your trusted partner for authentic Central Asian adventures. Discover the magic of the ancient Silk Road with our expert-guided tours.
@@ -67,7 +71,7 @@ export default function Footer() {
           <div>
             <h3 className="font-semibold text-lg mb-4">Popular Destinations</h3>
             <ul className="space-y-2">
-              {['Samarkand', 'Bukhara', 'Khiva', 'Tashkent', 'Chimgan Mountains', 'Fergana Valley'].map((item) => (
+              {['Samarkand', 'Bukhara', 'Khiva', 'Tashkent', 'Fergana Valley', 'Aral Sea'].map((item) => (
                 <li key={item}>
                   <Link
                     href="/destinations"
@@ -87,27 +91,27 @@ export default function Footer() {
               <li className="flex items-start gap-3">
                 <MapPin className="h-5 w-5 text-primary shrink-0 mt-0.5" />
                 <span className="text-sidebar-foreground/70 text-sm">
-                  123 Silk Road Avenue<br />Tashkent, Uzbekistan
+                  {companyInfo.contact.address}
                 </span>
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="h-5 w-5 text-primary shrink-0" />
                 <a
-                  href="tel:+998901234567"
+                  href={`tel:${companyInfo.contact.phone}`}
                   className="text-sidebar-foreground/70 hover:text-primary transition-colors text-sm"
                   data-testid="link-phone"
                 >
-                  +998 90 123 45 67
+                  {companyInfo.contact.phone}
                 </a>
               </li>
               <li className="flex items-center gap-3">
                 <Mail className="h-5 w-5 text-primary shrink-0" />
                 <a
-                  href="mailto:info@silkroadjourneys.com"
+                  href={`mailto:${companyInfo.contact.email}`}
                   className="text-sidebar-foreground/70 hover:text-primary transition-colors text-sm"
                   data-testid="link-email"
                 >
-                  info@silkroadjourneys.com
+                  {companyInfo.contact.email}
                 </a>
               </li>
             </ul>
@@ -116,7 +120,7 @@ export default function Footer() {
 
         <div className="border-t border-sidebar-border mt-10 pt-6 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-sidebar-foreground/60 text-sm">
-            2024 Silk Road Journeys. All rights reserved.
+            2024 {companyInfo.name}. All rights reserved.
           </p>
           <div className="flex gap-6">
             <Link href="#" className="text-sidebar-foreground/60 hover:text-primary text-sm transition-colors" data-testid="link-privacy">
@@ -124,6 +128,9 @@ export default function Footer() {
             </Link>
             <Link href="#" className="text-sidebar-foreground/60 hover:text-primary text-sm transition-colors" data-testid="link-terms">
               Terms of Service
+            </Link>
+            <Link href="#" className="text-sidebar-foreground/60 hover:text-primary text-sm transition-colors" data-testid="link-sustainability">
+              Sustainability
             </Link>
           </div>
         </div>

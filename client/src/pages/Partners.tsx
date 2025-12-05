@@ -3,6 +3,7 @@ import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import B2BPartnerForm from '@/components/B2BPartnerForm';
 import TripInquiryModal from '@/components/TripInquiryModal';
+import WhatsAppButton from '@/components/WhatsAppButton';
 import { heroImage } from '@/data/mockData';
 import { motion } from 'framer-motion';
 
@@ -41,6 +42,7 @@ export default function Partners() {
       </main>
 
       <Footer />
+      <WhatsAppButton />
       <TripInquiryModal open={modalOpen} onOpenChange={setModalOpen} />
     </div>
   );

@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'wouter';
-import { Menu, X, Compass } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { navLinks } from '@/data/mockData';
+import { navLinks, logoImage } from '@/data/mockData';
 import { motion, AnimatePresence } from 'framer-motion';
 
 interface NavbarProps {
@@ -18,8 +18,11 @@ export default function Navbar({ onInquiryClick }: NavbarProps) {
       <div className="max-w-7xl mx-auto px-4">
         <div className="flex items-center justify-between h-16">
           <Link href="/" className="flex items-center gap-2" data-testid="link-logo">
-            <Compass className="h-8 w-8 text-primary" />
-            <span className="font-serif text-xl font-bold">Silk Road Journeys</span>
+            <img 
+              src={logoImage} 
+              alt="Travel Together" 
+              className="h-12 w-auto object-contain"
+            />
           </Link>
 
           <div className="hidden lg:flex items-center gap-1">
@@ -42,7 +45,6 @@ export default function Navbar({ onInquiryClick }: NavbarProps) {
           <div className="hidden lg:flex items-center gap-3">
             <Button
               onClick={() => {
-                console.log('Inquiry clicked');
                 onInquiryClick?.();
               }}
               data-testid="button-inquiry-nav"

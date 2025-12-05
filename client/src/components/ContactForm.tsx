@@ -7,6 +7,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Send, Mail, Phone, MapPin, Clock } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { companyInfo } from '@/data/mockData';
 
 export default function ContactForm() {
   const { toast } = useToast();
@@ -22,7 +23,7 @@ export default function ContactForm() {
     console.log('Contact form submitted:', formData);
     toast({
       title: 'Message Sent!',
-      description: 'Thank you for contacting us. We will respond within 24 hours.',
+      description: `Thank you for contacting ${companyInfo.name}. We will respond within 24 hours.`,
     });
     setFormData({ name: '', email: '', subject: '', message: '' });
   };
@@ -115,7 +116,7 @@ export default function ContactForm() {
                 </div>
                 <div>
                   <h4 className="font-medium text-foreground">Address</h4>
-                  <p className="text-muted-foreground text-sm">123 Silk Road Avenue<br />Tashkent, Uzbekistan 100000</p>
+                  <p className="text-muted-foreground text-sm">{companyInfo.contact.address}</p>
                 </div>
               </div>
               <div className="flex items-start gap-4">
@@ -124,7 +125,7 @@ export default function ContactForm() {
                 </div>
                 <div>
                   <h4 className="font-medium text-foreground">Phone</h4>
-                  <p className="text-muted-foreground text-sm">+998 90 123 45 67</p>
+                  <p className="text-muted-foreground text-sm">{companyInfo.contact.phone}</p>
                 </div>
               </div>
               <div className="flex items-start gap-4">
@@ -133,7 +134,7 @@ export default function ContactForm() {
                 </div>
                 <div>
                   <h4 className="font-medium text-foreground">Email</h4>
-                  <p className="text-muted-foreground text-sm">info@silkroadjourneys.com</p>
+                  <p className="text-muted-foreground text-sm">{companyInfo.contact.email}</p>
                 </div>
               </div>
               <div className="flex items-start gap-4">
@@ -155,7 +156,7 @@ export default function ContactForm() {
               <div className="text-center">
                 <MapPin className="h-12 w-12 text-muted-foreground mx-auto mb-2" />
                 <p className="text-muted-foreground">Map Placeholder</p>
-                <p className="text-muted-foreground text-sm">Tashkent, Uzbekistan</p>
+                <p className="text-muted-foreground text-sm">{companyInfo.contact.address}</p>
               </div>
             </div>
           </CardContent>

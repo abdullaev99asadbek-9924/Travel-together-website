@@ -1,0 +1,98 @@
+Build a fully responsive, production-ready travel agency website using React, React Router, Tailwind CSS, and Framer Motion, focused on Uzbekistan travel destinations. The website should be modern, clean, and professional, optimized for SEO, accessibility, and mobile devices.
+
+Color Palette:
+- Dark Grey Blue (#303e59): navbar, headings, footer, key text
+- Azure (#37a8c4): buttons, highlights, hover effects
+- Light Azure (#cddfeb): main page background
+- White (#ffffff): content areas
+
+Project Structure:
+/components → reusable components (Hero, DestinationCard, TourCard, ModalForm, Navbar, Footer, Sliders)
+/pages → Home, Destinations, DestinationDetail, Tours, TourDetail, About, B2B, Blog, Contact, Legal
+/data → destinations.js, tours.js, blogPosts.js
+/assets → images, icons, logos
+/utils → helper functions (scroll detection, form validation)
+
+Global Features:
+- Sticky navbar with links: Home, Destinations, Tours, About, B2B Partners, Blog, Contact
+- Floating WhatsApp chat button (bottom-right) linking to wa.me with pre-filled text
+- Floating B2C Trip Inquiry Modal that auto-opens after 25–35 seconds or 35% scroll
+- Smooth animations using Framer Motion (hero, cards, modal, section reveals)
+- Fully responsive (mobile, tablet, desktop)
+- SEO-friendly and accessible (alt text, semantic HTML, focus states, aria labels)
+- Lazy loading for images
+
+Homepage Sections:
+1) Hero Section
+- Headline: “Tailor-Made Journeys Across Uzbekistan & the Silk Road”
+- Subheadline: “We design reliable, customized itineraries for private travelers, groups, and MICE delegations.”
+- Two CTA buttons: “Plan My Trip” (primary), “View All Tours” (secondary)
+
+2) Popular Destinations
+- Title: “Discover Uzbekistan’s Iconic Cities & Regions”
+- Grid of 6 DestinationCard components: Fergana Valley, Samarkand, Bukhara, Khiva, Tashkent, Shahrisabz
+- Cards: image, title, short description, “View Tours” button, subtle hover lift
+
+3) Featured Tours
+- Grid or carousel of 4–6 TourCard components
+- Tags: Private, Group, MICE; duration; price
+
+4) Why Travel With Us
+- 3–4 feature blocks: Specialized in MICE, Reliable Local Network, Fast Communication, Sustainable Travel Mindset
+
+5) Experience & Numbers
+- Horizontal stats strip: years of experience, travelers served, MICE groups, positive feedback
+
+6) Sustainability
+- Short paragraph on responsible travel (Travelife principles)
+- Button linking to Sustainability page
+
+7) Testimonials & Google Reviews
+- Slider of TestimonialCard components
+- Google Reviews block
+
+8) Blog Preview
+- 3 BlogCard components with title, date, short summary, “Read More” button
+
+9) Final CTA
+- Headline: “Ready to Start Planning Your Trip?”
+- Opens Trip Inquiry Modal
+
+10) Footer
+- 4 columns:
+  1. Company Info & Social Icons
+  2. Quick Links (Home, Destinations, Tours, About, Blog, Contact)
+  3. B2B Services
+  4. Legal (bottom-right): Terms & Conditions, Privacy Policy, Sustainability Policy
+- Dark Grey Blue background, Light Azure text, hover Azure
+
+B2C Trip Inquiry Modal:
+- Fields: Full Name, Email, WhatsApp Number, Travel Dates, Number of Travelers, Preferred Destinations, Budget, Accommodation Level, Trip Type, Message
+- Submit logs data to console + thank-you message
+- Responsive, animated, reusable component
+
+WhatsApp Chat Button:
+- Fixed bottom-right, Azure background, hover scale animation
+- Opens link: https://wa.me/<PHONE>?text=Hello,+I+would+like+to+plan+my+trip+to+Uzbekistan
+
+Additional Pages:
+- Destinations & DestinationDetail
+- Tours & TourDetail
+- About Us
+- B2B Partners & Inquiry Form
+- Blog & BlogDetail
+- Contact (form + WhatsApp + map)
+- Legal Pages: Terms, Privacy, Sustainability
+
+Data:
+- /data/destinations.js → 6+ Uzbekistan destinations (Fergana Valley, Samarkand, Bukhara, Khiva, Tashkent, Shahrisabz)
+- /data/tours.js → 6+ Uzbekistan tours
+- Fields: id, slug, name, image, shortDescription, highlights, duration, price, type, destinationId, itinerary
+
+Professional Enhancements:
+- Fully responsive, mobile-first
+- Lazy loading images
+- Smooth scroll & reveal animations
+- Clean, reusable components
+- SEO & accessibility best practices
+- Ready for future expansion to other Central Asia countries

@@ -3,6 +3,7 @@ import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import BlogCard from '@/components/BlogCard';
 import TripInquiryModal from '@/components/TripInquiryModal';
+import WhatsAppButton from '@/components/WhatsAppButton';
 import { blogPosts } from '@/data/mockData';
 import { motion } from 'framer-motion';
 
@@ -38,6 +39,7 @@ export default function Blog() {
       </main>
 
       <Footer />
+      <WhatsAppButton />
       <TripInquiryModal open={modalOpen} onOpenChange={setModalOpen} />
     </div>
   );

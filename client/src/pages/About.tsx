@@ -2,11 +2,12 @@ import { useState } from 'react';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import TripInquiryModal from '@/components/TripInquiryModal';
+import WhatsAppButton from '@/components/WhatsAppButton';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 import { Target, Eye, Heart, MapPin, Users, Award, Clock } from 'lucide-react';
-import { heroImage } from '@/data/mockData';
+import { heroImage, companyInfo } from '@/data/mockData';
 import { motion } from 'framer-motion';
 
 import teamMember1 from '@assets/stock_images/professional_man_por_72f2f550.jpg';
@@ -16,7 +17,6 @@ import teamMember3 from '@assets/stock_images/professional_man_por_aa18cf74.jpg'
 export default function About() {
   const [modalOpen, setModalOpen] = useState(false);
 
-  // todo: remove mock functionality
   const team = [
     { name: 'Timur Karimov', role: 'Founder & CEO', image: teamMember1 },
     { name: 'Dilnoza Usmanova', role: 'Operations Director', image: teamMember2 },
@@ -24,9 +24,9 @@ export default function About() {
   ];
 
   const stats = [
-    { icon: Users, value: '5,000+', label: 'Happy Travelers' },
-    { icon: MapPin, value: '50+', label: 'Unique Tours' },
-    { icon: Award, value: '15+', label: 'Years Experience' },
+    { icon: Users, value: companyInfo.stats.happyTravelers, label: 'Happy Travelers' },
+    { icon: MapPin, value: `${companyInfo.stats.uniqueTours}`, label: 'Unique Tours' },
+    { icon: Award, value: `${companyInfo.stats.yearsExperience}+`, label: 'Years Experience' },
     { icon: Clock, value: '24/7', label: 'Support Available' }
   ];
 
@@ -48,10 +48,10 @@ export default function About() {
             transition={{ duration: 0.6 }}
           >
             <h1 className="font-serif text-4xl md:text-5xl font-bold text-white mb-4" data-testid="text-about-title">
-              About Silk Road Journeys
+              About {companyInfo.name}
             </h1>
             <p className="text-white/80 text-lg max-w-2xl mx-auto" data-testid="text-about-subtitle">
-              Your trusted partner for authentic Central Asian adventures since 2009
+              Your trusted partner for authentic Central Asian adventures since 2014
             </p>
           </motion.div>
         </div>
@@ -84,7 +84,7 @@ export default function About() {
             </h2>
             <div className="prose prose-lg text-muted-foreground space-y-4" data-testid="text-story-content">
               <p>
-                Founded in 2009, Silk Road Journeys began with a simple dream: to share the wonders of Uzbekistan and Central Asia with the world. What started as a small local tour company has grown into a trusted name in cultural travel.
+                Founded in 2014, {companyInfo.name} began with a simple dream: to share the wonders of Uzbekistan and Central Asia with the world. What started as a small local tour company has grown into a trusted name in cultural travel.
               </p>
               <p>
                 Our founders, passionate about their homeland's rich history, saw the untapped potential of the ancient Silk Road cities. They set out to create immersive travel experiences that go beyond typical tourism, offering authentic encounters with local traditions, cuisine, and people.
@@ -197,6 +197,7 @@ export default function About() {
       </main>
 
       <Footer />
+      <WhatsAppButton />
       <TripInquiryModal open={modalOpen} onOpenChange={setModalOpen} />
     </div>
   );

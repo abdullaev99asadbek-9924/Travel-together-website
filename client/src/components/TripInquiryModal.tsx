@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -8,10 +8,10 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Checkbox } from '@/components/ui/checkbox';
 import { Calendar } from '@/components/ui/calendar';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import { CalendarIcon, Send, X } from 'lucide-react';
+import { CalendarIcon, Send } from 'lucide-react';
 import { format } from 'date-fns';
 import { useToast } from '@/hooks/use-toast';
-import { destinations } from '@/data/mockData';
+import { destinations, companyInfo } from '@/data/mockData';
 
 interface TripInquiryModalProps {
   open: boolean;
@@ -29,6 +29,7 @@ export default function TripInquiryModal({ open, onOpenChange }: TripInquiryModa
     travelers: '',
     budget: '',
     accommodation: '',
+    tripType: '',
     message: ''
   });
 
@@ -46,7 +47,7 @@ export default function TripInquiryModal({ open, onOpenChange }: TripInquiryModa
     console.log('Form submitted:', formData);
     toast({
       title: 'Inquiry Sent!',
-      description: 'Thank you for your interest. Our team will contact you within 24 hours.',
+      description: `Thank you for choosing ${companyInfo.name}. Our team will contact you within 24 hours.`,
     });
     onOpenChange(false);
     setFormData({
@@ -58,6 +59,7 @@ export default function TripInquiryModal({ open, onOpenChange }: TripInquiryModa
       travelers: '',
       budget: '',
       accommodation: '',
+      tripType: '',
       message: ''
     });
   };
@@ -70,7 +72,7 @@ export default function TripInquiryModal({ open, onOpenChange }: TripInquiryModa
             Plan Your Dream Trip
           </DialogTitle>
           <DialogDescription data-testid="text-modal-description">
-            Fill out this form and our travel experts will create a personalized itinerary just for you.
+            Fill out this form and our travel experts at {companyInfo.name} will create a personalized itinerary just for you.
           </DialogDescription>
         </DialogHeader>
 
@@ -103,7 +105,7 @@ export default function TripInquiryModal({ open, onOpenChange }: TripInquiryModa
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label htmlFor="phone">Phone Number</Label>
+              <Label htmlFor="phone">WhatsApp Number</Label>
               <Input
                 id="phone"
                 type="tel"
@@ -160,7 +162,7 @@ export default function TripInquiryModal({ open, onOpenChange }: TripInquiryModa
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-2">
               <Label htmlFor="travelers">Number of Travelers</Label>
               <Select
@@ -179,6 +181,27 @@ export default function TripInquiryModal({ open, onOpenChange }: TripInquiryModa
                 </SelectContent>
               </Select>
             </div>
+            <div className="space-y-2">
+              <Label htmlFor="tripType">Trip Type</Label>
+              <Select
+                value={formData.tripType}
+                onValueChange={(value) => setFormData({ ...formData, tripType: value })}
+              >
+                <SelectTrigger data-testid="select-trip-type">
+                  <SelectValue placeholder="Select" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="private">Private Tour</SelectItem>
+                  <SelectItem value="group">Group Tour</SelectItem>
+                  <SelectItem value="mice">MICE / Corporate</SelectItem>
+                  <SelectItem value="family">Family Adventure</SelectItem>
+                  <SelectItem value="honeymoon">Honeymoon</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-2">
               <Label htmlFor="budget">Budget Range</Label>
               <Select

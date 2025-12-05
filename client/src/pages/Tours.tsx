@@ -4,6 +4,7 @@ import Footer from '@/components/layout/Footer';
 import TourCard from '@/components/TourCard';
 import ToursFilter, { FilterState } from '@/components/ToursFilter';
 import TripInquiryModal from '@/components/TripInquiryModal';
+import WhatsAppButton from '@/components/WhatsAppButton';
 import { tours } from '@/data/mockData';
 
 export default function Tours() {
@@ -85,6 +86,7 @@ export default function Tours() {
       </main>
 
       <Footer />
+      <WhatsAppButton />
       <TripInquiryModal open={modalOpen} onOpenChange={setModalOpen} />
     </div>
   );

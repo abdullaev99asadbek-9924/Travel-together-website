@@ -7,6 +7,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Send, Handshake, Globe, Users, BadgePercent } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { companyInfo } from '@/data/mockData';
 
 export default function B2BPartnerForm() {
   const { toast } = useToast();
@@ -25,7 +26,7 @@ export default function B2BPartnerForm() {
     console.log('B2B form submitted:', formData);
     toast({
       title: 'Partnership Request Sent!',
-      description: 'Our B2B team will review your application and contact you within 48 hours.',
+      description: `Our ${companyInfo.name} B2B team will review your application and contact you within 48 hours.`,
     });
     setFormData({
       companyName: '',
@@ -50,10 +51,10 @@ export default function B2BPartnerForm() {
       <div className="space-y-6">
         <div>
           <h2 className="font-serif text-3xl font-bold text-foreground mb-4" data-testid="text-b2b-title">
-            Partner With Us
+            Partner With {companyInfo.name}
           </h2>
           <p className="text-muted-foreground" data-testid="text-b2b-subtitle">
-            Join our network of travel partners and grow your business with Silk Road Journeys. We offer excellent commission rates and dedicated support for travel agencies and tour operators worldwide.
+            Join our network of travel partners and grow your business with {companyInfo.name}. We offer excellent commission rates and dedicated support for travel agencies and tour operators worldwide.
           </p>
         </div>
 

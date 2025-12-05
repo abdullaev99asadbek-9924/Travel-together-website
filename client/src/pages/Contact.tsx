@@ -3,7 +3,8 @@ import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import ContactForm from '@/components/ContactForm';
 import TripInquiryModal from '@/components/TripInquiryModal';
-import { heroImage } from '@/data/mockData';
+import WhatsAppButton from '@/components/WhatsAppButton';
+import { heroImage, companyInfo } from '@/data/mockData';
 import { motion } from 'framer-motion';
 
 export default function Contact() {
@@ -27,7 +28,7 @@ export default function Contact() {
             transition={{ duration: 0.6 }}
           >
             <h1 className="font-serif text-4xl md:text-5xl font-bold text-white mb-4" data-testid="text-contact-title">
-              Contact Us
+              Contact {companyInfo.name}
             </h1>
             <p className="text-white/80 text-lg max-w-2xl mx-auto" data-testid="text-contact-subtitle">
               We would love to hear from you. Get in touch with our travel experts.
@@ -41,6 +42,7 @@ export default function Contact() {
       </main>
 
       <Footer />
+      <WhatsAppButton />
       <TripInquiryModal open={modalOpen} onOpenChange={setModalOpen} />
     </div>
   );
