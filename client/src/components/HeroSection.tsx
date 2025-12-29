@@ -27,8 +27,11 @@ export default function HeroSection({ onInquiryClick }: HeroSectionProps) {
           <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6" data-testid="text-hero-title">
             {companyInfo.tagline}
           </h1>
-          <p className="text-lg md:text-xl text-white/90 mb-8 leading-relaxed" data-testid="text-hero-subtitle">
+          <p className="text-lg md:text-xl text-white/90 mb-4 leading-relaxed" data-testid="text-hero-subtitle">
             {companyInfo.description}
+          </p>
+          <p className="text-base md:text-lg text-white/80 mb-8 leading-relaxed" data-testid="text-hero-mission">
+            {companyInfo.mission}
           </p>
           <div className="flex flex-wrap gap-4">
             <Button

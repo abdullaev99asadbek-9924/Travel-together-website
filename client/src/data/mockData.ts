@@ -8,8 +8,12 @@ import yurtCampImage from '@assets/Screenshot_2025-11-20_at_15.58.52_17649414375
 import shahiZindaImage from '@assets/Screenshot_2025-11-21_at_17.23.07_1764941540140.png';
 import kokandImage from '@assets/Screenshot_2025-11-19_at_17.24.54_1764941586401.png';
 import ferganaValleyImage from '@assets/generated_images/fergana_valley_destination.png';
-import chimganImage from '@assets/generated_images/chimgan_mountains_destination.png';
 import darwazeImage from '@assets/generated_images/darvaza_gas_crater_turkmenistan.png';
+import mervImage from '@assets/generated_images/merv_ruins_turkmenistan.png';
+import ashgabatImage from '@assets/generated_images/ashgabat_turkmenistan_skyline.png';
+import almatyImage from '@assets/generated_images/almaty_kazakhstan_mountains.png';
+import bishkekImage from '@assets/generated_images/bishkek_kyrgyzstan_city.png';
+import charynCanyonImage from '@assets/generated_images/charyn_canyon_kazakhstan.png';
 
 import testimonial1 from '@assets/stock_images/professional_woman_p_b30e7e36.jpg';
 import testimonial2 from '@assets/stock_images/professional_man_por_72f2f550.jpg';
@@ -22,6 +26,7 @@ export const heroImage = samarkandImage;
 export interface Destination {
   id: string;
   name: string;
+  country: string;
   image: string;
   description: string;
   attractions: string[];
@@ -34,9 +39,10 @@ export interface Tour {
   description: string;
   duration: string;
   price: number;
-  destination: string;
+  route: string;
   highlights: string[];
-  type?: 'Private' | 'Group' | 'MICE';
+  type?: 'Private' | 'Group' | 'MICE' | 'Pilgrimage';
+  featured?: boolean;
 }
 
 export interface Testimonial {
@@ -60,8 +66,9 @@ export interface BlogPost {
 
 export const companyInfo = {
   name: 'Travel Together',
-  tagline: 'Tailor-Made Journeys Across Uzbekistan & Central Asia',
-  description: 'We design reliable, customized itineraries for private travelers, groups, and MICE delegations.',
+  tagline: 'Central Asia — Where Civilizations Met',
+  description: 'Travel Together stands as one of Uzbekistan\'s fastest-growing and most trusted DMCs and inbound travel agencies. We combine deep regional expertise with a modern, customer-focused approach to deliver exceptional travel experiences across Central Asia.',
+  mission: 'For us, travel is not just movement — it is discovery, connection, and meaning. Every journey is crafted with precision, tailored to our guests\' needs, and designed to deliver value far beyond expectations.',
   stats: {
     uniqueTours: 28,
     happyTravelers: '2300+',
@@ -80,6 +87,7 @@ export const destinations: Destination[] = [
   {
     id: '1',
     name: 'Samarkand',
+    country: 'Uzbekistan',
     image: samarkandImage,
     description: 'The jewel of the Silk Road, featuring the legendary Registan Square and ancient Islamic architecture that takes your breath away.',
     attractions: ['Registan Square', 'Shah-i-Zinda', 'Bibi-Khanym Mosque', 'Gur-e-Amir Mausoleum']
@@ -87,6 +95,7 @@ export const destinations: Destination[] = [
   {
     id: '2',
     name: 'Bukhara',
+    country: 'Uzbekistan',
     image: bukharaImage,
     description: 'A living museum with over 140 protected monuments from the medieval Silk Road era, crowned by the iconic Kalyan Minaret.',
     attractions: ['Ark Fortress', 'Poi Kalon Complex', 'Lyabi-Hauz', 'Chor Minor']
@@ -94,6 +103,7 @@ export const destinations: Destination[] = [
   {
     id: '3',
     name: 'Khiva',
+    country: 'Uzbekistan',
     image: khivaImage,
     description: 'An open-air museum and UNESCO World Heritage site with perfectly preserved ancient walls and stunning minarets.',
     attractions: ['Itchan Kala', 'Islam Khodja Minaret', 'Tosh-Hovli Palace', 'Juma Mosque']
@@ -101,141 +111,190 @@ export const destinations: Destination[] = [
   {
     id: '4',
     name: 'Tashkent',
+    country: 'Uzbekistan',
     image: tashkentImage,
     description: 'The vibrant capital blending Soviet grandeur with modern architecture and ancient traditions, featuring stunning metro stations.',
     attractions: ['Chorsu Bazaar', 'Amir Timur Square', 'Minor Mosque', 'Historic Metro Stations']
   },
   {
     id: '5',
-    name: 'Kokand',
-    image: kokandImage,
-    description: 'The former capital of the Kokand Khanate, known for its beautiful Khudayar Khan Palace and rich cultural heritage.',
-    attractions: ['Khudayar Khan Palace', 'Jami Mosque', 'Modari Khan Mausoleum', 'Dakhmai Shokhon']
+    name: 'Fergana Valley',
+    country: 'Uzbekistan',
+    image: ferganaValleyImage,
+    description: 'The fertile heart of Central Asia, famous for traditional crafts, silk production, and authentic Uzbek culture.',
+    attractions: ['Rishtan Ceramics', 'Margilan Silk Factory', 'Kokand Palace', 'Traditional Bazaars']
   },
   {
     id: '6',
-    name: 'Fergana Valley',
-    image: ferganaValleyImage,
-    description: 'The fertile heart of Central Asia, famous for traditional crafts, silk production, and authentic Uzbek culture.',
-    attractions: ['Rishtan Ceramics', 'Margilan Silk Factory', 'Traditional Bazaars', 'Local Villages']
+    name: 'Aral Sea',
+    country: 'Uzbekistan',
+    image: aralSeaImage,
+    description: 'Witness the dramatic transformation of this once-great sea, featuring the haunting ship graveyard at Muynak.',
+    attractions: ['Ship Graveyard', 'Muynak Museum', 'Desert Landscapes', 'Stunning Sunsets']
   },
   {
     id: '7',
-    name: 'Darwaze (Turkmenistan)',
+    name: 'Merv',
+    country: 'Turkmenistan',
+    image: mervImage,
+    description: 'One of the oldest and best-preserved Silk Road cities, a UNESCO World Heritage Site with ancient ruins spanning millennia.',
+    attractions: ['Sultan Sanjar Mausoleum', 'Erk Kala', 'Greater Kyz Kala', 'Ancient Walls']
+  },
+  {
+    id: '8',
+    name: 'Ashgabat',
+    country: 'Turkmenistan',
+    image: ashgabatImage,
+    description: 'The futuristic white marble capital of Turkmenistan, known for its surreal architecture and grand monuments.',
+    attractions: ['Neutrality Monument', 'Turkmenbashi Ruhy Mosque', 'Wedding Palace', 'National Museum']
+  },
+  {
+    id: '9',
+    name: 'Darvaza',
+    country: 'Turkmenistan',
     image: darwazeImage,
     description: 'The famous "Door to Hell" - a natural gas crater that has been burning since 1971, creating an otherworldly spectacle in the desert.',
     attractions: ['Gates of Hell Crater', 'Desert Camping', 'Stargazing', 'Nomadic Experience']
   },
   {
-    id: '8',
-    name: 'Chimgan Mountains',
-    image: chimganImage,
-    description: 'Breathtaking mountain landscapes perfect for hiking, skiing, and adventure activities just outside Tashkent.',
-    attractions: ['Chimgan Peak', 'Charvak Lake', 'Beldersay Resort', 'Mountain Trails']
-  },
-  {
-    id: '9',
-    name: 'Korakoy',
-    image: yurtCampImage,
-    description: 'Experience authentic nomadic life in traditional yurt camps with breathtaking desert sunsets and stargazing.',
-    attractions: ['Traditional Yurts', 'Desert Safari', 'Stargazing', 'Nomadic Cuisine']
-  },
-  {
     id: '10',
-    name: 'Aral Sea',
-    image: aralSeaImage,
-    description: 'Witness the dramatic transformation of this once-great sea, featuring the haunting ship graveyard at Muynak.',
-    attractions: ['Ship Graveyard', 'Muynak Museum', 'Desert Landscapes', 'Stunning Sunsets']
+    name: 'Almaty',
+    country: 'Kazakhstan',
+    image: almatyImage,
+    description: 'Kazakhstan\'s largest city nestled beneath the snow-capped Tian Shan mountains, blending modernity with natural beauty.',
+    attractions: ['Kok Tobe Hill', 'Zenkov Cathedral', 'Central State Museum', 'Green Bazaar']
+  },
+  {
+    id: '11',
+    name: 'Bishkek',
+    country: 'Kyrgyzstan',
+    image: bishkekImage,
+    description: 'The laid-back capital of Kyrgyzstan, a gateway to stunning mountain landscapes and nomadic traditions.',
+    attractions: ['Ala-Too Square', 'Osh Bazaar', 'State Historical Museum', 'Victory Square']
+  },
+  {
+    id: '12',
+    name: 'Charyn Canyon',
+    country: 'Kazakhstan',
+    image: charynCanyonImage,
+    description: 'Kazakhstan\'s answer to the Grand Canyon, featuring dramatic red rock formations and the stunning Valley of Castles.',
+    attractions: ['Valley of Castles', 'Charyn River', 'Hiking Trails', 'Eco Camping']
   }
 ];
 
 export const tours: Tour[] = [
   {
     id: '1',
-    name: 'Classic Silk Road Journey',
+    name: '8-Day Uzbekistan Silk Road Journey',
     image: samarkandImage,
-    description: 'Experience the legendary Silk Road cities of Samarkand, Bukhara, and Khiva on this comprehensive tour.',
-    duration: '10 days',
-    price: 1899,
-    destination: 'Multiple Cities',
-    highlights: ['Registan Square', 'Ark Fortress', 'Itchan Kala', 'Local Cuisine'],
-    type: 'Group'
+    description: 'Experience the legendary Silk Road cities on this comprehensive journey through Uzbekistan\'s most iconic destinations.',
+    duration: '8 days',
+    price: 1599,
+    route: 'Tashkent – Khiva – Bukhara – Samarkand – Tashkent',
+    highlights: ['Rest day on arrival', 'Comfortable pace', 'Authentic experiences', 'Local cuisine'],
+    type: 'Group',
+    featured: true
   },
   {
     id: '2',
+    name: '10-Day Uzbekistan Cultural & Craft Heritage Journey',
+    image: ferganaValleyImage,
+    description: 'Discover the rich artisan traditions of Uzbekistan, from silk weaving to ceramics, across the Fergana Valley and ancient cities.',
+    duration: '10 days',
+    price: 1999,
+    route: 'Tashkent – Fergana Valley – Samarkand – Bukhara – Khiva – Tashkent',
+    highlights: ['Artisan workshops', 'Silk & ceramics', 'UNESCO heritage', 'Master craftsmen'],
+    type: 'Group',
+    featured: true
+  },
+  {
+    id: '3',
+    name: '10-Day Uzbekistan & Aral Sea Discovery Journey',
+    image: aralSeaImage,
+    description: 'Journey from ancient cities to the dramatic Aral Sea, experiencing UNESCO heritage, desert landscapes, and cultural encounters.',
+    duration: '10 days',
+    price: 2199,
+    route: 'Tashkent – Nukus – Aral Sea – Khiva – Bukhara – Aydarkul – Samarkand – Tashkent',
+    highlights: ['UNESCO heritage', 'Desert landscapes', 'Cultural encounters', 'Ship graveyard'],
+    type: 'Group',
+    featured: true
+  },
+  {
+    id: '4',
+    name: 'Ziyarat of the Great Scholars',
+    image: shahiZindaImage,
+    description: 'A spiritual pilgrimage journey through Uzbekistan\'s sacred cities, visiting the tombs and shrines of great Islamic scholars.',
+    duration: '4 days',
+    price: 899,
+    route: 'Uzbekistan\'s Sacred Cities Pilgrimage Journey',
+    highlights: ['Spiritual heritage', 'Reflection', 'Knowledge', 'Sacred sites'],
+    type: 'Pilgrimage',
+    featured: true
+  },
+  {
+    id: '5',
     name: 'Samarkand Explorer',
     image: shahiZindaImage,
     description: 'Deep dive into the wonders of Samarkand, the heart of the ancient Silk Road empire.',
     duration: '5 days',
     price: 899,
-    destination: 'Samarkand',
+    route: 'Tashkent – Samarkand – Tashkent',
     highlights: ['Shah-i-Zinda', 'Gur-e-Amir', 'Bibi-Khanym', 'Paper Making'],
     type: 'Private'
   },
   {
-    id: '3',
+    id: '6',
     name: 'Bukhara Heritage Tour',
     image: bukharaImage,
     description: 'Immerse yourself in the medieval atmosphere of historic Bukhara, a UNESCO World Heritage gem.',
     duration: '4 days',
     price: 749,
-    destination: 'Bukhara',
+    route: 'Tashkent – Bukhara – Tashkent',
     highlights: ['Poi Kalon', 'Ark Fortress', 'Lyabi-Hauz', 'Carpet Workshops'],
     type: 'Private'
   },
   {
-    id: '4',
+    id: '7',
     name: 'Khiva Ancient Wonders',
     image: khivaImage,
     description: 'Explore the perfectly preserved ancient city of Khiva, frozen in time within its mud-brick walls.',
     duration: '3 days',
     price: 599,
-    destination: 'Khiva',
+    route: 'Urgench – Khiva – Urgench',
     highlights: ['Itchan Kala', 'Islam Khodja', 'Tosh-Hovli Palace', 'Sunset Views'],
     type: 'Private'
   },
   {
-    id: '5',
-    name: 'Aral Sea Expedition',
-    image: aralSeaImage,
-    description: 'A unique journey to witness the dramatic Aral Sea landscape and its haunting ship graveyard.',
-    duration: '3 days',
-    price: 699,
-    destination: 'Aral Sea',
-    highlights: ['Ship Graveyard', 'Desert Camp', 'Stargazing', 'Photography'],
-    type: 'Group'
-  },
-  {
-    id: '6',
-    name: 'Fergana Valley Discovery',
-    image: kokandImage,
-    description: 'Discover the crafts and traditions of the Fergana Valley, including silk weaving and ceramics.',
-    duration: '4 days',
-    price: 799,
-    destination: 'Fergana Valley',
-    highlights: ['Kokand Palace', 'Rishtan Ceramics', 'Margilan Silk', 'Local Markets'],
+    id: '8',
+    name: 'Turkmenistan Discovery',
+    image: ashgabatImage,
+    description: 'Explore the mysterious and surreal landscapes of Turkmenistan, from marble cities to burning craters.',
+    duration: '5 days',
+    price: 1499,
+    route: 'Ashgabat – Darvaza – Merv – Ashgabat',
+    highlights: ['Door to Hell', 'Ancient Merv', 'Marble Architecture', 'Desert Camping'],
     type: 'Private'
   },
   {
-    id: '7',
-    name: 'Desert Yurt Experience',
-    image: yurtCampImage,
-    description: 'Experience authentic nomadic life with overnight stays in traditional yurt camps under the stars.',
-    duration: '2 days',
-    price: 399,
-    destination: 'Korakoy',
-    highlights: ['Yurt Stay', 'Desert Safari', 'Traditional Dinner', 'Sunrise'],
+    id: '9',
+    name: 'Kazakhstan Highlights',
+    image: almatyImage,
+    description: 'Discover the natural wonders and vibrant cities of Kazakhstan, from Almaty to Charyn Canyon.',
+    duration: '6 days',
+    price: 1299,
+    route: 'Almaty – Charyn Canyon – Almaty',
+    highlights: ['Charyn Canyon', 'Big Almaty Lake', 'Mountain Hiking', 'City Tours'],
     type: 'Group'
   },
   {
-    id: '8',
-    name: 'Grand Uzbekistan',
+    id: '10',
+    name: 'Grand Central Asia',
     image: tashkentImage,
-    description: 'The ultimate tour covering all major destinations from Tashkent to the ancient Silk Road cities.',
-    duration: '14 days',
-    price: 2899,
-    destination: 'All Uzbekistan',
-    highlights: ['All Major Cities', 'Fergana Crafts', 'Yurt Stay', 'Cooking Class'],
+    description: 'The ultimate Central Asia adventure covering Uzbekistan, Turkmenistan, Kazakhstan, and Kyrgyzstan.',
+    duration: '21 days',
+    price: 4999,
+    route: 'Tashkent – All Central Asia Highlights – Tashkent',
+    highlights: ['4 Countries', 'All Major Cities', 'UNESCO Sites', 'Cultural Immersion'],
     type: 'MICE'
   }
 ];
@@ -254,7 +313,7 @@ export const testimonials: Testimonial[] = [
     name: 'James Wilson',
     image: testimonial2,
     location: 'New York, USA',
-    comment: 'Travel Together exceeded all expectations. The attention to detail and authentic experiences made this trip unforgettable. Highly recommend for anyone visiting Uzbekistan!',
+    comment: 'Travel Together exceeded all expectations. The attention to detail and authentic experiences made this trip unforgettable. Highly recommend for anyone visiting Central Asia!',
     rating: 5
   },
   {
@@ -296,7 +355,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     id: '3',
-    title: 'Best Time to Visit Uzbekistan',
+    title: 'Best Time to Visit Central Asia',
     excerpt: 'Planning your trip? Here is everything you need to know about seasons and weather...',
     image: khivaImage,
     category: 'Travel Tips',
@@ -307,9 +366,9 @@ export const blogPosts: BlogPost[] = [
 
 export const navLinks = [
   { name: 'Home', path: '/' },
-  { name: 'Destinations', path: '/destinations' },
   { name: 'Tours', path: '/tours' },
-  { name: 'About', path: '/about' },
+  { name: 'Destinations', path: '/destinations' },
+  { name: 'About Us', path: '/about' },
   { name: 'B2B Partners', path: '/partners' },
   { name: 'Blog', path: '/blog' },
   { name: 'Contact', path: '/contact' }
@@ -318,26 +377,26 @@ export const navLinks = [
 export const whyChooseUs = [
   {
     id: '1',
-    title: 'Specialized in MICE',
-    description: 'Expert planning for meetings, incentives, conferences, and exhibitions across Central Asia.',
-    icon: 'Building2'
+    title: 'Regional Expertise',
+    description: 'Deep knowledge of Central Asia with local guides and connections across Uzbekistan, Turkmenistan, Kazakhstan, and Kyrgyzstan.',
+    icon: 'Globe'
   },
   {
     id: '2',
-    title: 'Reliable Local Network',
-    description: 'Strong partnerships with local hotels, guides, and service providers ensure quality experiences.',
-    icon: 'Network'
+    title: 'Tailored Experiences',
+    description: 'Every journey is crafted with precision and tailored to our guests\' needs, delivering value beyond expectations.',
+    icon: 'Settings'
   },
   {
     id: '3',
     title: 'Fast Communication',
-    description: 'Quick response times and 24/7 support during your journey for peace of mind.',
+    description: 'Quick response times and 24/7 support during your journey for complete peace of mind.',
     icon: 'MessageCircle'
   },
   {
     id: '4',
-    title: 'Sustainable Travel',
-    description: 'Committed to responsible tourism that benefits local communities and preserves heritage.',
-    icon: 'Leaf'
+    title: 'Trusted DMC Partner',
+    description: 'One of Uzbekistan\'s fastest-growing and most trusted DMCs, with strong B2B partnerships worldwide.',
+    icon: 'Building2'
   }
 ];

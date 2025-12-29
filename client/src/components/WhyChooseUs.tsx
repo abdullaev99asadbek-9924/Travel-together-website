@@ -1,13 +1,13 @@
-import { Building2, Network, MessageCircle, Leaf, LucideIcon } from 'lucide-react';
+import { Building2, Globe, Settings, MessageCircle, LucideIcon } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { whyChooseUs, companyInfo } from '@/data/mockData';
 import { motion } from 'framer-motion';
 
 const iconMap: Record<string, LucideIcon> = {
   Building2,
-  Network,
-  MessageCircle,
-  Leaf
+  Globe,
+  Settings,
+  MessageCircle
 };
 
 export default function WhyChooseUs() {

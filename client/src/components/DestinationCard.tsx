@@ -28,7 +28,7 @@ export default function DestinationCard({ destination }: DestinationCardProps) {
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
           <div className="absolute bottom-3 left-3 flex items-center gap-1 text-white">
             <MapPin className="h-4 w-4" />
-            <span className="text-sm font-medium">{destination.name}</span>
+            <span className="text-sm font-medium">{destination.country}</span>
           </div>
         </div>
         <CardContent className="p-4">
