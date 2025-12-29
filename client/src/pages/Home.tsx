@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import HeroSection from '@/components/HeroSection';
-import DestinationsGrid from '@/components/DestinationsGrid';
+import DestinationCategoriesSection from '@/components/DestinationCategoriesSection';
 import ToursCarousel from '@/components/ToursCarousel';
 import WhyChooseUs from '@/components/WhyChooseUs';
 import TestimonialsSlider from '@/components/TestimonialsSlider';
@@ -46,7 +46,7 @@ export default function Home() {
       <main>
         <HeroSection onInquiryClick={() => setModalOpen(true)} />
         
-        <DestinationsGrid />
+        <DestinationCategoriesSection />
         
         <ToursCarousel />
         
