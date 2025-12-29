@@ -20,8 +20,62 @@ import testimonial2 from '@assets/stock_images/professional_man_por_72f2f550.jpg
 import testimonial3 from '@assets/stock_images/professional_woman_p_94930fbf.jpg';
 import testimonial4 from '@assets/stock_images/professional_man_por_aa18cf74.jpg';
 
+import kazakhstanImage from '@assets/Screenshot_2025-12-29_at_14.07.19_1766999769695.png';
+import tajikistanImage from '@assets/Screenshot_2025-12-29_at_14.08.37_1766999797337.png';
+import kyrgyzstanImage from '@assets/Screenshot_2025-12-29_at_14.10.49_1766999806689.png';
+import uzbekistanImage from '@assets/Screenshot_2025-12-29_at_14.11.42_1766999851189.png';
+import turkmenistanImage from '@assets/Screenshot_2025-12-29_at_14.12.18_1766999855321.png';
+
 export { logoImage };
 export const heroImage = samarkandImage;
+
+export interface Republic {
+  id: string;
+  name: string;
+  image: string;
+}
+
+export const centralAsiaRepublics: Republic[] = [
+  { id: 'kazakhstan', name: 'Kazakhstan', image: kazakhstanImage },
+  { id: 'tajikistan', name: 'Tajikistan', image: tajikistanImage },
+  { id: 'kyrgyzstan', name: 'Kyrgyzstan', image: kyrgyzstanImage },
+  { id: 'uzbekistan', name: 'Uzbekistan', image: uzbekistanImage },
+  { id: 'turkmenistan', name: 'Turkmenistan', image: turkmenistanImage }
+];
+
+export interface StanTour {
+  id: string;
+  name: string;
+  countries: string[];
+  duration: string;
+  price: number;
+  description: string;
+  highlights: string[];
+  image: string;
+}
+
+export const stanTours: StanTour[] = [
+  {
+    id: '3-stan',
+    name: '3-Stan Adventure',
+    countries: ['Uzbekistan', 'Kyrgyzstan', 'Kazakhstan'],
+    duration: '12 days',
+    price: 2499,
+    description: 'Experience the heart of Central Asia across three remarkable countries. From the ancient Silk Road cities of Uzbekistan to the nomadic traditions of Kyrgyzstan and the modern marvels of Kazakhstan.',
+    highlights: ['Samarkand & Bukhara', 'Issyk-Kul Lake', 'Almaty & Charyn Canyon', 'Nomadic Yurt Stay'],
+    image: samarkandImage
+  },
+  {
+    id: '5-stan',
+    name: '5-Stan Grand Tour',
+    countries: ['Uzbekistan', 'Kazakhstan', 'Kyrgyzstan', 'Tajikistan', 'Turkmenistan'],
+    duration: '21 days',
+    price: 4999,
+    description: 'The ultimate Central Asia journey covering all five republics. From the Gates of Hell in Turkmenistan to the Pamir Mountains of Tajikistan, this is the complete Silk Road experience.',
+    highlights: ['All 5 Republics', 'Darvaza Gas Crater', 'Pamir Highway', 'UNESCO World Heritage Sites', 'Nomadic Culture'],
+    image: tashkentImage
+  }
+];
 
 export type DestinationCategory = 'overview' | 'silk-road' | 'nature-adventure' | 'modern-capitals';
 
