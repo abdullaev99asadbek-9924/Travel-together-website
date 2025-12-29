@@ -24,10 +24,10 @@ export default function ToursCarousel() {
         <div className="flex items-center justify-between mb-8">
           <div>
             <h2 className="font-serif text-3xl md:text-4xl font-bold text-foreground mb-2" data-testid="text-tours-title">
-              Featured Tours
+              Best Seller Tours
             </h2>
             <p className="text-muted-foreground" data-testid="text-tours-subtitle">
-              Handpicked adventures for unforgettable experiences
+              Our most popular adventures loved by travelers worldwide
             </p>
           </div>
           <div className="hidden md:flex items-center gap-2">

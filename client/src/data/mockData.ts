@@ -23,6 +23,8 @@ import testimonial4 from '@assets/stock_images/professional_man_por_aa18cf74.jpg
 export { logoImage };
 export const heroImage = samarkandImage;
 
+export type DestinationCategory = 'overview' | 'silk-road' | 'nature-adventure' | 'modern-capitals';
+
 export interface Destination {
   id: string;
   name: string;
@@ -30,7 +32,47 @@ export interface Destination {
   image: string;
   description: string;
   attractions: string[];
+  category: DestinationCategory;
 }
+
+export interface DestinationCategoryInfo {
+  id: DestinationCategory;
+  name: string;
+  subtitle: string;
+  description: string;
+  path: string;
+}
+
+export const destinationCategories: DestinationCategoryInfo[] = [
+  {
+    id: 'overview',
+    name: 'Central Asia Overview',
+    subtitle: 'Gateway to the Region',
+    description: 'A comprehensive introduction to the wonders of Central Asia, featuring iconic destinations that define the region.',
+    path: '/destinations/central-asia-overview'
+  },
+  {
+    id: 'silk-road',
+    name: 'Silk Road Cities',
+    subtitle: 'Cultural & Historical Heart of Central Asia',
+    description: 'Ancient trading posts and UNESCO World Heritage sites that witnessed centuries of cultural exchange along the legendary Silk Road.',
+    path: '/destinations/silk-road-cities'
+  },
+  {
+    id: 'nature-adventure',
+    name: 'Nature & Adventure',
+    subtitle: 'Mountains, Deserts & Open Horizons',
+    description: 'From dramatic canyons to vast deserts, experience the raw natural beauty and adventure opportunities of Central Asia.',
+    path: '/destinations/nature-adventure'
+  },
+  {
+    id: 'modern-capitals',
+    name: 'Modern Capitals',
+    subtitle: 'Contemporary Faces of Ancient Lands',
+    description: 'Vibrant cities where ancient traditions meet modern aspirations, showcasing the dynamic present of Central Asia.',
+    path: '/destinations/modern-capitals'
+  }
+];
 
 export interface Tour {
   id: string;
@@ -90,7 +132,8 @@ export const destinations: Destination[] = [
     country: 'Uzbekistan',
     image: samarkandImage,
     description: 'The jewel of the Silk Road, featuring the legendary Registan Square and ancient Islamic architecture that takes your breath away.',
-    attractions: ['Registan Square', 'Shah-i-Zinda', 'Bibi-Khanym Mosque', 'Gur-e-Amir Mausoleum']
+    attractions: ['Registan Square', 'Shah-i-Zinda', 'Bibi-Khanym Mosque', 'Gur-e-Amir Mausoleum'],
+    category: 'silk-road'
   },
   {
     id: '2',
@@ -98,7 +141,8 @@ export const destinations: Destination[] = [
     country: 'Uzbekistan',
     image: bukharaImage,
     description: 'A living museum with over 140 protected monuments from the medieval Silk Road era, crowned by the iconic Kalyan Minaret.',
-    attractions: ['Ark Fortress', 'Poi Kalon Complex', 'Lyabi-Hauz', 'Chor Minor']
+    attractions: ['Ark Fortress', 'Poi Kalon Complex', 'Lyabi-Hauz', 'Chor Minor'],
+    category: 'silk-road'
   },
   {
     id: '3',
@@ -106,7 +150,8 @@ export const destinations: Destination[] = [
     country: 'Uzbekistan',
     image: khivaImage,
     description: 'An open-air museum and UNESCO World Heritage site with perfectly preserved ancient walls and stunning minarets.',
-    attractions: ['Itchan Kala', 'Islam Khodja Minaret', 'Tosh-Hovli Palace', 'Juma Mosque']
+    attractions: ['Itchan Kala', 'Islam Khodja Minaret', 'Tosh-Hovli Palace', 'Juma Mosque'],
+    category: 'silk-road'
   },
   {
     id: '4',
@@ -114,7 +159,8 @@ export const destinations: Destination[] = [
     country: 'Uzbekistan',
     image: tashkentImage,
     description: 'The vibrant capital blending Soviet grandeur with modern architecture and ancient traditions, featuring stunning metro stations.',
-    attractions: ['Chorsu Bazaar', 'Amir Timur Square', 'Minor Mosque', 'Historic Metro Stations']
+    attractions: ['Chorsu Bazaar', 'Amir Timur Square', 'Minor Mosque', 'Historic Metro Stations'],
+    category: 'modern-capitals'
   },
   {
     id: '5',
@@ -122,7 +168,8 @@ export const destinations: Destination[] = [
     country: 'Uzbekistan',
     image: ferganaValleyImage,
     description: 'The fertile heart of Central Asia, famous for traditional crafts, silk production, and authentic Uzbek culture.',
-    attractions: ['Rishtan Ceramics', 'Margilan Silk Factory', 'Kokand Palace', 'Traditional Bazaars']
+    attractions: ['Rishtan Ceramics', 'Margilan Silk Factory', 'Kokand Palace', 'Traditional Bazaars'],
+    category: 'overview'
   },
   {
     id: '6',
@@ -130,7 +177,8 @@ export const destinations: Destination[] = [
     country: 'Uzbekistan',
     image: aralSeaImage,
     description: 'Witness the dramatic transformation of this once-great sea, featuring the haunting ship graveyard at Muynak.',
-    attractions: ['Ship Graveyard', 'Muynak Museum', 'Desert Landscapes', 'Stunning Sunsets']
+    attractions: ['Ship Graveyard', 'Muynak Museum', 'Desert Landscapes', 'Stunning Sunsets'],
+    category: 'nature-adventure'
   },
   {
     id: '7',
@@ -138,7 +186,8 @@ export const destinations: Destination[] = [
     country: 'Turkmenistan',
     image: mervImage,
     description: 'One of the oldest and best-preserved Silk Road cities, a UNESCO World Heritage Site with ancient ruins spanning millennia.',
-    attractions: ['Sultan Sanjar Mausoleum', 'Erk Kala', 'Greater Kyz Kala', 'Ancient Walls']
+    attractions: ['Sultan Sanjar Mausoleum', 'Erk Kala', 'Greater Kyz Kala', 'Ancient Walls'],
+    category: 'silk-road'
   },
   {
     id: '8',
@@ -146,7 +195,8 @@ export const destinations: Destination[] = [
     country: 'Turkmenistan',
     image: ashgabatImage,
     description: 'The futuristic white marble capital of Turkmenistan, known for its surreal architecture and grand monuments.',
-    attractions: ['Neutrality Monument', 'Turkmenbashi Ruhy Mosque', 'Wedding Palace', 'National Museum']
+    attractions: ['Neutrality Monument', 'Turkmenbashi Ruhy Mosque', 'Wedding Palace', 'National Museum'],
+    category: 'modern-capitals'
   },
   {
     id: '9',
@@ -154,7 +204,8 @@ export const destinations: Destination[] = [
     country: 'Turkmenistan',
     image: darwazeImage,
     description: 'The famous "Door to Hell" - a natural gas crater that has been burning since 1971, creating an otherworldly spectacle in the desert.',
-    attractions: ['Gates of Hell Crater', 'Desert Camping', 'Stargazing', 'Nomadic Experience']
+    attractions: ['Gates of Hell Crater', 'Desert Camping', 'Stargazing', 'Nomadic Experience'],
+    category: 'nature-adventure'
   },
   {
     id: '10',
@@ -162,7 +213,8 @@ export const destinations: Destination[] = [
     country: 'Kazakhstan',
     image: almatyImage,
     description: 'Kazakhstan\'s largest city nestled beneath the snow-capped Tian Shan mountains, blending modernity with natural beauty.',
-    attractions: ['Kok Tobe Hill', 'Zenkov Cathedral', 'Central State Museum', 'Green Bazaar']
+    attractions: ['Kok Tobe Hill', 'Zenkov Cathedral', 'Central State Museum', 'Green Bazaar'],
+    category: 'modern-capitals'
   },
   {
     id: '11',
@@ -170,7 +222,8 @@ export const destinations: Destination[] = [
     country: 'Kyrgyzstan',
     image: bishkekImage,
     description: 'The laid-back capital of Kyrgyzstan, a gateway to stunning mountain landscapes and nomadic traditions.',
-    attractions: ['Ala-Too Square', 'Osh Bazaar', 'State Historical Museum', 'Victory Square']
+    attractions: ['Ala-Too Square', 'Osh Bazaar', 'State Historical Museum', 'Victory Square'],
+    category: 'modern-capitals'
   },
   {
     id: '12',
@@ -178,7 +231,8 @@ export const destinations: Destination[] = [
     country: 'Kazakhstan',
     image: charynCanyonImage,
     description: 'Kazakhstan\'s answer to the Grand Canyon, featuring dramatic red rock formations and the stunning Valley of Castles.',
-    attractions: ['Valley of Castles', 'Charyn River', 'Hiking Trails', 'Eco Camping']
+    attractions: ['Valley of Castles', 'Charyn River', 'Hiking Trails', 'Eco Camping'],
+    category: 'nature-adventure'
   }
 ];
 
