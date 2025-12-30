@@ -1,30 +1,36 @@
 import logoImage from '@assets/626_(1)_1764940841886.png';
-import samarkandImage from '@assets/Screenshot_2025-11-19_at_10.23.58_1764941304934.png';
-import bukharaImage from '@assets/Screenshot_2025-11-21_at_17.23.26_1764941313397.png';
-import khivaImage from '@assets/Screenshot_2025-11-19_at_10.31.38_1764941336811.png';
-import tashkentImage from '@assets/Screenshot_2025-11-20_at_15.56.18_1764941359297.png';
-import aralSeaImage from '@assets/Screenshot_2025-11-20_at_15.57.34_1764941562994.png';
-import yurtCampImage from '@assets/Screenshot_2025-11-20_at_15.58.52_1764941437574.png';
-import shahiZindaImage from '@assets/Screenshot_2025-11-21_at_17.23.07_1764941540140.png';
-import kokandImage from '@assets/Screenshot_2025-11-19_at_17.24.54_1764941586401.png';
-import ferganaValleyImage from '@assets/generated_images/fergana_valley_destination.png';
+
+import bukharaImage from '@assets/edgar-cavazos-BGoVPT39UB0-unsplash_1767115501535.jpg';
+import samarkandRegistanImage from '@assets/snowscat-JI2I843lx4w-unsplash_1767115501536.jpg';
+import samarkandBibikhaumImage from '@assets/bibi-xanom-196944_1280_1767115501537.jpg';
+import samarkandSherdorImage from '@assets/uzbekistan-2636505_1280_1767115501537.jpg';
+import samarkandGuriAmirImage from '@assets/pexels-farhan-k-696980007-18075650_1767115501538.jpg';
+import aralSeaImage from '@assets/ivan-prokhorov-bInzsosO3-k-unsplash_1767115579188.jpg';
+import khivaImage from '@assets/farkhod-saydullaev-3jN1sNCboxQ-unsplash_1767115579190.jpg';
+import khivaItchanKalaImage from '@assets/farkhod-saydullaev-bsNsO0Uath8-unsplash_1767115579191.jpg';
+import samarkandImage from '@assets/yumi-kim-4rJnEFhhEDE-unsplash_1767115579191.jpg';
+import bukharaLabiKhovuzImage from '@assets/abdy-ta-8DNT35WI090-unsplash_1767115579192.jpg';
+import tashkentImage from '@assets/pexels-axp-photography-500641970-19228028_1767115637202.jpg';
+import tashkentMetro1Image from '@assets/pexels-nicole-ashley-rahayu-densmoor-3632088-9375981_1767115637204.jpg';
+import tashkentMetro2Image from '@assets/pexels-axp-photography-500641970-19227972_(1)_1767115637204.jpg';
+import tashkentMonumentImage from '@assets/pexels-mustafa-kurt-57039486-9686851_1767115895620.jpg';
+import tashkentAmirsoyImage from '@assets/pexels-osman-435432621-30425442_1767115956950.jpg';
+import kazakhstanImage from '@assets/pexels-gerkhertz-12703459_1767115991364.jpg';
+import kazakhstanCharynImage from '@assets/pexels-white-noiise-77351716-16189182_1767116026012.jpg';
+import kyrgyzstanImage from '@assets/pexels-arseniy-kotov-76944228-8624849_1767116151237.jpg';
+import kyrgyzstanNatureImage from '@assets/pexels-706190175-18158474_1767116173351.jpg';
+
+import tajikistanImage from '@assets/Screenshot_2025-12-29_at_14.08.37_1766999797337.png';
+import uzbekistanImage from '@assets/Screenshot_2025-12-29_at_14.11.42_1766999851189.png';
+import turkmenistanImage from '@assets/Screenshot_2025-12-29_at_14.12.18_1766999855321.png';
 import darwazeImage from '@assets/generated_images/darvaza_gas_crater_turkmenistan.png';
 import mervImage from '@assets/generated_images/merv_ruins_turkmenistan.png';
 import ashgabatImage from '@assets/generated_images/ashgabat_turkmenistan_skyline.png';
-import almatyImage from '@assets/generated_images/almaty_kazakhstan_mountains.png';
-import bishkekImage from '@assets/generated_images/bishkek_kyrgyzstan_city.png';
-import charynCanyonImage from '@assets/generated_images/charyn_canyon_kazakhstan.png';
 
 import testimonial1 from '@assets/stock_images/professional_woman_p_b30e7e36.jpg';
 import testimonial2 from '@assets/stock_images/professional_man_por_72f2f550.jpg';
 import testimonial3 from '@assets/stock_images/professional_woman_p_94930fbf.jpg';
 import testimonial4 from '@assets/stock_images/professional_man_por_aa18cf74.jpg';
-
-import kazakhstanImage from '@assets/Screenshot_2025-12-29_at_14.07.19_1766999769695.png';
-import tajikistanImage from '@assets/Screenshot_2025-12-29_at_14.08.37_1766999797337.png';
-import kyrgyzstanImage from '@assets/Screenshot_2025-12-29_at_14.10.49_1766999806689.png';
-import uzbekistanImage from '@assets/Screenshot_2025-12-29_at_14.11.42_1766999851189.png';
-import turkmenistanImage from '@assets/Screenshot_2025-12-29_at_14.12.18_1766999855321.png';
 
 export { logoImage };
 export const heroImage = samarkandImage;
@@ -220,7 +226,7 @@ export const destinations: Destination[] = [
     id: '5',
     name: 'Fergana Valley',
     country: 'Uzbekistan',
-    image: ferganaValleyImage,
+    image: samarkandBibikhaumImage,
     description: 'The fertile heart of Central Asia, famous for traditional crafts, silk production, and authentic Uzbek culture.',
     attractions: ['Rishtan Ceramics', 'Margilan Silk Factory', 'Kokand Palace', 'Traditional Bazaars'],
     category: 'overview'
@@ -265,7 +271,7 @@ export const destinations: Destination[] = [
     id: '10',
     name: 'Almaty',
     country: 'Kazakhstan',
-    image: almatyImage,
+    image: kazakhstanImage,
     description: 'Kazakhstan\'s largest city nestled beneath the snow-capped Tian Shan mountains, blending modernity with natural beauty.',
     attractions: ['Kok Tobe Hill', 'Zenkov Cathedral', 'Central State Museum', 'Green Bazaar'],
     category: 'modern-capitals'
@@ -274,7 +280,7 @@ export const destinations: Destination[] = [
     id: '11',
     name: 'Bishkek',
     country: 'Kyrgyzstan',
-    image: bishkekImage,
+    image: kyrgyzstanImage,
     description: 'The laid-back capital of Kyrgyzstan, a gateway to stunning mountain landscapes and nomadic traditions.',
     attractions: ['Ala-Too Square', 'Osh Bazaar', 'State Historical Museum', 'Victory Square'],
     category: 'modern-capitals'
@@ -283,7 +289,7 @@ export const destinations: Destination[] = [
     id: '12',
     name: 'Charyn Canyon',
     country: 'Kazakhstan',
-    image: charynCanyonImage,
+    image: kazakhstanCharynImage,
     description: 'Kazakhstan\'s answer to the Grand Canyon, featuring dramatic red rock formations and the stunning Valley of Castles.',
     attractions: ['Valley of Castles', 'Charyn River', 'Hiking Trails', 'Eco Camping'],
     category: 'nature-adventure'
@@ -306,7 +312,7 @@ export const tours: Tour[] = [
   {
     id: '2',
     name: '10-Day Uzbekistan Cultural & Craft Heritage Journey',
-    image: ferganaValleyImage,
+    image: bukharaLabiKhovuzImage,
     description: 'Discover the rich artisan traditions of Uzbekistan, from silk weaving to ceramics, across the Fergana Valley and ancient cities.',
     duration: '10 days',
     price: 1999,
@@ -330,7 +336,7 @@ export const tours: Tour[] = [
   {
     id: '4',
     name: 'Ziyarat of the Great Scholars',
-    image: shahiZindaImage,
+    image: samarkandGuriAmirImage,
     description: 'A spiritual pilgrimage journey through Uzbekistan\'s sacred cities, visiting the tombs and shrines of great Islamic scholars.',
     duration: '4 days',
     price: 899,
@@ -342,7 +348,7 @@ export const tours: Tour[] = [
   {
     id: '5',
     name: 'Samarkand Explorer',
-    image: shahiZindaImage,
+    image: samarkandSherdorImage,
     description: 'Deep dive into the wonders of Samarkand, the heart of the ancient Silk Road empire.',
     duration: '5 days',
     price: 899,
@@ -386,7 +392,7 @@ export const tours: Tour[] = [
   {
     id: '9',
     name: 'Kazakhstan Highlights',
-    image: almatyImage,
+    image: kazakhstanCharynImage,
     description: 'Discover the natural wonders and vibrant cities of Kazakhstan, from Almaty to Charyn Canyon.',
     duration: '6 days',
     price: 1299,
