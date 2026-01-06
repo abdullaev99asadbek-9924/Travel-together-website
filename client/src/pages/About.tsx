@@ -26,8 +26,8 @@ export default function About() {
   const stats = [
     { icon: Users, value: companyInfo.stats.happyTravelers, label: 'Happy Travelers' },
     { icon: MapPin, value: `${companyInfo.stats.uniqueTours}`, label: 'Unique Tours' },
-    { icon: Award, value: `${companyInfo.stats.yearsExperience}+`, label: 'Years Experience' },
-    { icon: Clock, value: '24/7', label: 'Support Available' }
+    { icon: Award, value: `${companyInfo.stats.averageRating}`, label: 'Average Rating' },
+    { icon: Clock, value: `${companyInfo.stats.yearsExperience}+`, label: 'Years Experience' }
   ];
 
   return (

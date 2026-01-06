@@ -52,23 +52,6 @@ export default function HeroSection({ onInquiryClick }: HeroSectionProps) {
               </Button>
             </Link>
           </div>
-
-          <div className="flex items-center gap-8 mt-12">
-            <div className="text-center">
-              <div className="text-3xl font-bold text-white" data-testid="stat-tours">{companyInfo.stats.uniqueTours}</div>
-              <div className="text-white/70 text-sm">Unique Tours</div>
-            </div>
-            <div className="w-px h-12 bg-white/30" />
-            <div className="text-center">
-              <div className="text-3xl font-bold text-white" data-testid="stat-travelers">{companyInfo.stats.happyTravelers}</div>
-              <div className="text-white/70 text-sm">Happy Travelers</div>
-            </div>
-            <div className="w-px h-12 bg-white/30" />
-            <div className="text-center">
-              <div className="text-3xl font-bold text-white" data-testid="stat-rating">{companyInfo.stats.averageRating}</div>
-              <div className="text-white/70 text-sm">Average Rating</div>
-            </div>
-          </div>
         </motion.div>
       </div>
 

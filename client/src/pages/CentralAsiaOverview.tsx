@@ -195,7 +195,7 @@ export default function CentralAsiaOverview() {
                 className="overflow-hidden group hover-elevate"
                 data-testid={`card-stan-tour-${tour.id}`}
               >
-                <div className="relative h-48 overflow-hidden">
+                <div className="relative h-56 sm:h-64 overflow-hidden">
                   <img
                     src={tour.image}
                     alt={tour.name}

@@ -20,7 +20,7 @@ export default function TourCard({ tour }: TourCardProps) {
         className="overflow-hidden group cursor-pointer h-full flex flex-col"
         data-testid={`card-tour-${tour.id}`}
       >
-        <div className="relative h-48 overflow-hidden">
+        <div className="relative h-56 sm:h-64 overflow-hidden">
           <img
             src={tour.image}
             alt={tour.name}
@@ -31,10 +31,6 @@ export default function TourCard({ tour }: TourCardProps) {
             <Clock className="h-3 w-3 mr-1" />
             {tour.duration}
           </Badge>
-          <div className="absolute bottom-3 left-3 flex items-center gap-1 text-white">
-            <MapPin className="h-4 w-4" />
-            <span className="text-sm font-medium">{tour.destination}</span>
-          </div>
         </div>
         <CardContent className="p-4 flex flex-col flex-1">
           <h3

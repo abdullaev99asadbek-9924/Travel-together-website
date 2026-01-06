@@ -19,7 +19,7 @@ export default function DestinationCard({ destination }: DestinationCardProps) {
         className="overflow-hidden group cursor-pointer h-full"
         data-testid={`card-destination-${destination.id}`}
       >
-        <div className="relative h-48 overflow-hidden">
+        <div className="relative h-56 sm:h-64 overflow-hidden">
           <img
             src={destination.image}
             alt={destination.name}

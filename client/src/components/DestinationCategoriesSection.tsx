@@ -41,7 +41,7 @@ export default function DestinationCategoriesSection() {
                   className="overflow-hidden group cursor-pointer h-full hover-elevate"
                   data-testid={`card-home-category-${category.id}`}
                 >
-                  <div className="relative h-56 overflow-hidden">
+                  <div className="relative h-64 sm:h-72 md:h-80 overflow-hidden">
                     <img
                       src={getCategoryImage(category.id)}
                       alt={category.name}
