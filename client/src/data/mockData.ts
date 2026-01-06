@@ -489,6 +489,697 @@ export const navLinks = [
   { name: 'Contact', path: '/contact' }
 ];
 
+export interface ItineraryDay {
+  title: string;
+  subtitle?: string;
+  activities: string[];
+  meals?: string;
+  overnight?: string;
+}
+
+export interface TourDetailData {
+  id: string;
+  fullDescription: string;
+  highlights: string[];
+  perfectFor?: string[];
+  itinerary: ItineraryDay[];
+  included: {
+    accommodation?: string[];
+    meals?: string[];
+    transportation?: string[];
+    experiences?: string[];
+  };
+  notIncluded?: string[];
+  upgrades?: {
+    hotels?: string[];
+    transport?: string[];
+    meals?: string[];
+  };
+  optionalExperiences?: string[];
+}
+
+export const tourDetails: Record<string, TourDetailData> = {
+  '1': {
+    id: '1',
+    fullDescription: `Step into the heart of the ancient Silk Road and discover Uzbekistan — a land where empires rose, knowledge flourished, and traditions remain vibrantly alive.
+
+This carefully designed 8-day journey takes you through Uzbekistan's most iconic cities, blending UNESCO World Heritage sites, authentic local experiences, and comfortable travel at a relaxed pace. From the modern boulevards of Tashkent to the perfectly preserved medieval streets of Khiva, from Bukhara's sacred monuments to the legendary Registan of Samarkand, each day reveals a new layer of history, culture, and beauty.
+
+Designed for travelers who value depth over rush, this tour offers time to explore, reflect, and connect — with local people, traditions, and the timeless spirit of Central Asia. With expert guides, smooth logistics, and thoughtfully selected experiences, your journey is seamless from arrival to departure.
+
+Whether this is your first visit to Uzbekistan or a long-awaited dream, this Silk Road adventure promises meaningful discovery, cultural richness, and unforgettable memories.`,
+    highlights: [
+      'Explore four UNESCO World Heritage cities along the legendary Silk Road',
+      'Walk through Ichan-Kala, the living open-air museum of Khiva',
+      'Discover Bukhara\'s sacred monuments, madrasas, and ancient trading domes',
+      'Stand before the breathtaking Registan Square in Samarkand',
+      'Visit the Imam Bukhari Memorial Complex — one of the most important Islamic sites',
+      'Experience traditional crafts: paper-making in Konigil village',
+      'Ride the high-speed train between historic cities',
+      'Enjoy authentic local cuisine and cultural experiences'
+    ],
+    perfectFor: [
+      'Couples and families seeking cultural immersion',
+      'Mature travelers who value comfortable pace',
+      'First-time visitors to Central Asia',
+      'History and architecture enthusiasts'
+    ],
+    itinerary: [
+      {
+        title: 'Arrival in Tashkent',
+        subtitle: 'Welcome to Uzbekistan',
+        activities: [
+          'Arrival at Tashkent International Airport',
+          'Meet & greet by our team',
+          'Transfer to hotel',
+          'Hotel check-in and time for rest after flight'
+        ],
+        meals: 'No meals',
+        overnight: 'Tashkent'
+      },
+      {
+        title: 'Tashkent City Tour → Evening Flight to Khiva',
+        subtitle: 'Explore the Capital',
+        activities: [
+          'Independence Square – symbol of freedom and modern Uzbekistan',
+          'Amir Timur Square – historical heart of the capital',
+          'Alisher Navoi Opera & Ballet Theatre (outside view)',
+          'Museum of Applied Arts – Uzbek craftsmanship showcase',
+          'Lunch break',
+          'Hazrati-Imam Complex – religious and historical center',
+          'Old City walk – traditional neighborhoods',
+          'Chorsu Bazaar – vibrant local market (via Tashkent Metro)',
+          'Evening flight to Urgench, transfer to Khiva'
+        ],
+        meals: 'Breakfast',
+        overnight: 'Khiva'
+      },
+      {
+        title: 'Khiva: Full-Day Ichan-Kala Tour',
+        subtitle: 'UNESCO World Heritage City',
+        activities: [
+          'Kunya-Ark Fortress – ancient citadel of Khiva khans',
+          'Kalta-Minor Minaret – the famous unfinished minaret',
+          'Juma Mosque – unique mosque with 218 wooden columns',
+          'Lunch break',
+          'Optional Khorezm bread-making workshop',
+          'Tosh-Khovli Palace – 19th century royal residence',
+          'Pahlavan Mahmud Mausoleum – sacred pilgrimage site',
+          'Walk along ancient city walls & gates'
+        ],
+        meals: 'Breakfast',
+        overnight: 'Khiva'
+      },
+      {
+        title: 'Khiva → Bukhara',
+        subtitle: 'Desert Drive (450 km)',
+        activities: [
+          'Morning departure from Khiva',
+          'Journey through Kyzylkum Desert',
+          'Scenic desert landscapes and photo stops',
+          'Lunch stop en route',
+          'Stop at Amudarya River panorama',
+          'Arrival in Bukhara in the evening'
+        ],
+        meals: 'Breakfast',
+        overnight: 'Bukhara'
+      },
+      {
+        title: 'Bukhara Full-Day City Tour → Samarkand',
+        subtitle: 'The Holy City',
+        activities: [
+          'Samanids Mausoleum – masterpiece of medieval architecture',
+          'Ark Fortress – ancient citadel of Bukhara emirs',
+          'Poi-Kalyan Complex – iconic Kalyan Minaret and mosque',
+          'Lunch break',
+          'Optional Plov cooking workshop',
+          'Lyabi-Hauz Ensemble – heart of old Bukhara',
+          'Ancient trading domes exploration',
+          'Afternoon transfer to Samarkand by high-speed train'
+        ],
+        meals: 'Breakfast',
+        overnight: 'Samarkand'
+      },
+      {
+        title: 'Samarkand City Tour',
+        subtitle: 'The Pearl of the Silk Road',
+        activities: [
+          'Registan Square – the heart of ancient Samarkand',
+          'Gur-e-Amir Mausoleum – tomb of Amir Timur',
+          'Lunch break',
+          'Shah-i-Zinda Necropolis – Avenue of Mausoleums',
+          'Hazrat-Khizr Mosque – panoramic views of the city',
+          'Ulugbek Observatory – medieval astronomical marvel',
+          'Siyob Bazaar – authentic local market experience'
+        ],
+        meals: 'Breakfast',
+        overnight: 'Samarkand'
+      },
+      {
+        title: 'Samarkand & Konigil Village → Tashkent',
+        subtitle: 'Crafts & Sacred Sites',
+        activities: [
+          'Visit Imam Bukhari Memorial Complex',
+          'Konigil Village for traditional paper-making workshop',
+          'Experience ancient Samarkand paper production techniques',
+          'Lunch break',
+          'Afternoon return to Tashkent by high-speed train',
+          'Free evening in Tashkent'
+        ],
+        meals: 'Breakfast',
+        overnight: 'Tashkent'
+      },
+      {
+        title: 'Departure from Tashkent',
+        subtitle: 'Farewell',
+        activities: [
+          'Transfer to Tashkent International Airport',
+          'End of services'
+        ],
+        meals: 'Breakfast'
+      }
+    ],
+    included: {
+      accommodation: [
+        '3-star hotels or boutique hotels (standard)',
+        'Daily breakfast included',
+        'Clean, comfortable rooms with private bathroom'
+      ],
+      meals: [
+        'Daily breakfast at hotels',
+        '1.5L bottled water per person daily'
+      ],
+      transportation: [
+        'All transfers (airport, train, hotel)',
+        'Comfortable private transport throughout',
+        'Internal flight: Tashkent → Urgench',
+        'High-speed trains: Bukhara → Samarkand → Tashkent',
+        'All fuel, parking, and driver expenses covered'
+      ],
+      experiences: [
+        'All entrance fees mentioned in itinerary',
+        'Local licensed guides in each city',
+        'Cultural workshops included in the program',
+        'All taxes & service charges'
+      ]
+    },
+    notIncluded: [
+      'Tips for guides and drivers',
+      'International flight tickets',
+      'Visa fees (if needed)',
+      'Photo and video fees at sightseeing (if not free)',
+      'Personal expenses',
+      'Transport for personal needs',
+      'Shopping and other personal purchases'
+    ],
+    upgrades: {
+      hotels: [
+        'Boutique hotels (premium category)',
+        '4-star hotels — comfort upgrade',
+        '5-star luxury hotels — top-tier option'
+      ],
+      transport: [
+        'Business-class train seats',
+        'VIP transfers',
+        'Minivan/minibus upgrade',
+        'Luxury SUV options'
+      ],
+      meals: [
+        'Half-Board (Breakfast + Dinner)',
+        'Full-Board (Breakfast + Lunch + Dinner)',
+        'Premium dining experiences'
+      ]
+    },
+    optionalExperiences: [
+      'Somsa baking workshop',
+      'Traditional bread-making',
+      'Authentic plov workshop',
+      'Wine tasting (Samarkand)',
+      'Horse riding in countryside',
+      'Archery experience',
+      'Pottery workshop',
+      'Ceramics workshop',
+      'Seasonal cotton-picking experience',
+      'Desert activities',
+      'Folklore shows and cultural evenings'
+    ]
+  },
+  '2': {
+    id: '2',
+    fullDescription: `Discover the Silk Road not only through its monuments, but through the hands, stories, and traditions that still keep it alive today.
+
+Living Silk Road: Crafts, Culture & Ancient Cities is an in-depth cultural journey designed for travelers who seek authenticity, creativity, and meaningful human connection. This experience takes you beyond famous landmarks into the heart of Uzbekistan's artisan communities, where centuries-old crafts are still practiced with pride and passion.
+
+From the vibrant capital Tashkent to the fertile Fergana Valley, renowned for its ceramics and silk production, and onward to the legendary cities of Samarkand, Bukhara, and Khiva, this tour blends cultural immersion with iconic Silk Road heritage. Meet master potters in Rishtan, witness the magic of silk weaving in Margilan, and explore ancient cities that once welcomed caravans from across continents.
+
+Thoughtfully paced with late-morning sightseeing starts and comfortable travel days, this journey allows time to observe, learn, and truly experience the rhythm of local life — turning travel into a lasting personal story.`,
+    highlights: [
+      'Hands-on experiences with master artisans in the Fergana Valley',
+      'Discover traditional ceramics, silk weaving, and natural dyeing',
+      'Explore UNESCO World Heritage cities: Samarkand, Bukhara & Khiva',
+      'Walk through the legendary Registan Square and ancient madrasahs',
+      'Visit authentic workshops and family-run craft studios',
+      'Enjoy expert guidance from local specialists and historians',
+      'Comfortable travel by train, domestic flights, and private transport'
+    ],
+    perfectFor: [
+      'Culture and art lovers',
+      'Travelers seeking authentic local experiences',
+      'Creative travelers, photographers, and bloggers',
+      'Small groups and private tours'
+    ],
+    itinerary: [
+      {
+        title: 'Arrival in Tashkent',
+        subtitle: 'Welcome & Orientation',
+        activities: [
+          'Arrival at Tashkent International Airport',
+          'Meet & greet by our team',
+          'Transfer to hotel',
+          'Short panoramic city drive',
+          'Introduction to the capital and tour program',
+          'Time for rest after flight'
+        ],
+        meals: 'No meals',
+        overnight: 'Tashkent'
+      },
+      {
+        title: 'Tashkent → Fergana Valley (Kokand & Fergana)',
+        subtitle: 'Journey to the Valley',
+        activities: [
+          'Morning transfer to Kokand',
+          'Khudayar Khan Palace – former residence of Kokand rulers',
+          'Jami Mosque – historic Friday mosque',
+          'Norbut-biy Madrasah',
+          'Lunch break',
+          'Fergana City Tour',
+          'Central Park exploration',
+          'Local bazaar – daily life and regional flavors'
+        ],
+        meals: 'Breakfast',
+        overnight: 'Fergana'
+      },
+      {
+        title: 'Fergana → Rishtan → Margilan',
+        subtitle: 'Ceramics & Silk Heritage',
+        activities: [
+          'Visit to Rishtan ceramics workshop',
+          'Meet a master potter',
+          'Traditional shaping & glazing demonstration',
+          'Lunch break',
+          'Yodgorlik Silk Factory in Margilan',
+          'Silk dyeing, weaving, and ikat pattern process'
+        ],
+        meals: 'Breakfast',
+        overnight: 'Fergana'
+      },
+      {
+        title: 'Fergana → Tashkent',
+        subtitle: 'Return to the Capital',
+        activities: [
+          'Free time in Fergana (rest, shopping, café visit)',
+          'Afternoon transfer back to Tashkent',
+          'Leisure time in the evening'
+        ],
+        meals: 'Breakfast',
+        overnight: 'Tashkent'
+      },
+      {
+        title: 'Tashkent → Samarkand',
+        subtitle: 'The Legendary City',
+        activities: [
+          'Morning transfer to Samarkand by high-speed train',
+          'Registan Square – the iconic heart of Samarkand',
+          'Gur-e-Amir Mausoleum – Timur\'s resting place',
+          'Lunch break',
+          'Ulugh Beg Observatory'
+        ],
+        meals: 'Breakfast',
+        overnight: 'Samarkand'
+      },
+      {
+        title: 'Samarkand + Paper-Making Experience',
+        subtitle: 'Culture & Crafts',
+        activities: [
+          'Bibi-Khanym Mosque – majestic Friday mosque',
+          'Siyob Bazaar – local market experience',
+          'Shah-i-Zinda Necropolis – Avenue of Mausoleums',
+          'Lunch break',
+          'Konigil Village for traditional paper-making demonstration',
+          'Handmade mulberry paper process experience'
+        ],
+        meals: 'Breakfast',
+        overnight: 'Samarkand'
+      },
+      {
+        title: 'Samarkand → Bukhara + Plov Workshop',
+        subtitle: 'Culinary Heritage',
+        activities: [
+          'Morning high-speed train to Bukhara',
+          'Lunch break',
+          'Lyabi-Hauz Ensemble – the heart of old Bukhara',
+          'Chor Minor – unique four-minaret gatehouse',
+          'Plov Culinary Workshop with cooking demonstration',
+          'Tasting session of authentic Uzbek plov'
+        ],
+        meals: 'Breakfast',
+        overnight: 'Bukhara'
+      },
+      {
+        title: 'Bukhara → Khiva + Bread-Baking Experience',
+        subtitle: 'Desert Journey',
+        activities: [
+          'Ark Citadel – ancient fortress of Bukhara',
+          'Poi-Kalyan Complex – Kalyan Minaret and mosque',
+          'Lunch break',
+          'Drive to Khiva through scenic desert landscapes',
+          'Traditional bread-baking workshop upon arrival'
+        ],
+        meals: 'Breakfast',
+        overnight: 'Khiva'
+      },
+      {
+        title: 'Khiva → Tashkent',
+        subtitle: 'UNESCO Ichan-Kala & Departure',
+        activities: [
+          'Kunya-Ark Fortress – throne room and harem',
+          'Kalta-Minor – the famous blue minaret',
+          'Juma Mosque – 218 wooden columns',
+          'Tosh-Khovli Palace – royal residence',
+          'Pahlavan Mahmud Mausoleum',
+          'Lunch break',
+          'Evening flight to Tashkent'
+        ],
+        meals: 'Breakfast',
+        overnight: 'Tashkent'
+      },
+      {
+        title: 'Departure from Tashkent',
+        subtitle: 'Farewell',
+        activities: [
+          'Transfer to Tashkent International Airport',
+          'End of services'
+        ],
+        meals: 'Breakfast'
+      }
+    ],
+    included: {
+      accommodation: [
+        '3-star hotels or boutique hotels (standard)',
+        'Daily breakfast included',
+        'Clean, comfortable rooms with private bathroom'
+      ],
+      meals: [
+        'Daily breakfast at hotels',
+        '1.5L bottled water per person daily'
+      ],
+      transportation: [
+        'All transfers (airport, train, hotel)',
+        'Comfortable private transport',
+        'Internal flight: Khiva → Tashkent',
+        'High-speed trains: Tashkent → Samarkand, Samarkand → Bukhara',
+        'All fuel, parking, and driver expenses'
+      ],
+      experiences: [
+        'All entrance fees mentioned in itinerary',
+        'Local licensed guides in each city',
+        'Cultural workshops: ceramics, silk, paper-making, plov, bread-baking',
+        'All taxes & service charges'
+      ]
+    },
+    notIncluded: [
+      'Tips for guides and drivers',
+      'International flight tickets',
+      'Visa fees (if needed)',
+      'Photo and video fees at sightseeing (if not free)',
+      'Personal expenses',
+      'Transport for personal needs',
+      'Shopping and other personal purchases'
+    ],
+    upgrades: {
+      hotels: [
+        'Boutique hotels (premium category)',
+        '4-star hotels — comfort upgrade',
+        '5-star luxury hotels — top-tier option'
+      ],
+      transport: [
+        'Business-class train seats',
+        'VIP transfers'
+      ],
+      meals: [
+        'Half-Board (Breakfast + Dinner)',
+        'Full-Board (Breakfast + Lunch + Dinner)',
+        'Premium dining experiences'
+      ]
+    },
+    optionalExperiences: [
+      'Somsa baking workshop',
+      'Horse riding in countryside',
+      'Archery experience',
+      'Seasonal cotton-picking experience',
+      'Desert activities',
+      'Folklore shows and cultural evenings'
+    ]
+  },
+  '3': {
+    id: '3',
+    fullDescription: `This extraordinary journey reveals a lesser-known, deeply moving side of Uzbekistan — where legendary Silk Road cities meet vast deserts, disappearing seas, and resilient cultures shaped by nature and history.
+
+The Uzbekistan & Aral Sea Discovery Journey is designed for travelers who seek more than classical sightseeing. It combines the grandeur of UNESCO-listed cities with remote landscapes and powerful human stories, offering insight into both the past glories and modern realities of Central Asia.
+
+Begin in Tashkent, the vibrant capital, before flying west to the remote land of Karakalpakstan — home to the haunting remains of the Aral Sea and the world-renowned Savitsky Museum. Travel across ancient Khorezm, explore fortress ruins rising from the desert sands, and walk through Khiva's perfectly preserved Ichan-Kala.
+
+Continue through the Kyzylkum Desert to timeless Bukhara, where sacred architecture and caravan-era trading domes still define daily life. Experience the silence and beauty of the desert at Aydarkul Lake, spending a night in a traditional yurt under the stars, before concluding your journey in magnificent Samarkand — the crown jewel of the Silk Road.
+
+Thoughtfully paced with rest days, scenic transfers, and immersive experiences, this tour balances exploration with comfort, offering a meaningful and unforgettable adventure through Uzbekistan's most diverse regions.`,
+    highlights: [
+      'Explore UNESCO World Heritage cities: Khiva, Bukhara, and Samarkand',
+      'Discover the Aral Sea region, Muynak\'s Ship Cemetery, and Karakalpakstan landscapes',
+      'Visit the Savitsky Art Museum, home to one of the world\'s greatest avant-garde collections',
+      'Journey across the Kyzylkum Desert and ancient Khorezm fortresses',
+      'Experience a night in a traditional desert yurt camp near Aydarkul Lake',
+      'Enjoy sunset dunes, campfire dinner, and starlit skies',
+      'Walk through Khiva\'s Ichan-Kala, a living open-air museum',
+      'Explore sacred and historical Bukhara at an unhurried pace',
+      'Discover legendary Registan Square and Samarkand\'s architectural wonders',
+      'Travel comfortably by domestic flights, high-speed trains, and private transport',
+      'Balanced itinerary with leisure time and recovery days'
+    ],
+    perfectFor: [
+      'Curious travelers seeking off-the-beaten-path experiences',
+      'Culture, history, and photography enthusiasts',
+      'Travelers interested in environmental and human stories',
+      'Couples, private groups, and mature travelers',
+      'Those who appreciate comfort without sacrificing depth'
+    ],
+    itinerary: [
+      {
+        title: 'Arrival in Tashkent',
+        subtitle: 'Welcome to Uzbekistan',
+        activities: [
+          'Arrival at Tashkent International Airport',
+          'Meet & greet by our team',
+          'Transfer to hotel',
+          'Orientation city drive',
+          'Short panoramic drive and introduction to the capital',
+          'Time for rest after flight'
+        ],
+        meals: 'No meals',
+        overnight: 'Tashkent'
+      },
+      {
+        title: 'Tashkent → Nukus → Muynak → Nukus',
+        subtitle: 'Aral Sea Discovery',
+        activities: [
+          'Morning flight to Nukus',
+          'Drive to Muynak through Karakalpakstan landscapes',
+          'Lunch break',
+          'Mizdakhan Archaeological Complex',
+          'Ship Cemetery on the dried Aral Sea seabed',
+          'Muynak Local History Museum',
+          'Return drive to Nukus'
+        ],
+        meals: 'Breakfast',
+        overnight: 'Nukus'
+      },
+      {
+        title: 'Nukus → Khiva (via Ancient Khorezm)',
+        subtitle: 'Art & Ancient Fortresses',
+        activities: [
+          'Savitsky Art Museum – world-famous avant-garde collection',
+          'Lunch break',
+          'Desert road to Khiva with stops:',
+          'Toprak-Kala Fortress ruins',
+          'Ayaz-Kala Desert Citadel',
+          'Arrival in Khiva & hotel check-in'
+        ],
+        meals: 'Breakfast',
+        overnight: 'Khiva'
+      },
+      {
+        title: 'Khiva: Full-Day UNESCO Ichan-Kala Tour',
+        subtitle: 'Living Open-Air Museum',
+        activities: [
+          'Kunya-Ark Fortress – ancient citadel',
+          'Kalta-Minor Minaret – the famous blue tower',
+          'Juma Mosque – 218 carved wooden columns',
+          'Lunch break & free time',
+          'Pahlavan Mahmud Mausoleum – sacred pilgrimage site',
+          'Tosh-Khovli Palace – royal harem and reception halls',
+          'Walk along ancient city walls & gates'
+        ],
+        meals: 'Breakfast',
+        overnight: 'Khiva'
+      },
+      {
+        title: 'Khiva → Bukhara (Kyzylkum Desert)',
+        subtitle: 'Desert Crossing',
+        activities: [
+          'Scenic desert drive through the Kyzylkum',
+          'Stop at the Amu Darya River for photos',
+          'Lunch break en route',
+          'Continue through desert landscapes',
+          'Arrival in Bukhara in the evening'
+        ],
+        meals: 'Breakfast',
+        overnight: 'Bukhara'
+      },
+      {
+        title: 'Bukhara: Full-Day City Tour',
+        subtitle: 'The Holy City',
+        activities: [
+          'Samanid Mausoleum – 10th century masterpiece',
+          'Chashma-Ayub – "Job\'s Well"',
+          'Bolo-Hauz Mosque – "Mosque of Many Columns"',
+          'Ark Fortress – ancient citadel of Bukhara emirs',
+          'Lunch break',
+          'Poi-Kalyan Complex – Kalyan Minaret and mosque',
+          'Trading Domes exploration',
+          'Lyabi-Hauz Ensemble – heart of old Bukhara',
+          'Optional evening folklore show'
+        ],
+        meals: 'Breakfast',
+        overnight: 'Bukhara'
+      },
+      {
+        title: 'Bukhara → Aydarkul Yurt Camp',
+        subtitle: 'Desert Camp Experience',
+        activities: [
+          'Drive through Nurata region',
+          'Optional stop at Gijduvan ceramics workshop',
+          'Lunch break',
+          'Arrival at traditional yurt camp',
+          'Tea welcome ceremony',
+          'Optional camel ride',
+          'Sunset over sand dunes',
+          'Campfire dinner under the stars'
+        ],
+        meals: 'Breakfast, Dinner',
+        overnight: 'Yurt Camp'
+      },
+      {
+        title: 'Aydarkul → Samarkand',
+        subtitle: 'Relaxed Transfer Day',
+        activities: [
+          'Breakfast at the yurt camp',
+          'Leisure time in the morning',
+          'Drive to Samarkand',
+          'Hotel check-in',
+          'Free time for rest, spa, café visit, or light walk',
+          'No sightseeing scheduled — comfort & recovery day'
+        ],
+        meals: 'Breakfast',
+        overnight: 'Samarkand'
+      },
+      {
+        title: 'Samarkand: Full-Day City Tour',
+        subtitle: 'Pearl of the Silk Road',
+        activities: [
+          'Registan Square – the iconic heart of Samarkand',
+          'Gur-e-Amir Mausoleum – Timur\'s resting place',
+          'Lunch break',
+          'Shah-i-Zinda Necropolis – Avenue of Mausoleums',
+          'Bibi-Khanym Mosque',
+          'Siyob Bazaar',
+          'Optional: Konigil paper-making workshop'
+        ],
+        meals: 'Breakfast',
+        overnight: 'Samarkand'
+      },
+      {
+        title: 'Samarkand → Tashkent → Departure',
+        subtitle: 'Farewell',
+        activities: [
+          'High-speed train to Tashkent',
+          'Transfer to Tashkent International Airport',
+          'Recommended departure flight: after 14:00',
+          'End of services'
+        ],
+        meals: 'Breakfast'
+      }
+    ],
+    included: {
+      accommodation: [
+        '3-star hotels or boutique hotels (standard)',
+        '1 night in traditional yurt camp at Aydarkul',
+        'Daily breakfast included',
+        'Clean, comfortable rooms with private bathroom'
+      ],
+      meals: [
+        'Daily breakfast at hotels',
+        'Dinner at yurt camp',
+        '1.5L bottled water per person daily'
+      ],
+      transportation: [
+        'All transfers (airport, train, hotel)',
+        'Comfortable private transport',
+        'Domestic flight: Tashkent → Nukus',
+        'High-speed train: Samarkand → Tashkent',
+        'All fuel, parking, and driver expenses'
+      ],
+      experiences: [
+        'All entrance fees mentioned in itinerary',
+        'Local licensed guides in each city',
+        'Yurt camp experience with camel ride option',
+        'All taxes & service charges'
+      ]
+    },
+    notIncluded: [
+      'Tips for guides and drivers',
+      'International flight tickets',
+      'Visa fees (if needed)',
+      'Photo and video fees at sightseeing (if not free)',
+      'Personal expenses',
+      'Transport for personal needs',
+      'Shopping and other personal purchases'
+    ],
+    upgrades: {
+      hotels: [
+        'Boutique hotels (premium category)',
+        '4-star hotels — comfort upgrade',
+        '5-star luxury hotels — top-tier option'
+      ],
+      transport: [
+        'Business-class train seats',
+        'VIP transfers'
+      ],
+      meals: [
+        'Half-Board (Breakfast + Dinner)',
+        'Full-Board (Breakfast + Lunch + Dinner)',
+        'Premium dining experiences'
+      ]
+    },
+    optionalExperiences: [
+      'Somsa baking workshop',
+      'Horse riding in countryside',
+      'Archery experience',
+      'Seasonal cotton-picking experience',
+      'Desert activities',
+      'Folklore shows and cultural evenings'
+    ]
+  }
+};
+
 export const whyChooseUs = [
   {
     id: '1',

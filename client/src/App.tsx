@@ -5,6 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Home from "@/pages/Home";
 import Tours from "@/pages/Tours";
+import TourDetail from "@/pages/TourDetail";
 import Destinations from "@/pages/Destinations";
 import DestinationCategoryPage from "@/pages/DestinationCategory";
 import CentralAsiaOverview from "@/pages/CentralAsiaOverview";
@@ -19,6 +20,7 @@ function Router() {
     <Switch>
       <Route path="/" component={Home} />
       <Route path="/tours" component={Tours} />
+      <Route path="/tours/:id" component={TourDetail} />
       <Route path="/destinations" component={Destinations} />
       <Route path="/destinations/central-asia-overview" component={CentralAsiaOverview} />
       <Route path="/destinations/:category" component={DestinationCategoryPage} />
