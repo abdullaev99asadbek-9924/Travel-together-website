@@ -57,6 +57,9 @@ import samarkandWhiteMosque from '@assets/Screenshot_2025-12-26_at_21.46.53_1767
 import bukharaLabiHauz from '@assets/abdy-ta-8DNT35WI090-unsplash_1767775097579.jpg';
 import bukharaPoiKalon from '@assets/alexander-popovkin-_S7OzsJYc74-unsplash_1767775102454.jpg';
 
+import tour1CardImage from '@assets/farkhod-saydullaev-bsNsO0Uath8-unsplash_1767783119868.jpg';
+import tour2CardImage from '@assets/pexels-nicole-ashley-rahayu-densmoor-3632088-9375982_1767783326419.jpg';
+
 export { logoImage };
 export const heroImage = heroImageAsset;
 
@@ -362,7 +365,7 @@ export const tours: Tour[] = [
   {
     id: '1',
     name: '8-Day Uzbekistan Silk Road Journey',
-    image: samarkandImage,
+    image: tour1CardImage,
     description: 'Experience the legendary Silk Road cities on this comprehensive journey through Uzbekistan\'s most iconic destinations.',
     duration: '8 days',
     price: 1599,
@@ -374,7 +377,7 @@ export const tours: Tour[] = [
   {
     id: '2',
     name: '10-Day Uzbekistan Cultural & Craft Heritage Journey',
-    image: bukharaLabiKhovuzImage,
+    image: tour2CardImage,
     description: 'Discover the rich artisan traditions of Uzbekistan, from silk weaving to ceramics, across the Fergana Valley and ancient cities.',
     duration: '10 days',
     price: 1999,
