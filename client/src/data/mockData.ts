@@ -564,7 +564,7 @@ export interface TourDetailData {
   fullDescription: string;
   highlights: string[];
   perfectFor?: string[];
-  galleryImages?: { src: string; alt: string; city: string }[];
+  overviewImage?: { src: string; alt: string; city: string };
   itinerary: ItineraryDay[];
   included: {
     accommodation?: string[];
@@ -584,12 +584,11 @@ export interface TourDetailData {
 export const tourDetails: Record<string, TourDetailData> = {
   '1': {
     id: '1',
-    galleryImages: [
-      ...cityPhotos.tashkent.slice(0, 3),
-      ...cityPhotos.khiva,
-      ...cityPhotos.bukhara,
-      ...cityPhotos.samarkand.slice(0, 4),
-    ],
+    overviewImage: { 
+      src: 'https://images.unsplash.com/photo-1596484552834-6a58f850e0a1?w=800', 
+      alt: 'Khiva Kalta Minor Minaret with tourists and colorful market stalls', 
+      city: 'Khiva' 
+    },
     fullDescription: `Step into the heart of the ancient Silk Road and discover Uzbekistan — a land where empires rose, knowledge flourished, and traditions remain vibrantly alive.
 
 This carefully designed 8-day journey takes you through Uzbekistan's most iconic cities, blending UNESCO World Heritage sites, authentic local experiences, and comfortable travel at a relaxed pace. From the modern boulevards of Tashkent to the perfectly preserved medieval streets of Khiva, from Bukhara's sacred monuments to the legendary Registan of Samarkand, each day reveals a new layer of history, culture, and beauty.
@@ -795,12 +794,11 @@ Whether this is your first visit to Uzbekistan or a long-awaited dream, this Sil
   },
   '2': {
     id: '2',
-    galleryImages: [
-      ...cityPhotos.tashkent.slice(0, 4),
-      ...cityPhotos.samarkand.slice(0, 3),
-      ...cityPhotos.bukhara,
-      ...cityPhotos.khiva,
-    ],
+    overviewImage: { 
+      src: 'https://images.unsplash.com/photo-1600054800747-be294a6a0d26?w=800', 
+      alt: 'Tashkent Metro station with beautiful white arches and ornate ceiling', 
+      city: 'Tashkent' 
+    },
     fullDescription: `Discover the Silk Road not only through its monuments, but through the hands, stories, and traditions that still keep it alive today.
 
 Living Silk Road: Crafts, Culture & Ancient Cities is an in-depth cultural journey designed for travelers who seek authenticity, creativity, and meaningful human connection. This experience takes you beyond famous landmarks into the heart of Uzbekistan's artisan communities, where centuries-old crafts are still practiced with pride and passion.
@@ -1018,12 +1016,11 @@ Thoughtfully paced with late-morning sightseeing starts and comfortable travel d
   },
   '3': {
     id: '3',
-    galleryImages: [
-      ...cityPhotos.tashkent.slice(0, 3),
-      ...cityPhotos.khiva,
-      ...cityPhotos.bukhara,
-      ...cityPhotos.samarkand.slice(0, 5),
-    ],
+    overviewImage: { 
+      src: 'https://images.unsplash.com/photo-1587974928442-77dc3e0dba72?w=800', 
+      alt: 'Samarkand Islamic Center at twilight with reflection pool', 
+      city: 'Samarkand' 
+    },
     fullDescription: `This extraordinary journey reveals a lesser-known, deeply moving side of Uzbekistan — where legendary Silk Road cities meet vast deserts, disappearing seas, and resilient cultures shaped by nature and history.
 
 The Uzbekistan & Aral Sea Discovery Journey is designed for travelers who seek more than classical sightseeing. It combines the grandeur of UNESCO-listed cities with remote landscapes and powerful human stories, offering insight into both the past glories and modern realities of Central Asia.
