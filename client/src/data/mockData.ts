@@ -15,14 +15,14 @@ import tashkentMetro1Image from '@assets/pexels-nicole-ashley-rahayu-densmoor-36
 import tashkentMetro2Image from '@assets/pexels-axp-photography-500641970-19227972_(1)_1767115637204.jpg';
 import tashkentMonumentImage from '@assets/pexels-mustafa-kurt-57039486-9686851_1767115895620.jpg';
 import tashkentAmirsoyImage from '@assets/pexels-osman-435432621-30425442_1767115956950.jpg';
-import kazakhstanImage from '@assets/pexels-gerkhertz-12703459_1767115991364.jpg';
+import kazakhstanImage from '@assets/pexels-white-noiise-77351716-16189182_(1)_1767781300512.jpg';
 import kazakhstanCharynImage from '@assets/pexels-white-noiise-77351716-16189182_1767116026012.jpg';
 import kyrgyzstanImage from '@assets/pexels-arseniy-kotov-76944228-8624849_1767116151237.jpg';
 import kyrgyzstanNatureImage from '@assets/pexels-706190175-18158474_1767116173351.jpg';
 import heroImageAsset from '@assets/sultonbek-ikromov-VtVPNYiulAM-unsplash_1767591665949.jpg';
 
 import tajikistanImage from '@assets/Screenshot_2025-12-29_at_14.08.37_1766999797337.png';
-import uzbekistanImage from '@assets/Screenshot_2025-12-29_at_14.11.42_1766999851189.png';
+import uzbekistanImage from '@assets/Screenshot_2025-12-26_at_21.47.44_1767781414661.png';
 import turkmenistanImage from '@assets/Screenshot_2025-12-29_at_14.12.18_1766999855321.png';
 import darwazeImage from '@assets/generated_images/darvaza_gas_crater_turkmenistan.png';
 import mervImage from '@assets/generated_images/merv_ruins_turkmenistan.png';
