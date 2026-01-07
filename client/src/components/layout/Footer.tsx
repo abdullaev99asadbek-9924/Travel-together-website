@@ -10,11 +10,13 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           <div>
             <Link href="/" className="flex items-center gap-2 mb-4" data-testid="link-footer-logo">
-              <img 
-                src={logoImage} 
-                alt="Travel Together" 
-                className="h-12 w-auto object-contain"
-              />
+              <div className="bg-white rounded-md p-1">
+                <img 
+                  src={logoImage} 
+                  alt="Travel Together" 
+                  className="h-10 w-auto object-contain"
+                />
+              </div>
             </Link>
             <p className="text-sidebar-foreground/70 text-sm leading-relaxed">
               Your trusted partner for authentic Central Asian adventures. Discover the magic of the ancient Silk Road with our expert-guided tours.

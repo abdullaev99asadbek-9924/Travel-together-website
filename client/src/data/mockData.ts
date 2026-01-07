@@ -1,4 +1,4 @@
-import logoImage from '@assets/626_(1)_1764940841886.png';
+import logoImage from '@assets/626_1767790499266.png';
 
 import bukharaImage from '@assets/edgar-cavazos-BGoVPT39UB0-unsplash_1767115501535.jpg';
 import samarkandRegistanImage from '@assets/snowscat-JI2I843lx4w-unsplash_1767115501536.jpg';

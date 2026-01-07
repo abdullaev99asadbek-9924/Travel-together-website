@@ -18,11 +18,13 @@ export default function Navbar({ onInquiryClick }: NavbarProps) {
       <div className="max-w-7xl mx-auto px-4">
         <div className="flex items-center justify-between h-16">
           <Link href="/" className="flex items-center gap-2" data-testid="link-logo">
-            <img 
-              src={logoImage} 
-              alt="Travel Together" 
-              className="h-12 w-auto object-contain"
-            />
+            <div className="bg-white rounded-md p-1">
+              <img 
+                src={logoImage} 
+                alt="Travel Together" 
+                className="h-10 w-auto object-contain"
+              />
+            </div>
           </Link>
 
           <div className="hidden lg:flex items-center gap-1">
