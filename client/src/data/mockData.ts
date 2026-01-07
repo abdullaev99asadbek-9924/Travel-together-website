@@ -585,7 +585,7 @@ export const tourDetails: Record<string, TourDetailData> = {
   '1': {
     id: '1',
     overviewImage: { 
-      src: 'https://images.unsplash.com/photo-1596484552834-6a58f850e0a1?w=800', 
+      src: '/attached_assets/farkhod-saydullaev-bsNsO0Uath8-unsplash_1767776481909.jpg', 
       alt: 'Khiva Kalta Minor Minaret with tourists and colorful market stalls', 
       city: 'Khiva' 
     },
@@ -795,9 +795,9 @@ Whether this is your first visit to Uzbekistan or a long-awaited dream, this Sil
   '2': {
     id: '2',
     overviewImage: { 
-      src: 'https://images.unsplash.com/photo-1600054800747-be294a6a0d26?w=800', 
-      alt: 'Tashkent Metro station with beautiful white arches and ornate ceiling', 
-      city: 'Tashkent' 
+      src: '/attached_assets/Screenshot_2025-12-26_at_21.43.44_1767776494608.png', 
+      alt: 'Samarkand Islamic Center at twilight with reflection', 
+      city: 'Samarkand' 
     },
     fullDescription: `Discover the Silk Road not only through its monuments, but through the hands, stories, and traditions that still keep it alive today.
 
@@ -1017,9 +1017,9 @@ Thoughtfully paced with late-morning sightseeing starts and comfortable travel d
   '3': {
     id: '3',
     overviewImage: { 
-      src: 'https://images.unsplash.com/photo-1587974928442-77dc3e0dba72?w=800', 
-      alt: 'Samarkand Islamic Center at twilight with reflection pool', 
-      city: 'Samarkand' 
+      src: '/attached_assets/Screenshot_2025-12-26_at_21.46.53_1767776501783.png', 
+      alt: 'Grand white mosque with turquoise domes and minarets', 
+      city: 'Tashkent' 
     },
     fullDescription: `This extraordinary journey reveals a lesser-known, deeply moving side of Uzbekistan — where legendary Silk Road cities meet vast deserts, disappearing seas, and resilient cultures shaped by nature and history.
 
