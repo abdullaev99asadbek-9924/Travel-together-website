@@ -584,11 +584,6 @@ export interface TourDetailData {
 export const tourDetails: Record<string, TourDetailData> = {
   '1': {
     id: '1',
-    overviewImage: { 
-      src: '/attached_assets/farkhod-saydullaev-bsNsO0Uath8-unsplash_1767777061850.jpg', 
-      alt: 'Khiva Kalta Minor Minaret with tourists and colorful market stalls', 
-      city: 'Khiva' 
-    },
     fullDescription: `Step into the heart of the ancient Silk Road and discover Uzbekistan — a land where empires rose, knowledge flourished, and traditions remain vibrantly alive.
 
 This carefully designed 8-day journey takes you through Uzbekistan's most iconic cities, blending UNESCO World Heritage sites, authentic local experiences, and comfortable travel at a relaxed pace. From the modern boulevards of Tashkent to the perfectly preserved medieval streets of Khiva, from Bukhara's sacred monuments to the legendary Registan of Samarkand, each day reveals a new layer of history, culture, and beauty.
