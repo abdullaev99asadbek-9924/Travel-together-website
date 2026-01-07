@@ -476,6 +476,18 @@ export const tours: Tour[] = [
     route: 'Tashkent – All Central Asia Highlights – Tashkent',
     highlights: ['4 Countries', 'All Major Cities', 'UNESCO Sites', 'Cultural Immersion'],
     type: 'MICE'
+  },
+  {
+    id: '3-stan',
+    name: 'Central Asia Silk Road & Nomadic Heritage Tour',
+    image: tour3StanCardImage,
+    description: 'Experience Central Asia at the crossroads of empires, cultures, and nomadic traditions across three remarkable countries.',
+    duration: '12 days',
+    price: 2499,
+    route: 'Uzbekistan – Kazakhstan – Kyrgyzstan',
+    highlights: ['3 Countries', 'Charyn Canyon', 'Yurt Stay', 'Eagle Hunting'],
+    type: 'Group',
+    featured: true
   }
 ];
 
