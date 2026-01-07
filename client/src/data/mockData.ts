@@ -59,7 +59,7 @@ import bukharaPoiKalon from '@assets/alexander-popovkin-_S7OzsJYc74-unsplash_176
 
 import tour1CardImage from '@assets/farkhod-saydullaev-bsNsO0Uath8-unsplash_1767783119868.jpg';
 import tour2CardImage from '@assets/pexels-nicole-ashley-rahayu-densmoor-3632088-9375982_1767783326419.jpg';
-import tour3StanCardImage from '@assets/pexels-white-noiise-77351716-16189182_(1)_1767787151671.jpg';
+import tour3StanCardImage from '@assets/pexels-white-noiise-77351716-16189182_(1)_1767787743037.jpg';
 
 export { logoImage };
 export const heroImage = heroImageAsset;
