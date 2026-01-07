@@ -4,7 +4,7 @@ import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import TripInquiryModal from '@/components/TripInquiryModal';
 import WhatsAppButton from '@/components/WhatsAppButton';
-import { tourDetails, tours } from '@/data/mockData';
+import { tourDetails, tours, stanTours } from '@/data/mockData';
 import { motion } from 'framer-motion';
 import { ArrowLeft, Clock, MapPin, Check, X, Star, Calendar, Users, Utensils, Bed, Car, Camera } from 'lucide-react';
 import { Link } from 'wouter';
@@ -25,7 +25,21 @@ export default function TourDetail() {
   const [modalOpen, setModalOpen] = useState(false);
 
   const tourDetail = tourDetails[tourId];
-  const basicTour = tours.find(t => t.id === tourId);
+  const regularTour = tours.find(t => t.id === tourId);
+  const stanTour = stanTours.find(t => t.id === tourId);
+  
+  const basicTour = regularTour || (stanTour ? {
+    id: stanTour.id,
+    name: stanTour.name,
+    image: stanTour.image,
+    description: stanTour.description,
+    duration: stanTour.duration,
+    price: stanTour.price,
+    route: stanTour.countries.join(' – '),
+    highlights: stanTour.highlights,
+    type: 'Multi-Country' as const,
+    featured: true
+  } : null);
 
   if (!basicTour) {
     return (

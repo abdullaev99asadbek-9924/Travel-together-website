@@ -59,6 +59,7 @@ import bukharaPoiKalon from '@assets/alexander-popovkin-_S7OzsJYc74-unsplash_176
 
 import tour1CardImage from '@assets/farkhod-saydullaev-bsNsO0Uath8-unsplash_1767783119868.jpg';
 import tour2CardImage from '@assets/pexels-nicole-ashley-rahayu-densmoor-3632088-9375982_1767783326419.jpg';
+import tour3StanCardImage from '@assets/pexels-white-noiise-77351716-16189182_(1)_1767787151671.jpg';
 
 export { logoImage };
 export const heroImage = heroImageAsset;
@@ -128,13 +129,13 @@ export interface StanTour {
 export const stanTours: StanTour[] = [
   {
     id: '3-stan',
-    name: '3-Stan Adventure',
-    countries: ['Uzbekistan', 'Kyrgyzstan', 'Kazakhstan'],
+    name: 'Central Asia Silk Road & Nomadic Heritage Tour',
+    countries: ['Uzbekistan', 'Kazakhstan', 'Kyrgyzstan'],
     duration: '12 days',
     price: 2499,
-    description: 'Experience the heart of Central Asia across three remarkable countries. From the ancient Silk Road cities of Uzbekistan to the nomadic traditions of Kyrgyzstan and the modern marvels of Kazakhstan.',
-    highlights: ['Samarkand & Bukhara', 'Issyk-Kul Lake', 'Almaty & Charyn Canyon', 'Nomadic Yurt Stay'],
-    image: samarkandImage
+    description: 'This immersive journey invites you to experience Central Asia at the crossroads of empires, cultures, and nomadic traditions. From the grand Silk Road cities to the open landscapes and living traditions of the steppe and mountains.',
+    highlights: ['UNESCO Silk Road Cities', 'Charyn Canyon', 'Issyk-Kul Yurt Stay', 'Eagle Hunting Demo'],
+    image: tour3StanCardImage
   },
   {
     id: '5-stan',
@@ -1228,6 +1229,269 @@ Thoughtfully paced with rest days, scenic transfers, and immersive experiences, 
       'Personal expenses',
       'Transport for personal needs',
       'Shopping and other personal purchases'
+    ],
+    upgrades: {
+      hotels: [
+        'Boutique hotels (premium category)',
+        '4-star hotels — comfort upgrade',
+        '5-star luxury hotels — top-tier option'
+      ],
+      transport: [
+        'Business-class train seats',
+        'VIP transfers'
+      ],
+      meals: [
+        'Half-Board (Breakfast + Dinner)',
+        'Full-Board (Breakfast + Lunch + Dinner)',
+        'Premium dining experiences'
+      ]
+    },
+    optionalExperiences: [
+      'Somsa baking workshop',
+      'Horse riding in countryside',
+      'Archery experience',
+      'Seasonal cotton-picking experience',
+      'Desert activities',
+      'Folklore shows and cultural evenings'
+    ]
+  },
+  '3-stan': {
+    id: '3-stan',
+    fullDescription: `This immersive journey invites you to experience Central Asia as it has been lived for centuries — at the crossroads of empires, cultures, and nomadic traditions.
+
+The Central Asia Silk Road & Nomadic Heritage Tour weaves together the grand cities of the ancient Silk Road with the open landscapes and living traditions of the steppe and mountains. From the vibrant capital of Tashkent to the modern elegance of Almaty, the nomadic heart of Kyrgyzstan, and the legendary cities of Samarkand, Bukhara, and Khiva, this journey offers a rare opportunity to explore three countries in one seamless experience.
+
+Discover medieval madrasahs and sacred mosques, wander through bustling bazaars, and admire architectural masterpieces that once welcomed caravans from China to Europe. Beyond the cities, encounter the nomadic soul of Central Asia — witness traditional eagle hunting, spend a night in a Kyrgyz yurt by Issyk-Kul Lake, and travel through vast deserts that echo with centuries of movement and trade.
+
+Designed with comfort and balance in mind, this tour combines carefully paced sightseeing with authentic cultural experiences, comfortable transportation, and thoughtfully selected accommodations — allowing you to connect deeply with the land, the people, and their enduring heritage.`,
+    highlights: [
+      'Travel across Uzbekistan, Kazakhstan, and Kyrgyzstan following the ancient Silk Road',
+      'Discover UNESCO Silk Road Cities: Samarkand, Bukhara, and Khiva',
+      'Explore vibrant capitals: Tashkent, Almaty, and Bishkek',
+      'Experience Charyn Canyon\'s Valley of Castles',
+      'Stay in a traditional Kyrgyz yurt at Issyk-Kul Lake',
+      'Witness an authentic eagle hunting demonstration',
+      'Join a Samarkand plov cooking workshop',
+      'Cross the Kyzylkum Desert following historic caravan paths',
+      'Walk through cities that were centers of Islamic scholarship'
+    ],
+    perfectFor: [
+      'Travelers seeking a complete Central Asia experience',
+      'Culture, history, and Silk Road enthusiasts',
+      'Adventure and nature lovers with a cultural focus',
+      'Small groups, couples, and private travelers',
+      'First-time visitors wanting depth without rush'
+    ],
+    itinerary: [
+      {
+        title: 'Tashkent Arrival & Rest',
+        subtitle: 'Welcome to Uzbekistan',
+        activities: [
+          'Arrival at Tashkent International Airport',
+          'Meet your driver and transfer to the hotel',
+          'Check-in and rest after your flight',
+          'Day kept free to recover from jet lag'
+        ],
+        overnight: 'Tashkent'
+      },
+      {
+        title: 'Tashkent City Tour → Flight to Almaty',
+        subtitle: 'Capital Highlights & Border Crossing',
+        activities: [
+          'Khast-Imam Complex (Uthman Quran)',
+          'Barak-Khan Madrasah & Tillya-Sheikh Mosque',
+          'Chorsu Bazaar (Old City)',
+          'Kukeldash Madrasah',
+          'Tashkent Metro architectural stations',
+          'Amir Timur Square & Independence Square',
+          'Afternoon transfer to airport',
+          'Flight: Tashkent → Almaty'
+        ],
+        meals: 'Breakfast',
+        overnight: 'Almaty'
+      },
+      {
+        title: 'Almaty Full-Day City Tour',
+        subtitle: 'Cultural Heart of Kazakhstan',
+        activities: [
+          'Panfilov Park & Zenkov Cathedral',
+          'Museum of National Musical Instruments',
+          'Green Bazaar & Rakhat Chocolate Shop',
+          'Arbat pedestrian street & historic Lumiere Cinema',
+          'Republic Square & Monument of Independence',
+          'Central State Museum (Golden Man)',
+          'Kok Tobe Hill sunset panoramic views'
+        ],
+        meals: 'Breakfast, Lunch',
+        overnight: 'Almaty'
+      },
+      {
+        title: 'Almaty → Charyn Canyon → Bishkek',
+        subtitle: 'Valley of Castles',
+        activities: [
+          'Morning departure to Charyn Canyon',
+          'Walk through the Valley of Castles',
+          'Canyon landscapes and photo stops',
+          'Continue journey toward Bishkek',
+          'Border crossing: Kazakhstan → Kyrgyzstan',
+          'Hotel check-in in Bishkek'
+        ],
+        meals: 'Breakfast, Lunch',
+        overnight: 'Bishkek'
+      },
+      {
+        title: 'Bishkek City Tour → Issyk-Kul',
+        subtitle: 'Capital to Alpine Lake',
+        activities: [
+          'Short Bishkek city tour',
+          'Ala-Too Square',
+          'National Museum (outside)',
+          'Osh Bazaar',
+          'Drive to Burana Tower (UNESCO Silk Road site)',
+          'Scenic drive to Issyk-Kul Lake',
+          'Arrival in Bokonbaevo',
+          'Check-in at traditional Kyrgyz yurt camp',
+          'Traditional dinner'
+        ],
+        meals: 'Breakfast, Lunch, Dinner',
+        overnight: 'Yurt Camp (Bokonbaevo)'
+      },
+      {
+        title: 'Eagle Hunting → Bishkek → Samarkand',
+        subtitle: 'Nomadic Traditions & Flight to Uzbekistan',
+        activities: [
+          'Eagle hunting demonstration',
+          'Scenic drive back to Bishkek',
+          'Transfer to airport',
+          'Flight: Bishkek → Tashkent → Samarkand',
+          'Border crossing: Kyrgyzstan → Uzbekistan',
+          'Hotel transfer in Samarkand'
+        ],
+        meals: 'Breakfast',
+        overnight: 'Samarkand'
+      },
+      {
+        title: 'Samarkand Full-Day Tour & Plov Workshop',
+        subtitle: 'Legendary Silk Road City',
+        activities: [
+          'Registan Square',
+          'Gur-e-Amir Mausoleum',
+          'Bibi-Khanym Mosque',
+          'Siyob Bazaar',
+          'Shah-i-Zinda Necropolis',
+          'Ulugh Beg Observatory',
+          'Plov cooking workshop with lunch',
+          'Free evening'
+        ],
+        meals: 'Breakfast, Lunch',
+        overnight: 'Samarkand'
+      },
+      {
+        title: 'Samarkand → Bukhara | Folklore Workshop',
+        subtitle: 'Train Journey to Holy City',
+        activities: [
+          'Transfer to Bukhara by train',
+          'Afternoon walking tour',
+          'Lyabi-Hauz Ensemble',
+          'Traditional trading domes',
+          'Folklore & handicraft workshop'
+        ],
+        meals: 'Breakfast, Dinner',
+        overnight: 'Bukhara'
+      },
+      {
+        title: 'Bukhara Full-Day City Tour',
+        subtitle: 'Sacred Heritage',
+        activities: [
+          'Ark Fortress',
+          'Bolo-Hauz Mosque',
+          'Poi-Kalyan Complex',
+          'Mir-i-Arab Madrasah',
+          'Samanid Mausoleum',
+          'Chor-Minor',
+          'Free evening'
+        ],
+        meals: 'Breakfast, Lunch',
+        overnight: 'Bukhara'
+      },
+      {
+        title: 'Bukhara → Khiva (Desert Drive)',
+        subtitle: 'Ancient Caravan Route',
+        activities: [
+          'Drive through the Kyzylkum Desert',
+          'Follow the ancient Silk Road route',
+          'Photo stop at Amu Darya River',
+          'Arrival in Khiva',
+          'Rest or gentle evening walk around Ichan-Kala walls'
+        ],
+        meals: 'Breakfast, Lunch',
+        overnight: 'Khiva'
+      },
+      {
+        title: 'Khiva Full-Day Tour',
+        subtitle: 'UNESCO Living Museum',
+        activities: [
+          'Explore UNESCO-listed Ichan-Kala',
+          'Kalta Minor Minaret',
+          'Kunya Ark Fortress',
+          'Tash-Hauli Palace',
+          'Juma Mosque',
+          'Islam Khoja Minaret',
+          'Mausoleums of Khiva Khans'
+        ],
+        meals: 'Breakfast, Lunch',
+        overnight: 'Khiva'
+      },
+      {
+        title: 'Khiva → Tashkent → Departure',
+        subtitle: 'Farewell to Central Asia',
+        activities: [
+          'Transfer to Urgench Airport',
+          'Flight: Urgench → Tashkent',
+          'International departure',
+          'End of services'
+        ],
+        meals: 'Breakfast'
+      }
+    ],
+    included: {
+      accommodation: [
+        '11 nights in carefully selected 3-4 star boutique hotels',
+        '1 night in traditional Kyrgyz yurt camp at Issyk-Kul',
+        'Early check-in / late check-out where required by flight schedule'
+      ],
+      meals: [
+        'Full board: Daily breakfast, lunch, and dinner',
+        'Samarkand plov cooking workshop',
+        'Traditional Kyrgyz home-style dinner',
+        'Folklore dinner with live music in Bukhara'
+      ],
+      transportation: [
+        'All domestic and regional flights within Central Asia',
+        'All airport transfers',
+        'Private vehicle for all land transportation',
+        'Intercity transfers by coach/train/flight as per itinerary'
+      ],
+      experiences: [
+        'All sightseeing and entrance fees',
+        'Eagle hunting demonstration in Kyrgyzstan',
+        'Visit to Charyn Canyon Valley of Castles',
+        'Visits to UNESCO World Heritage Sites',
+        'Cultural workshops (folklore / handicrafts)',
+        'Professional English-speaking local guides',
+        'Dedicated tour coordinator & 24/7 support',
+        'All taxes, road tolls, and service charges'
+      ]
+    },
+    notIncluded: [
+      'International flights to Central Asia',
+      'Visa fees and visa support charges',
+      'Travel insurance',
+      'Personal expenses (laundry, mini-bar, phone calls)',
+      'Additional beverages',
+      'Optional activities not mentioned',
+      'Camera/video fees at monuments',
+      'Tips for guides, drivers, and hotel staff'
     ],
     upgrades: {
       hotels: [

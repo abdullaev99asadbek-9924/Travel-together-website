@@ -245,14 +245,24 @@ export default function CentralAsiaOverview() {
                       <span className="text-xs text-muted-foreground">From</span>
                       <p className="text-xl font-bold text-foreground">${tour.price.toLocaleString()}</p>
                     </div>
-                    <Button
-                      onClick={() => setModalOpen(true)}
-                      className="group/btn"
-                      data-testid={`button-inquire-${tour.id}`}
-                    >
-                      Inquire Now
-                      <ArrowRight className="h-4 w-4 ml-2 transition-transform group-hover/btn:translate-x-1" />
-                    </Button>
+                    <div className="flex gap-2">
+                      <Link href={`/tours/${tour.id}`}>
+                        <Button
+                          variant="outline"
+                          data-testid={`button-details-${tour.id}`}
+                        >
+                          View Details
+                        </Button>
+                      </Link>
+                      <Button
+                        onClick={() => setModalOpen(true)}
+                        className="group/btn"
+                        data-testid={`button-inquire-${tour.id}`}
+                      >
+                        Inquire Now
+                        <ArrowRight className="h-4 w-4 ml-2 transition-transform group-hover/btn:translate-x-1" />
+                      </Button>
+                    </div>
                   </div>
                 </CardContent>
               </Card>
