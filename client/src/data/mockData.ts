@@ -585,7 +585,7 @@ export const tourDetails: Record<string, TourDetailData> = {
   '1': {
     id: '1',
     overviewImage: { 
-      src: '/attached_assets/farkhod-saydullaev-bsNsO0Uath8-unsplash_1767776481909.jpg', 
+      src: '/attached_assets/farkhod-saydullaev-bsNsO0Uath8-unsplash_1767777061850.jpg', 
       alt: 'Khiva Kalta Minor Minaret with tourists and colorful market stalls', 
       city: 'Khiva' 
     },
