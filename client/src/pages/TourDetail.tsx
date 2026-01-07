@@ -122,6 +122,41 @@ export default function TourDetail() {
                   </CardContent>
                 </Card>
 
+                {tourDetail?.galleryImages && tourDetail.galleryImages.length > 0 && (
+                  <Card>
+                    <CardHeader>
+                      <CardTitle className="font-serif flex items-center gap-2">
+                        <Camera className="h-5 w-5 text-primary" />
+                        Destination Gallery
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3" data-testid="tour-gallery">
+                        {tourDetail.galleryImages.map((photo, index) => (
+                          <div 
+                            key={index} 
+                            className="relative aspect-square overflow-hidden rounded-lg group cursor-pointer"
+                            data-testid={`gallery-image-${index}`}
+                          >
+                            <img
+                              src={photo.src}
+                              alt={photo.alt}
+                              className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                              <div className="absolute bottom-2 left-2 right-2">
+                                <Badge variant="secondary" className="text-xs bg-white/90 text-foreground">
+                                  {photo.city}
+                                </Badge>
+                              </div>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </CardContent>
+                  </Card>
+                )}
+
                 <Card>
                   <CardHeader>
                     <CardTitle className="font-serif flex items-center gap-2">

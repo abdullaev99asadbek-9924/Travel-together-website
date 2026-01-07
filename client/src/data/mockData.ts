@@ -33,8 +33,69 @@ import testimonial2 from '@assets/stock_images/professional_man_por_72f2f550.jpg
 import testimonial3 from '@assets/stock_images/professional_woman_p_94930fbf.jpg';
 import testimonial4 from '@assets/stock_images/professional_man_por_aa18cf74.jpg';
 
+import tashkentMetroWhite from '@assets/pexels-nicole-ashley-rahayu-densmoor-3632088-9375990_1767773474179.jpg';
+import tashkentMetroGreen from '@assets/pexels-axp-photography-500641970-19227969_1767773483779.jpg';
+import tashkentHastiImom from '@assets/pexels-nicole-ashley-rahayu-densmoor-3632088-9375982_1767773498578.jpg';
+import tashkentIslamicCenter from '@assets/Screenshot_2025-12-26_at_21.43.44_1767773652645.png';
+import tashkentDomeInterior from '@assets/Screenshot_2025-12-26_at_21.51.32_1767773657838.png';
+import tashkentMemorial from '@assets/pexels-mustafa-kurt-57039486-9686851_1767773765147.jpg';
+import tashkentMetroDome from '@assets/pexels-axp-photography-500641970-19227948_1767774780367.jpg';
+
+import khivaMinaretSunset from '@assets/farkhod-saydullaev-3jN1sNCboxQ-unsplash_1767774810547.jpg';
+import khivaWoodenColumns from '@assets/farkhod-saydullaev-RI3hGqoJj0c-unsplash_1767774814031.jpg';
+import khivaKaltaMinor from '@assets/farkhod-saydullaev-bsNsO0Uath8-unsplash_1767774818236.jpg';
+
+import samarkandGoldDome from '@assets/pexels-farhan-k-696980007-18075650_(1)_1767774907421.jpg';
+import samarkandRegistanDay from '@assets/uzbekistan-2636505_1280_1767774916820.jpg';
+import samarkandBibiKhanym from '@assets/bibi-xanom-196944_1280_1767774926685.jpg';
+import samarkandBibiKhanymSide from '@assets/baqbergen-atabayev-tmEwIhBlmy0-unsplash_1767774930303.jpg';
+import samarkandRegistanNight from '@assets/snowscat-JI2I843lx4w-unsplash_1767774936235.jpg';
+import samarkandCarvedWindow from '@assets/yumi-kim-4rJnEFhhEDE-unsplash_1767774949547.jpg';
+import samarkandRegistanNightClose from '@assets/sultonbek-ikromov-VtVPNYiulAM-unsplash_1767774966755.jpg';
+import samarkandWhiteMosque from '@assets/Screenshot_2025-12-26_at_21.46.53_1767775032314.png';
+
+import bukharaLabiHauz from '@assets/abdy-ta-8DNT35WI090-unsplash_1767775097579.jpg';
+import bukharaPoiKalon from '@assets/alexander-popovkin-_S7OzsJYc74-unsplash_1767775102454.jpg';
+
 export { logoImage };
 export const heroImage = heroImageAsset;
+
+export interface CityPhoto {
+  src: string;
+  alt: string;
+  city: string;
+}
+
+export const cityPhotos: Record<string, CityPhoto[]> = {
+  tashkent: [
+    { src: tashkentMetroWhite, alt: 'Tashkent Metro Station with white arches', city: 'Tashkent' },
+    { src: tashkentMetroGreen, alt: 'Tashkent Metro with green columns', city: 'Tashkent' },
+    { src: tashkentHastiImom, alt: 'Hasti Imam Complex', city: 'Tashkent' },
+    { src: tashkentIslamicCenter, alt: 'Islamic Center at night', city: 'Tashkent' },
+    { src: tashkentDomeInterior, alt: 'Mosque dome interior', city: 'Tashkent' },
+    { src: tashkentMemorial, alt: 'Memorial monument', city: 'Tashkent' },
+    { src: tashkentMetroDome, alt: 'Metro station with ornate dome', city: 'Tashkent' },
+  ],
+  khiva: [
+    { src: khivaMinaretSunset, alt: 'Khiva minarets at sunset', city: 'Khiva' },
+    { src: khivaWoodenColumns, alt: 'Juma Mosque wooden columns', city: 'Khiva' },
+    { src: khivaKaltaMinor, alt: 'Kalta Minor minaret', city: 'Khiva' },
+  ],
+  samarkand: [
+    { src: samarkandGoldDome, alt: 'Gur-e-Amir golden dome interior', city: 'Samarkand' },
+    { src: samarkandRegistanDay, alt: 'Registan Square by day', city: 'Samarkand' },
+    { src: samarkandBibiKhanym, alt: 'Bibi-Khanym Mosque', city: 'Samarkand' },
+    { src: samarkandBibiKhanymSide, alt: 'Bibi-Khanym side view', city: 'Samarkand' },
+    { src: samarkandRegistanNight, alt: 'Registan at night', city: 'Samarkand' },
+    { src: samarkandCarvedWindow, alt: 'View through carved window', city: 'Samarkand' },
+    { src: samarkandRegistanNightClose, alt: 'Registan illuminated at night', city: 'Samarkand' },
+    { src: samarkandWhiteMosque, alt: 'Minor Mosque with reflection', city: 'Samarkand' },
+  ],
+  bukhara: [
+    { src: bukharaLabiHauz, alt: 'Lyabi Hauz pool at sunset', city: 'Bukhara' },
+    { src: bukharaPoiKalon, alt: 'Poi Kalon complex', city: 'Bukhara' },
+  ],
+};
 
 export interface Republic {
   id: string;
@@ -495,6 +556,7 @@ export interface ItineraryDay {
   activities: string[];
   meals?: string;
   overnight?: string;
+  image?: string;
 }
 
 export interface TourDetailData {
@@ -502,6 +564,7 @@ export interface TourDetailData {
   fullDescription: string;
   highlights: string[];
   perfectFor?: string[];
+  galleryImages?: { src: string; alt: string; city: string }[];
   itinerary: ItineraryDay[];
   included: {
     accommodation?: string[];
@@ -521,6 +584,12 @@ export interface TourDetailData {
 export const tourDetails: Record<string, TourDetailData> = {
   '1': {
     id: '1',
+    galleryImages: [
+      ...cityPhotos.tashkent.slice(0, 3),
+      ...cityPhotos.khiva,
+      ...cityPhotos.bukhara,
+      ...cityPhotos.samarkand.slice(0, 4),
+    ],
     fullDescription: `Step into the heart of the ancient Silk Road and discover Uzbekistan — a land where empires rose, knowledge flourished, and traditions remain vibrantly alive.
 
 This carefully designed 8-day journey takes you through Uzbekistan's most iconic cities, blending UNESCO World Heritage sites, authentic local experiences, and comfortable travel at a relaxed pace. From the modern boulevards of Tashkent to the perfectly preserved medieval streets of Khiva, from Bukhara's sacred monuments to the legendary Registan of Samarkand, each day reveals a new layer of history, culture, and beauty.
@@ -726,6 +795,12 @@ Whether this is your first visit to Uzbekistan or a long-awaited dream, this Sil
   },
   '2': {
     id: '2',
+    galleryImages: [
+      ...cityPhotos.tashkent.slice(0, 4),
+      ...cityPhotos.samarkand.slice(0, 3),
+      ...cityPhotos.bukhara,
+      ...cityPhotos.khiva,
+    ],
     fullDescription: `Discover the Silk Road not only through its monuments, but through the hands, stories, and traditions that still keep it alive today.
 
 Living Silk Road: Crafts, Culture & Ancient Cities is an in-depth cultural journey designed for travelers who seek authenticity, creativity, and meaningful human connection. This experience takes you beyond famous landmarks into the heart of Uzbekistan's artisan communities, where centuries-old crafts are still practiced with pride and passion.
@@ -943,6 +1018,12 @@ Thoughtfully paced with late-morning sightseeing starts and comfortable travel d
   },
   '3': {
     id: '3',
+    galleryImages: [
+      ...cityPhotos.tashkent.slice(0, 3),
+      ...cityPhotos.khiva,
+      ...cityPhotos.bukhara,
+      ...cityPhotos.samarkand.slice(0, 5),
+    ],
     fullDescription: `This extraordinary journey reveals a lesser-known, deeply moving side of Uzbekistan — where legendary Silk Road cities meet vast deserts, disappearing seas, and resilient cultures shaped by nature and history.
 
 The Uzbekistan & Aral Sea Discovery Journey is designed for travelers who seek more than classical sightseeing. It combines the grandeur of UNESCO-listed cities with remote landscapes and powerful human stories, offering insight into both the past glories and modern realities of Central Asia.
