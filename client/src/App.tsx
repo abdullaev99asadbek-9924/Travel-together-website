@@ -14,6 +14,7 @@ import About from "@/pages/About";
 import Partners from "@/pages/Partners";
 import Blog from "@/pages/Blog";
 import Contact from "@/pages/Contact";
+import PrivacyPolicy from "@/pages/PrivacyPolicy";
 import NotFound from "@/pages/not-found";
 
 function ScrollToTop() {
@@ -39,6 +40,7 @@ function Router() {
       <Route path="/partners" component={Partners} />
       <Route path="/blog" component={Blog} />
       <Route path="/contact" component={Contact} />
+      <Route path="/privacy-policy" component={PrivacyPolicy} />
       <Route component={NotFound} />
     </Switch>
   );

@@ -123,7 +123,7 @@ export default function Footer() {
             2024 {companyInfo.name}. All rights reserved.
           </p>
           <div className="flex gap-6">
-            <Link href="#" className="text-sidebar-foreground/60 hover:text-primary text-sm transition-colors" data-testid="link-privacy">
+            <Link href="/privacy-policy" className="text-sidebar-foreground/60 hover:text-primary text-sm transition-colors" data-testid="link-privacy">
               Privacy Policy
             </Link>
             <Link href="#" className="text-sidebar-foreground/60 hover:text-primary text-sm transition-colors" data-testid="link-terms">
