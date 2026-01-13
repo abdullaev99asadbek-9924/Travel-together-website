@@ -126,10 +126,13 @@ export default function Footer() {
             <Link href="/privacy-policy" className="text-sidebar-foreground/60 hover:text-primary text-sm transition-colors" data-testid="link-privacy">
               Privacy Policy
             </Link>
-            <Link href="#" className="text-sidebar-foreground/60 hover:text-primary text-sm transition-colors" data-testid="link-terms">
+            <Link href="/terms-of-service" className="text-sidebar-foreground/60 hover:text-primary text-sm transition-colors" data-testid="link-terms">
               Terms of Service
             </Link>
-            <Link href="#" className="text-sidebar-foreground/60 hover:text-primary text-sm transition-colors" data-testid="link-sustainability">
+            <Link href="/booking-terms" className="text-sidebar-foreground/60 hover:text-primary text-sm transition-colors" data-testid="link-booking-terms">
+              Booking Terms
+            </Link>
+            <Link href="/sustainability" className="text-sidebar-foreground/60 hover:text-primary text-sm transition-colors" data-testid="link-sustainability">
               Sustainability
             </Link>
           </div>

@@ -15,6 +15,9 @@ import Partners from "@/pages/Partners";
 import Blog from "@/pages/Blog";
 import Contact from "@/pages/Contact";
 import PrivacyPolicy from "@/pages/PrivacyPolicy";
+import TermsOfService from "@/pages/TermsOfService";
+import BookingTerms from "@/pages/BookingTerms";
+import Sustainability from "@/pages/Sustainability";
 import NotFound from "@/pages/not-found";
 
 function ScrollToTop() {
@@ -41,6 +44,9 @@ function Router() {
       <Route path="/blog" component={Blog} />
       <Route path="/contact" component={Contact} />
       <Route path="/privacy-policy" component={PrivacyPolicy} />
+      <Route path="/terms-of-service" component={TermsOfService} />
+      <Route path="/booking-terms" component={BookingTerms} />
+      <Route path="/sustainability" component={Sustainability} />
       <Route component={NotFound} />
     </Switch>
   );
