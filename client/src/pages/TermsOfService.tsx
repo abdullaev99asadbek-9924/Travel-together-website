@@ -38,7 +38,10 @@ export default function TermsOfService() {
           <section className="mb-8">
             <h2 className="text-2xl font-semibold text-foreground mb-4">2. Company Information & Legal Status</h2>
             <p className="text-muted-foreground leading-relaxed">
-              Travel Together is a government-licensed inbound tour operator and destination management company operating under the laws of the Republic of Uzbekistan.
+              Travel Together is operated by "TRAVEL TOGETHER" Mas'uliyati Cheklangan Jamiyat, a government-licensed travel company registered in the Republic of Uzbekistan.
+            </p>
+            <p className="text-muted-foreground leading-relaxed mt-4">
+              <strong>Tourism License No.:</strong> L-4180878
             </p>
             <p className="text-muted-foreground leading-relaxed mt-4">
               License issued by the Ministry of Tourism and Cultural Heritage of Uzbekistan.

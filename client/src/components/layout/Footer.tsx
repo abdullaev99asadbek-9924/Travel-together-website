@@ -120,7 +120,7 @@ export default function Footer() {
 
         <div className="border-t border-sidebar-border mt-10 pt-6 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-sidebar-foreground/60 text-sm">
-            2024 {companyInfo.name}. All rights reserved.
+            Copyright © 2023–2026 Travel Together LLC. All Rights Reserved.
           </p>
           <div className="flex gap-6">
             <Link href="/privacy-policy" className="text-sidebar-foreground/60 hover:text-primary text-sm transition-colors" data-testid="link-privacy">
