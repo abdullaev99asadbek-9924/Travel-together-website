@@ -296,7 +296,7 @@ export const destinations: Destination[] = [
     category: 'silk-road'
   },
   {
-    id: '12',
+    id: '13',
     name: 'Kokand',
     country: 'Uzbekistan',
     image: kokandPalaceImage,
