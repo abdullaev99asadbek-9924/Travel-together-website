@@ -12,6 +12,7 @@ import DestinationCategoryPage from "@/pages/DestinationCategory";
 import CentralAsiaOverview from "@/pages/CentralAsiaOverview";
 import SilkRoadCities from "@/pages/SilkRoadCities";
 import NatureAdventure from "@/pages/NatureAdventure";
+import ModernCapitals from "@/pages/ModernCapitals";
 import About from "@/pages/About";
 import Partners from "@/pages/Partners";
 import Blog from "@/pages/Blog";
@@ -42,6 +43,7 @@ function Router() {
       <Route path="/destinations/central-asia-overview" component={CentralAsiaOverview} />
       <Route path="/destinations/silk-road-cities" component={SilkRoadCities} />
       <Route path="/destinations/nature-adventure" component={NatureAdventure} />
+      <Route path="/destinations/modern-capitals" component={ModernCapitals} />
       <Route path="/destinations/:category" component={DestinationCategoryPage} />
       <Route path="/about" component={About} />
       <Route path="/partners" component={Partners} />

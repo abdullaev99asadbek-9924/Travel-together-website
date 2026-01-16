@@ -74,6 +74,12 @@ import aralSeaNewImage from '@assets/tim-broadbent-BN0WGZh1jT4-unsplash_17685562
 import charynCanyonNewImage from '@assets/gwangjin-go-KEpN8njhOQ4-unsplash_(1)_1768556256916.jpg';
 import darvazaNewImage from '@assets/snowscat-LKozMD_vEJM-unsplash_(1)_1768556293037.jpg';
 
+import tashkentCapitalImage from '@assets/zbs-Fu7Xar6MAhU-unsplash_(1)_1768558927261.jpg';
+import astanaImage from '@assets/andrey-olesko-teR7k5E_AeE-unsplash_1768558934589.jpg';
+import bishkekNewImage from '@assets/mike-dudin-I1wB8lmDEoU-unsplash_1768559004165.jpg';
+import dushanbeImage from '@assets/kirill-talalaev-PkJ7kRQZmHo-unsplash_1768559075501.jpg';
+import ashgabatNewImage from '@assets/nikolai-kolosov-jUoz_IPINaM-unsplash_1768559124638.jpg';
+
 export { logoImage };
 export const heroImage = heroImageAsset;
 
@@ -359,9 +365,9 @@ export const destinations: Destination[] = [
     id: '8',
     name: 'Ashgabat',
     country: 'Turkmenistan',
-    image: ashgabatImage,
-    description: 'The futuristic white marble capital of Turkmenistan, known for its surreal architecture and grand monuments.',
-    attractions: ['Neutrality Monument', 'Turkmenbashi Ruhy Mosque', 'Wedding Palace', 'National Museum'],
+    image: ashgabatNewImage,
+    description: 'One of the most unique capitals in the world, famous for its striking white marble buildings and futuristic design. Holds multiple Guinness World Records.',
+    attractions: ['White Marble Buildings', 'Neutrality Monument', 'Wedding Palace', 'National Museum'],
     category: 'modern-capitals'
   },
   {
@@ -386,9 +392,27 @@ export const destinations: Destination[] = [
     id: '11',
     name: 'Bishkek',
     country: 'Kyrgyzstan',
-    image: kyrgyzstanImage,
-    description: 'The laid-back capital of Kyrgyzstan, a gateway to stunning mountain landscapes and nomadic traditions.',
-    attractions: ['Ala-Too Square', 'Osh Bazaar', 'State Historical Museum', 'Victory Square'],
+    image: bishkekNewImage,
+    description: 'Set against the dramatic backdrop of the Tian Shan mountains, a city where nature is always within reach with wide boulevards and leafy parks.',
+    attractions: ['Ala-Too Square', 'Osh Bazaar', 'Tian Shan Views', 'Café Culture'],
+    category: 'modern-capitals'
+  },
+  {
+    id: '16',
+    name: 'Astana',
+    country: 'Kazakhstan',
+    image: astanaImage,
+    description: 'A symbol of Kazakhstan\'s modern ambition, rising dramatically from the open steppe with bold architecture and iconic landmarks by world-famous architects.',
+    attractions: ['Baiterek Tower', 'Khan Shatyr', 'Nur-Astana Mosque', 'Modern Architecture'],
+    category: 'modern-capitals'
+  },
+  {
+    id: '17',
+    name: 'Dushanbe',
+    country: 'Tajikistan',
+    image: dushanbeImage,
+    description: 'A capital of elegance and calm, featuring wide avenues, impressive monuments, and beautifully landscaped parks reflecting Tajikistan\'s deep Persian roots.',
+    attractions: ['Rudaki Park', 'National Museum', 'Ismoili Somoni Monument', 'Grand Avenues'],
     category: 'modern-capitals'
   },
   {
