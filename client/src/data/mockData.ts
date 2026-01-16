@@ -68,6 +68,12 @@ import mervRuinsNew from '@assets/Screenshot_2025-12-29_at_14.46.28_176854310108
 import kokandPalaceImage from '@assets/Screenshot_2026-01-15_at_12.06.33_1768543114520.png';
 import samarkandMinorMosque from '@assets/Screenshot_2025-12-26_at_21.46.53_1768543151849.png';
 
+import issykKulNewImage from '@assets/mike-dudin-2QOzZDO_1oo-unsplash_1768555309709.jpg';
+import sevenLakesImage from '@assets/dilshod-hojiboev-f_Tno2Qw5FA-unsplash_1768555436335.jpg';
+import aralSeaNewImage from '@assets/tim-broadbent-BN0WGZh1jT4-unsplash_1768556210149.jpg';
+import charynCanyonNewImage from '@assets/gwangjin-go-KEpN8njhOQ4-unsplash_(1)_1768556256916.jpg';
+import darvazaNewImage from '@assets/snowscat-LKozMD_vEJM-unsplash_(1)_1768556293037.jpg';
+
 export { logoImage };
 export const heroImage = heroImageAsset;
 
@@ -314,12 +320,30 @@ export const destinations: Destination[] = [
     category: 'overview'
   },
   {
+    id: '14',
+    name: 'Issyk-Kul Lake',
+    country: 'Kyrgyzstan',
+    image: issykKulNewImage,
+    description: 'One of the world\'s largest alpine lakes surrounded by the snow-capped Tian Shan Mountains, offering crystal-clear waters and authentic nomadic hospitality.',
+    attractions: ['Alpine Lake Views', 'Yurt Stays', 'Eagle Hunting', 'Mountain Hiking'],
+    category: 'nature-adventure'
+  },
+  {
+    id: '15',
+    name: 'Seven Lakes (Haft Kul)',
+    country: 'Tajikistan',
+    image: sevenLakesImage,
+    description: 'Hidden in the Fann Mountains, seven stunning lakes at different altitudes display unique colors from turquoise to emerald green.',
+    attractions: ['Turquoise Waters', 'Mountain Villages', 'Scenic Drives', 'Alpine Trekking'],
+    category: 'nature-adventure'
+  },
+  {
     id: '6',
     name: 'Aral Sea',
     country: 'Uzbekistan',
-    image: aralSeaImage,
-    description: 'Witness the dramatic transformation of this once-great sea, featuring the haunting ship graveyard at Muynak.',
-    attractions: ['Ship Graveyard', 'Muynak Museum', 'Desert Landscapes', 'Stunning Sunsets'],
+    image: aralSeaNewImage,
+    description: 'Once the world\'s fourth-largest lake, now a powerful landscape of vast salt plains, abandoned ships, and silent horizons telling a dramatic story.',
+    attractions: ['Ship Graveyard', 'Moynaq Museum', 'Desert Landscapes', 'Stunning Sunsets'],
     category: 'nature-adventure'
   },
   {
@@ -342,11 +366,11 @@ export const destinations: Destination[] = [
   },
   {
     id: '9',
-    name: 'Darvaza',
+    name: 'Darvaza Gas Crater',
     country: 'Turkmenistan',
-    image: darwazeImage,
-    description: 'The famous "Door to Hell" - a natural gas crater that has been burning since 1971, creating an otherworldly spectacle in the desert.',
-    attractions: ['Gates of Hell Crater', 'Desert Camping', 'Stargazing', 'Nomadic Experience'],
+    image: darvazaNewImage,
+    description: 'Known as the "Door to Hell", this burning gas crater glows intensely after sunset, creating one of the most surreal natural phenomena in the world.',
+    attractions: ['Burning Crater', 'Desert Camping', 'Stargazing', 'Nomadic Experience'],
     category: 'nature-adventure'
   },
   {
@@ -371,9 +395,9 @@ export const destinations: Destination[] = [
     id: '12',
     name: 'Charyn Canyon',
     country: 'Kazakhstan',
-    image: kazakhstanCharynImage,
-    description: 'Kazakhstan\'s answer to the Grand Canyon, featuring dramatic red rock formations and the stunning Valley of Castles.',
-    attractions: ['Valley of Castles', 'Charyn River', 'Hiking Trails', 'Eco Camping'],
+    image: charynCanyonNewImage,
+    description: 'Often compared to the Grand Canyon, this spectacular natural wonder features red rock formations, deep gorges, and the famous Valley of Castles.',
+    attractions: ['Valley of Castles', 'Red Rock Formations', 'Hiking Trails', 'Panoramic Views'],
     category: 'nature-adventure'
   }
 ];
