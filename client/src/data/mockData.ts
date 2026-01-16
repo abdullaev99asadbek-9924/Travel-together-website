@@ -254,8 +254,8 @@ export interface BlogPost {
 export const companyInfo = {
   name: 'Travel Together',
   tagline: 'Central Asia — Where Civilizations Met',
-  description: 'Travel Together stands as one of Uzbekistan\'s fastest-growing and most trusted DMCs and inbound travel agencies. We combine deep regional expertise with a modern, customer-focused approach to deliver exceptional travel experiences across Central Asia.',
-  mission: 'For us, travel is not just movement — it is discovery, connection, and meaning. Every journey is crafted with precision, tailored to our guests\' needs, and designed to deliver value far beyond expectations.',
+  description: 'Travel Together crafts unique, unforgettable journeys with seamless service and thoughtful attention to every detail.',
+  mission: '',
   stats: {
     uniqueTours: 28,
     happyTravelers: '2300+',
