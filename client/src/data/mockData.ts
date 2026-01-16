@@ -61,6 +61,13 @@ import tour1CardImage from '@assets/farkhod-saydullaev-bsNsO0Uath8-unsplash_1767
 import tour2CardImage from '@assets/pexels-nicole-ashley-rahayu-densmoor-3632088-9375982_1767783326419.jpg';
 import tour3StanCardImage from '@assets/pexels-white-noiise-77351716-16189182_(1)_1767787743037.jpg';
 
+import tashkentMinorMosqueNight from '@assets/Screenshot_2025-12-26_at_21.43.44_1768543057859.png';
+import khivaJumaMosqueColumns from '@assets/farkhod-saydullaev-RI3hGqoJj0c-unsplash_1768543080455.jpg';
+import bukharaPoiKalonNew from '@assets/alexander-popovkin-_S7OzsJYc74-unsplash_1768543088938.jpg';
+import mervRuinsNew from '@assets/Screenshot_2025-12-29_at_14.46.28_1768543101089.png';
+import kokandPalaceImage from '@assets/Screenshot_2026-01-15_at_12.06.33_1768543114520.png';
+import samarkandMinorMosque from '@assets/Screenshot_2025-12-26_at_21.46.53_1768543151849.png';
+
 export { logoImage };
 export const heroImage = heroImageAsset;
 
@@ -256,17 +263,17 @@ export const destinations: Destination[] = [
     id: '1',
     name: 'Samarkand',
     country: 'Uzbekistan',
-    image: samarkandImage,
-    description: 'The jewel of the Silk Road, featuring the legendary Registan Square and ancient Islamic architecture that takes your breath away.',
-    attractions: ['Registan Square', 'Shah-i-Zinda', 'Bibi-Khanym Mosque', 'Gur-e-Amir Mausoleum'],
+    image: samarkandMinorMosque,
+    description: 'Samarkand stands as one of the most legendary cities in world history. Once the capital of Amir Timur\'s vast empire, it was a center of science, architecture, and global trade. The city\'s crown jewel, Registan Square, is surrounded by magnificent madrasas that symbolize the intellectual power of the Silk Road. Samarkand is also home to the Imam al-Bukhari Complex, a sacred site for Muslims worldwide.',
+    attractions: ['Registan Square', 'Shah-i-Zinda', 'Bibi-Khanym Mosque', 'Imam al-Bukhari Complex'],
     category: 'silk-road'
   },
   {
     id: '2',
     name: 'Bukhara',
     country: 'Uzbekistan',
-    image: bukharaImage,
-    description: 'A living museum with over 140 protected monuments from the medieval Silk Road era, crowned by the iconic Kalyan Minaret.',
+    image: bukharaPoiKalonNew,
+    description: 'Bukhara is one of the best-preserved medieval cities in the world and a former center of Islamic scholarship, theology, and commerce. For centuries, it was a spiritual heart of Central Asia, earning recognition as a holy city of Islam. Its historic center is filled with mosques, madrasas, caravanserais, and ancient trading domes, including the Poi Kalyan Ensemble and Ark Fortress.',
     attractions: ['Ark Fortress', 'Poi Kalon Complex', 'Lyabi-Hauz', 'Chor Minor'],
     category: 'silk-road'
   },
@@ -274,8 +281,8 @@ export const destinations: Destination[] = [
     id: '3',
     name: 'Khiva',
     country: 'Uzbekistan',
-    image: khivaImage,
-    description: 'An open-air museum and UNESCO World Heritage site with perfectly preserved ancient walls and stunning minarets.',
+    image: khivaJumaMosqueColumns,
+    description: 'Khiva is a rare example of a Silk Road city preserved almost entirely in its original form. Enclosed within massive mud-brick walls, the inner city of Itchan Kala is a UNESCO World Heritage Site and an open-air museum. Minarets, palaces, madrasas, and narrow streets reveal the daily life of merchants, craftsmen, and travelers who once passed through this desert stronghold.',
     attractions: ['Itchan Kala', 'Islam Khodja Minaret', 'Tosh-Hovli Palace', 'Juma Mosque'],
     category: 'silk-road'
   },
@@ -283,10 +290,19 @@ export const destinations: Destination[] = [
     id: '4',
     name: 'Tashkent',
     country: 'Uzbekistan',
-    image: tashkentImage,
-    description: 'The vibrant capital blending Soviet grandeur with modern architecture and ancient traditions, featuring stunning metro stations.',
-    attractions: ['Chorsu Bazaar', 'Amir Timur Square', 'Minor Mosque', 'Historic Metro Stations'],
-    category: 'modern-capitals'
+    image: tashkentMinorMosqueNight,
+    description: 'Tashkent has served as a vital crossroads of trade, culture, and religion for over two millennia. As one of the oldest cities in Central Asia, it connected caravan routes linking China, India, Persia, and the Mediterranean. The city is renowned for the Khast-Imam Complex, which houses the world\'s oldest preserved manuscript of the Holy Quran, as well as its traditional mahallas and vibrant bazaars.',
+    attractions: ['Khast-Imam Complex', 'Chorsu Bazaar', 'Minor Mosque', 'Historic Metro Stations'],
+    category: 'silk-road'
+  },
+  {
+    id: '12',
+    name: 'Kokand',
+    country: 'Uzbekistan',
+    image: kokandPalaceImage,
+    description: 'Kokand rose to prominence as the political and cultural center of the Kokand Khanate, one of Central Asia\'s most influential states during the 18th and 19th centuries. The city is best known for the magnificent Khudoyar Khan Palace, a symbol of power, diplomacy, and refined craftsmanship. Kokand was also an important center of Islamic education.',
+    attractions: ['Khudoyar Khan Palace', 'Jami Mosque', 'Modari Khan Mausoleum', 'Dahma-i-Shakhon'],
+    category: 'silk-road'
   },
   {
     id: '5',
@@ -310,8 +326,8 @@ export const destinations: Destination[] = [
     id: '7',
     name: 'Merv',
     country: 'Turkmenistan',
-    image: mervImage,
-    description: 'One of the oldest and best-preserved Silk Road cities, a UNESCO World Heritage Site with ancient ruins spanning millennia.',
+    image: mervRuinsNew,
+    description: 'Once one of the largest cities in the world, Merv was a legendary Silk Road metropolis and a major center of science, culture, and trade. During its golden age, Merv was a flourishing capital of the Seljuk Empire and a renowned hub of Islamic learning. The vast archaeological site of Ancient Merv, a UNESCO World Heritage Site, reveals layers of civilization spanning thousands of years.',
     attractions: ['Sultan Sanjar Mausoleum', 'Erk Kala', 'Greater Kyz Kala', 'Ancient Walls'],
     category: 'silk-road'
   },
