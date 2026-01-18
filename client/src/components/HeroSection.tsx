@@ -24,20 +24,9 @@ export default function HeroSection({ onInquiryClick }: HeroSectionProps) {
           transition={{ duration: 0.8 }}
           className="max-w-3xl"
         >
-          <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight" data-testid="text-hero-title">
+          <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6" data-testid="text-hero-title">
             {companyInfo.tagline}
           </h1>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.3 }}
-          className="max-w-2xl"
-        >
-          <p className="text-lg md:text-xl text-white/95 mb-6 leading-relaxed" data-testid="text-hero-subtitle">
-            {companyInfo.description}
-          </p>
           <div className="flex flex-wrap gap-4">
             <Button
               size="lg"
@@ -57,6 +46,17 @@ export default function HeroSection({ onInquiryClick }: HeroSectionProps) {
               </Button>
             </Link>
           </div>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.3 }}
+          className="max-w-2xl"
+        >
+          <p className="text-lg md:text-xl text-white/95 leading-relaxed" data-testid="text-hero-subtitle">
+            {companyInfo.description}
+          </p>
         </motion.div>
       </div>
 
