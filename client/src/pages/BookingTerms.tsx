@@ -15,11 +15,8 @@ export default function BookingTerms() {
           <p className="text-muted-foreground mb-2">
             <strong>Travel Together</strong>
           </p>
-          <p className="text-muted-foreground mb-2">
-            <strong>Effective Date:</strong> 22 December 2025
-          </p>
           <p className="text-muted-foreground mb-8">
-            <strong>Last Updated:</strong> 9 January 2026
+            <strong>Last Updated:</strong> 22 December 2025
           </p>
 
           <section className="mb-8">
