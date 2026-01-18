@@ -3,22 +3,26 @@ import { ChevronLeft, ChevronRight, X, ZoomIn } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent } from '@/components/ui/dialog';
 
-import photo1 from '@assets/Screenshot_2025-12-05_at_16.07.13_1768395959051.png';
-import photo2 from '@assets/Screenshot_2025-12-05_at_16.07.02_1768395972773.png';
-import photo3 from '@assets/Screenshot_2025-12-05_at_16.06.49_1768395972773.png';
-import photo4 from '@assets/Screenshot_2025-12-05_at_16.06.34_1768395972774.png';
-import photo5 from '@assets/Screenshot_2025-12-05_at_16.06.20_1768395972774.png';
-import photo6 from '@assets/Screenshot_2025-12-05_at_16.06.03_1768395972774.png';
-import photo7 from '@assets/Screenshot_2025-12-05_at_16.05.33_1768395972775.png';
+import photo1 from '@assets/Screenshot_2025-12-05_at_16.07.02_1768743761552.png';
+import photo2 from '@assets/Screenshot_2025-12-05_at_16.07.13_1768743769253.png';
+import photo3 from '@assets/Screenshot_2025-12-05_at_16.06.49_1768743773144.png';
+import photo4 from '@assets/Screenshot_2025-12-05_at_16.06.34_1768743776946.png';
+import photo5 from '@assets/Screenshot_2025-12-05_at_16.06.20_1768743783240.png';
+import photo6 from '@assets/Screenshot_2025-12-05_at_16.06.03_1768743787393.png';
+import photo7 from '@assets/Screenshot_2025-12-05_at_16.05.33_1768743790488.png';
+import photo8 from '@assets/pexels-nicole-ashley-rahayu-densmoor-3632088-9375990_1768743839073.jpg';
+import photo9 from '@assets/pexels-axp-photography-500641970-19227969_1768743843421.jpg';
 
 const galleryPhotos = [
-  { src: photo1, alt: 'Tour group at Ark Fortress, Bukhara' },
-  { src: photo2, alt: 'Rooftop dinner with sunset view in Bukhara' },
+  { src: photo1, alt: 'Rooftop dinner with sunset view in Bukhara' },
+  { src: photo2, alt: 'Tour group at Ark Fortress, Bukhara' },
   { src: photo3, alt: 'Tour groups at Tashkent Metro' },
   { src: photo4, alt: 'Traditional Uzbek dress experience' },
   { src: photo5, alt: 'Tour group at Bibi-Khanym Mosque, Samarkand' },
   { src: photo6, alt: 'Travel Together team at tourism exhibition' },
   { src: photo7, alt: 'Travel Together partnership event in China' },
+  { src: photo8, alt: 'Tashkent Metro - Beautiful white arches' },
+  { src: photo9, alt: 'Tashkent Metro - Green columns station' },
 ];
 
 export default function PhotoGallery() {

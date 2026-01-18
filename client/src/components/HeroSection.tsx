@@ -14,20 +14,28 @@ export default function HeroSection({ onInquiryClick }: HeroSectionProps) {
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{ backgroundImage: `url(${heroImage})` }}
       >
-        <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/50 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black/70" />
       </div>
 
-      <div className="relative h-full max-w-7xl mx-auto px-4 flex items-center">
+      <div className="relative h-full max-w-7xl mx-auto px-4 flex flex-col justify-between py-16 md:py-20">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
-          className="max-w-2xl"
+          className="max-w-3xl"
         >
-          <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6" data-testid="text-hero-title">
+          <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight" data-testid="text-hero-title">
             {companyInfo.tagline}
           </h1>
-          <p className="text-lg md:text-xl text-white/90 mb-8 leading-relaxed" data-testid="text-hero-subtitle">
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.3 }}
+          className="max-w-2xl"
+        >
+          <p className="text-lg md:text-xl text-white/95 mb-6 leading-relaxed" data-testid="text-hero-subtitle">
             {companyInfo.description}
           </p>
           <div className="flex flex-wrap gap-4">

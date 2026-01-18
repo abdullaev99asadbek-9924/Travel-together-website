@@ -47,13 +47,13 @@ export default function Home() {
       <main>
         <HeroSection onInquiryClick={() => setModalOpen(true)} />
         
-        <PhotoGallery />
-        
         <DestinationCategoriesSection />
         
         <ToursCarousel />
         
         <WhyChooseUs />
+        
+        <PhotoGallery />
         
         <TestimonialsSlider />
 
