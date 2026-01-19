@@ -224,7 +224,7 @@ export default function PrivacyPolicy() {
             </p>
             <p className="text-muted-foreground leading-relaxed">
               <strong>Contact us:</strong><br />
-              Email: info@traveltogether.uz
+              Email: abdullaev99asadbek@gmail.com
             </p>
           </section>
         </div>

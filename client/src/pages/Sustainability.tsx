@@ -193,7 +193,7 @@ export default function Sustainability() {
             <h2 className="text-2xl font-semibold text-foreground mb-4">13. Contact Information</h2>
             <p className="text-muted-foreground leading-relaxed">
               For questions or suggestions regarding sustainability practices, please contact:<br />
-              Email: info@traveltogether.uz
+              Email: abdullaev99asadbek@gmail.com
             </p>
           </section>
         </div>

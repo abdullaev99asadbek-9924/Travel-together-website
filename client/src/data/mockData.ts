@@ -264,7 +264,7 @@ export const companyInfo = {
   },
   contact: {
     phone: '+998 90 123 45 67',
-    email: 'info@traveltogether.uz',
+    email: 'abdullaev99asadbek@gmail.com',
     whatsapp: '+998901234567',
     address: 'Tashkent, Uzbekistan'
   }
