@@ -1779,6 +1779,141 @@ Whether you're drawn to the turquoise domes of Samarkand, the medieval trading d
       'Extended mountain hiking',
       'Silk weaving demonstration'
     ]
+  },
+  '4': {
+    id: '4',
+    fullDescription: `Uzbekistan is a land deeply rooted in Islamic scholarship and spiritual tradition. This pilgrimage journey is designed for those seeking calm, reflection, and a meaningful connection to the great scholars of the Islamic world.
+
+The itinerary focuses on the sacred cities of Tashkent, Samarkand, and Bukhara, with time allocated for ziyarat, prayer, and contemplation. Carefully planned around daily prayer times, the journey ensures dignity, comfort, and spiritual focus.
+
+From the Hazrati Imam Complex housing the ancient Uthman Quran to the final resting places of Imam Bukhari and Imam Maturidi, this journey offers a rare opportunity to walk in the footsteps of scholars whose works have shaped Islamic thought for over a millennium.`,
+    highlights: [
+      'Imam Bukhari Memorial Complex (Samarkand)',
+      'Hazrati Imam Complex & Uthman Quran',
+      'Islamic Civilization Center, Tashkent',
+      'Imam Maturidi Mausoleum',
+      'Poi-Kalyan Complex & Bolo-Hauz Mosque',
+      'Time for prayer, reflection, and learning'
+    ],
+    perfectFor: [
+      'Muslim travelers seeking spiritual enrichment',
+      'Scholars and students of Islamic history',
+      'Those seeking peaceful reflection',
+      'Groups on religious pilgrimage'
+    ],
+    itinerary: [
+      {
+        title: 'Arrival in Tashkent',
+        subtitle: 'Beginning the Spiritual Journey',
+        activities: [
+          'Arrival at Tashkent International Airport',
+          'Meet & greet by Travel Together team',
+          'Transfer to hotel',
+          'Rest and preparation for the journey ahead',
+          'Evening time for prayer and reflection'
+        ],
+        meals: 'No meals',
+        overnight: 'Tashkent'
+      },
+      {
+        title: 'Tashkent Sacred Sites',
+        subtitle: 'Hazrati Imam & Islamic Heritage',
+        activities: [
+          'Morning prayer at hotel or nearby mosque',
+          'Hazrati Imam Complex — home to the Uthman Quran (7th century)',
+          'Barak-Khan Madrasah — historic center of Islamic learning',
+          'Islamic Civilization Center — modern museum of Islamic heritage',
+          'Imam Maturidi Mausoleum — founder of Maturidi theology',
+          'Time for Dhuhr and Asr prayers',
+          'Evening transfer to Samarkand by high-speed train'
+        ],
+        meals: 'Breakfast, Lunch',
+        overnight: 'Samarkand'
+      },
+      {
+        title: 'Samarkand Ziyarat',
+        subtitle: 'Imam Bukhari & Sacred Shrines',
+        activities: [
+          'Morning prayer',
+          'Imam Bukhari Memorial Complex — compiler of Sahih al-Bukhari',
+          'Time for prayer, du\'a, and contemplation at the shrine',
+          'Gur-e-Amir Mausoleum — tomb of Amir Timur',
+          'Shah-i-Zinda necropolis — sacred burial ground',
+          'Registan Square — the heart of Timurid architecture',
+          'Evening transfer to Bukhara'
+        ],
+        meals: 'Breakfast, Lunch',
+        overnight: 'Bukhara'
+      },
+      {
+        title: 'Bukhara & Departure',
+        subtitle: 'Final Prayers & Farewell',
+        activities: [
+          'Morning prayer at Bolo-Hauz Mosque — historic Friday mosque',
+          'Poi-Kalyan Complex — Kalyan Minaret and Mosque',
+          'Ismail Samani Mausoleum — masterpiece of early Islamic architecture',
+          'Bahauddin Naqshband shrine — founder of Naqshbandi Sufi order',
+          'Time for final prayers and reflection',
+          'Transfer to Bukhara Airport or onward travel',
+          'Departure with spiritual blessings'
+        ],
+        meals: 'Breakfast',
+        overnight: 'N/A'
+      }
+    ],
+    included: {
+      accommodation: [
+        '3 nights in comfortable hotels near sacred sites',
+        'Halal-friendly accommodation options'
+      ],
+      meals: [
+        'Daily breakfast at hotels',
+        'Halal lunches at traditional restaurants',
+        'All meals prepared according to Islamic dietary guidelines'
+      ],
+      transportation: [
+        'Airport transfers',
+        'High-speed train Tashkent-Samarkand',
+        'Private vehicle Samarkand-Bukhara',
+        'All intercity transfers'
+      ],
+      experiences: [
+        'All entrance fees to sacred sites',
+        'Professional guide knowledgeable in Islamic history',
+        'Coordinated schedule around prayer times',
+        'Quiet time for prayer and contemplation',
+        '24/7 support during the journey'
+      ]
+    },
+    notIncluded: [
+      'International flights',
+      'Visa fees',
+      'Travel insurance',
+      'Personal expenses',
+      'Tips for guides and drivers',
+      'Meals not mentioned in itinerary'
+    ],
+    upgrades: {
+      hotels: [
+        '4-star hotels near mosques',
+        'Boutique heritage hotels'
+      ],
+      transport: [
+        'Business class train tickets',
+        'VIP transfers'
+      ],
+      meals: [
+        'Full-Board with all meals included',
+        'Traditional Uzbek halal dining experiences'
+      ]
+    },
+    optionalExperiences: [
+      'Extended time at Imam Bukhari shrine',
+      'Visit to additional Sufi shrines',
+      'Islamic calligraphy demonstration',
+      'Meeting with local Islamic scholars',
+      'Additional prayer sessions at historic mosques'
+    ]
   }
 };
 
