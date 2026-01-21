@@ -552,6 +552,18 @@ export const tours: Tour[] = [
     highlights: ['3 Countries', 'Charyn Canyon', 'Yurt Stay', 'Eagle Hunting'],
     type: 'Group',
     featured: true
+  },
+  {
+    id: 'UZB-SILK-01',
+    name: 'Uzbekistan Silk Road & Beautiful Mountains',
+    image: samarkandSherdorImage,
+    description: 'This journey offers a perfect introduction to Uzbekistan, combining legendary Silk Road cities with breathtaking mountain landscapes. Travel through Tashkent, Samarkand, and Bukhara, enriched by a visit to the Chimgan Mountains and Charvak Lake.',
+    duration: '7 days',
+    price: 1299,
+    route: 'Tashkent – Samarkand – Bukhara – Chimgan Mountains',
+    highlights: ['UNESCO Heritage Sites', 'Registan Square', 'Chimgan Mountains', 'Charvak Lake', 'Gijduvan Ceramics'],
+    type: 'Group',
+    featured: true
   }
 ];
 
@@ -1592,6 +1604,180 @@ Designed with comfort and balance in mind, this tour combines carefully paced si
       'Seasonal cotton-picking experience',
       'Desert activities',
       'Folklore shows and cultural evenings'
+    ]
+  },
+  'UZB-SILK-01': {
+    id: 'UZB-SILK-01',
+    fullDescription: `This journey offers a perfect introduction to Uzbekistan, combining legendary Silk Road cities with breathtaking mountain landscapes. Travel through the historic capitals of Tashkent, Samarkand, and Bukhara, where ancient architecture, vibrant bazaars, and UNESCO World Heritage monuments tell the story of centuries of civilization.
+
+The experience is enriched by a visit to the Chimgan Mountains and Charvak Lake, offering a refreshing contrast between cultural exploration and natural beauty. Carefully paced and expertly guided, this tour is ideal for travelers seeking both history and relaxation.
+
+Whether you're drawn to the turquoise domes of Samarkand, the medieval trading domes of Bukhara, or the stunning mountain vistas of the Chimgan range, this 7-day journey delivers unforgettable memories and authentic experiences.`,
+    highlights: [
+      'UNESCO World Heritage Sites in Samarkand & Bukhara',
+      'Khast-Imam Complex & the ancient Uthman Quran',
+      'Registan Square and Poi-Kalyan Complex',
+      'Traditional bazaars: Chorsu & Siyob',
+      'Gijduvan ceramics master workshop',
+      'Chimgan Mountains & Charvak Lake nature escape',
+      'Professional local guides & comfortable transport'
+    ],
+    perfectFor: [
+      'First-time visitors to Uzbekistan',
+      'Culture and history enthusiasts',
+      'Nature lovers seeking variety',
+      'Couples and families'
+    ],
+    itinerary: [
+      {
+        title: 'Arrival in Tashkent',
+        subtitle: 'Welcome to Uzbekistan',
+        activities: [
+          'Arrival at Tashkent International Airport',
+          'Meet & greet by Travel Together team',
+          'Transfer to hotel',
+          'Check-in and rest after your flight',
+          'Evening at leisure to explore the neighborhood'
+        ],
+        meals: 'No meals',
+        overnight: 'Tashkent'
+      },
+      {
+        title: 'Tashkent City Tour',
+        subtitle: 'Discover the Capital',
+        activities: [
+          'Khast-Imam Complex — home to the ancient Uthman Quran',
+          'Chorsu Bazaar — vibrant traditional market experience',
+          'Tashkent Metro — famous for its stunning Soviet-era stations',
+          'Independence Square and Amir Timur Square',
+          'Museum of Applied Arts',
+          'Lunch at local restaurant'
+        ],
+        meals: 'Breakfast, Lunch',
+        overnight: 'Tashkent'
+      },
+      {
+        title: 'Tashkent → Samarkand',
+        subtitle: 'Jewel of the Silk Road',
+        activities: [
+          'Morning high-speed train to Samarkand (2 hours)',
+          'Registan Square — the heart of ancient Samarkand',
+          'Gur-e-Amir Mausoleum — tomb of Amir Timur',
+          'Bibi-Khanym Mosque — once the largest mosque in Central Asia',
+          'Siyob Bazaar — colorful local market',
+          'Lunch at traditional restaurant'
+        ],
+        meals: 'Breakfast, Lunch',
+        overnight: 'Samarkand'
+      },
+      {
+        title: 'Samarkand → Bukhara',
+        subtitle: 'Medieval Trading City',
+        activities: [
+          'Morning visit to Shah-i-Zinda necropolis',
+          'Ulugh Beg Observatory — 15th-century astronomical marvel',
+          'Transfer to Bukhara via Gijduvan ceramics workshop',
+          'Master class with 6th-generation ceramic artisans',
+          'Arrival in Bukhara and evening walk at Lyabi-Hauz'
+        ],
+        meals: 'Breakfast, Lunch',
+        overnight: 'Bukhara'
+      },
+      {
+        title: 'Bukhara Full Day',
+        subtitle: 'UNESCO Heritage Exploration',
+        activities: [
+          'Poi-Kalyan Complex — Kalyan Minaret and Mosque',
+          'Ark Fortress — ancient citadel of Bukhara\'s rulers',
+          'Mausoleum of Ismail Samani — masterpiece of early Islamic architecture',
+          'Chor-Minor — unique four-minaret structure',
+          'Traditional trading domes — silk, carpets, and crafts',
+          'Evening walk through the old city'
+        ],
+        meals: 'Breakfast, Lunch',
+        overnight: 'Bukhara'
+      },
+      {
+        title: 'Bukhara → Tashkent → Chimgan Mountains',
+        subtitle: 'Mountain Escape',
+        activities: [
+          'Morning flight or train to Tashkent',
+          'Drive to Chimgan Mountains (80 km from Tashkent)',
+          'Scenic views of Charvak Lake — turquoise reservoir surrounded by peaks',
+          'Chimgan mountain area — fresh air and stunning landscapes',
+          'Leisure time for nature walks or relaxation',
+          'Traditional dinner in mountain setting'
+        ],
+        meals: 'Breakfast, Lunch, Dinner',
+        overnight: 'Chimgan area'
+      },
+      {
+        title: 'Chimgan → Tashkent → Departure',
+        subtitle: 'Farewell to Uzbekistan',
+        activities: [
+          'Morning at leisure in the mountains',
+          'Return drive to Tashkent',
+          'Time for last-minute shopping or sightseeing',
+          'Transfer to Tashkent International Airport',
+          'Departure with unforgettable memories'
+        ],
+        meals: 'Breakfast',
+        overnight: 'N/A'
+      }
+    ],
+    included: {
+      accommodation: [
+        '6 nights in 3-4 star hotels',
+        'Mountain guesthouse or resort in Chimgan'
+      ],
+      meals: [
+        'Daily breakfast at hotels',
+        'Lunches as indicated in itinerary',
+        '1 dinner in Chimgan mountains'
+      ],
+      transportation: [
+        'Airport transfers',
+        'High-speed train Tashkent-Samarkand',
+        'Private vehicle for all other transfers',
+        'Domestic flight or train Bukhara-Tashkent'
+      ],
+      experiences: [
+        'All entrance fees mentioned in itinerary',
+        'Gijduvan ceramics workshop visit',
+        'Professional English-speaking guide',
+        'Tashkent Metro tour',
+        '24/7 support during the tour'
+      ]
+    },
+    notIncluded: [
+      'International flights',
+      'Visa fees',
+      'Travel insurance',
+      'Personal expenses',
+      'Tips for guides and drivers',
+      'Camera fees at some monuments',
+      'Meals not mentioned in the itinerary'
+    ],
+    upgrades: {
+      hotels: [
+        '4-star boutique hotels',
+        '5-star luxury properties'
+      ],
+      transport: [
+        'Business class train tickets',
+        'VIP airport transfers'
+      ],
+      meals: [
+        'Half-Board (Breakfast + Dinner daily)',
+        'Full-Board with traditional dining experiences'
+      ]
+    },
+    optionalExperiences: [
+      'Plov cooking class',
+      'Traditional folklore show',
+      'Hot air balloon over Bukhara (seasonal)',
+      'Extended mountain hiking',
+      'Silk weaving demonstration'
     ]
   }
 };
