@@ -12,6 +12,7 @@ import { CalendarIcon, Send } from 'lucide-react';
 import { format } from 'date-fns';
 import { useToast } from '@/hooks/use-toast';
 import { destinations, companyInfo } from '@/data/mockData';
+import { Link } from 'wouter';
 
 interface TripInquiryModalProps {
   open: boolean;
@@ -30,7 +31,8 @@ export default function TripInquiryModal({ open, onOpenChange }: TripInquiryModa
     budget: '',
     accommodation: '',
     tripType: '',
-    message: ''
+    message: '',
+    legalConsent: false
   });
 
   const handleDestinationToggle = (destinationId: string) => {
@@ -60,7 +62,8 @@ export default function TripInquiryModal({ open, onOpenChange }: TripInquiryModa
       budget: '',
       accommodation: '',
       tripType: '',
-      message: ''
+      message: '',
+      legalConsent: false
     });
   };
 
@@ -249,6 +252,34 @@ export default function TripInquiryModal({ open, onOpenChange }: TripInquiryModa
               rows={4}
               data-testid="textarea-message"
             />
+          </div>
+
+          <div className="flex items-start space-x-2">
+            <Checkbox
+              id="legalConsent"
+              checked={formData.legalConsent}
+              onCheckedChange={(checked) => setFormData({ ...formData, legalConsent: checked as boolean })}
+              required
+              data-testid="checkbox-legal-consent"
+            />
+            <label
+              htmlFor="legalConsent"
+              className="text-sm text-muted-foreground leading-relaxed cursor-pointer"
+            >
+              I agree to the{' '}
+              <Link href="/privacy-policy" className="text-primary hover:underline" target="_blank">
+                Privacy Policy
+              </Link>
+              ,{' '}
+              <Link href="/terms-of-service" className="text-primary hover:underline" target="_blank">
+                Terms of Use
+              </Link>
+              , and{' '}
+              <Link href="/booking-terms" className="text-primary hover:underline" target="_blank">
+                Booking Terms & Conditions
+              </Link>
+              .
+            </label>
           </div>
 
           <div className="flex gap-3 justify-end">

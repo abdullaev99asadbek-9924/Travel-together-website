@@ -147,7 +147,7 @@ export interface StanTour {
 
 export const stanTours: StanTour[] = [
   {
-    id: '3-stan',
+    id: 'CA-N-12D-004',
     name: 'Central Asia Silk Road & Nomadic Heritage Tour',
     countries: ['Uzbekistan', 'Kazakhstan', 'Kyrgyzstan'],
     duration: '12 days',
@@ -428,7 +428,7 @@ export const destinations: Destination[] = [
 
 export const tours: Tour[] = [
   {
-    id: '1',
+    id: 'UZB-8D-001',
     name: '8-Day Uzbekistan Silk Road Journey',
     image: tour1CardImage,
     description: 'Experience the legendary Silk Road cities on this comprehensive journey through Uzbekistan\'s most iconic destinations.',
@@ -440,7 +440,7 @@ export const tours: Tour[] = [
     featured: true
   },
   {
-    id: '2',
+    id: 'UZB-C-10D-002',
     name: '10-Day Uzbekistan Cultural & Craft Heritage Journey',
     image: tour2CardImage,
     description: 'Discover the rich artisan traditions of Uzbekistan, from silk weaving to ceramics, across the Fergana Valley and ancient cities.',
@@ -452,7 +452,7 @@ export const tours: Tour[] = [
     featured: true
   },
   {
-    id: '3',
+    id: 'UZB-A-10D-003',
     name: '10-Day Uzbekistan & Aral Sea Discovery Journey',
     image: aralSeaImage,
     description: 'Journey from ancient cities to the dramatic Aral Sea, experiencing UNESCO heritage, desert landscapes, and cultural encounters.',
@@ -464,7 +464,7 @@ export const tours: Tour[] = [
     featured: true
   },
   {
-    id: '4',
+    id: 'UZB-Z-4D-005',
     name: 'Ziyarat of the Great Scholars',
     image: samarkandGuriAmirImage,
     description: 'A spiritual pilgrimage journey through Uzbekistan\'s sacred cities, visiting the tombs and shrines of great Islamic scholars.',
@@ -531,18 +531,18 @@ export const tours: Tour[] = [
     type: 'Group'
   },
   {
-    id: '10',
+    id: 'CA-G-14D-007',
     name: 'Grand Central Asia',
     image: tashkentImage,
     description: 'The ultimate Central Asia adventure covering Uzbekistan, Turkmenistan, Kazakhstan, and Kyrgyzstan.',
-    duration: '21 days',
+    duration: '14 days',
     price: 4999,
     route: 'Tashkent – All Central Asia Highlights – Tashkent',
     highlights: ['4 Countries', 'All Major Cities', 'UNESCO Sites', 'Cultural Immersion'],
     type: 'MICE'
   },
   {
-    id: '3-stan',
+    id: 'CA-N-12D-004',
     name: 'Central Asia Silk Road & Nomadic Heritage Tour',
     image: tour3StanCardImage,
     description: 'Experience Central Asia at the crossroads of empires, cultures, and nomadic traditions across three remarkable countries.',
@@ -554,7 +554,7 @@ export const tours: Tour[] = [
     featured: true
   },
   {
-    id: 'UZB-SILK-01',
+    id: 'UZB-SB-7D-006',
     name: 'Uzbekistan Silk Road & Beautiful Mountains',
     image: samarkandSherdorImage,
     description: 'This journey offers a perfect introduction to Uzbekistan, combining legendary Silk Road cities with breathtaking mountain landscapes. Travel through Tashkent, Samarkand, and Bukhara, enriched by a visit to the Chimgan Mountains and Charvak Lake.',
@@ -674,8 +674,8 @@ export interface TourDetailData {
 }
 
 export const tourDetails: Record<string, TourDetailData> = {
-  '1': {
-    id: '1',
+  'UZB-8D-001': {
+    id: 'UZB-8D-001',
     fullDescription: `Step into the heart of the ancient Silk Road and discover Uzbekistan — a land where empires rose, knowledge flourished, and traditions remain vibrantly alive.
 
 This carefully designed 8-day journey takes you through Uzbekistan's most iconic cities, blending UNESCO World Heritage sites, authentic local experiences, and comfortable travel at a relaxed pace. From the modern boulevards of Tashkent to the perfectly preserved medieval streets of Khiva, from Bukhara's sacred monuments to the legendary Registan of Samarkand, each day reveals a new layer of history, culture, and beauty.
@@ -879,8 +879,8 @@ Whether this is your first visit to Uzbekistan or a long-awaited dream, this Sil
       'Folklore shows and cultural evenings'
     ]
   },
-  '2': {
-    id: '2',
+  'UZB-C-10D-002': {
+    id: 'UZB-C-10D-002',
     overviewImage: { 
       src: '/attached_assets/Screenshot_2025-12-26_at_21.43.44_1767776494608.png', 
       alt: 'Samarkand Islamic Center at twilight with reflection', 
@@ -1101,8 +1101,8 @@ Thoughtfully paced with late-morning sightseeing starts and comfortable travel d
       'Folklore shows and cultural evenings'
     ]
   },
-  '3': {
-    id: '3',
+  'UZB-A-10D-003': {
+    id: 'UZB-A-10D-003',
     overviewImage: { 
       src: '/attached_assets/Screenshot_2025-12-26_at_21.46.53_1767776501783.png', 
       alt: 'Grand white mosque with turquoise domes and minarets', 
@@ -1343,8 +1343,8 @@ Thoughtfully paced with rest days, scenic transfers, and immersive experiences, 
       'Folklore shows and cultural evenings'
     ]
   },
-  '3-stan': {
-    id: '3-stan',
+  'CA-N-12D-004': {
+    id: 'CA-N-12D-004',
     fullDescription: `This immersive journey invites you to experience Central Asia as it has been lived for centuries — at the crossroads of empires, cultures, and nomadic traditions.
 
 The Central Asia Silk Road & Nomadic Heritage Tour weaves together the grand cities of the ancient Silk Road with the open landscapes and living traditions of the steppe and mountains. From the vibrant capital of Tashkent to the modern elegance of Almaty, the nomadic heart of Kyrgyzstan, and the legendary cities of Samarkand, Bukhara, and Khiva, this journey offers a rare opportunity to explore three countries in one seamless experience.
@@ -1606,8 +1606,8 @@ Designed with comfort and balance in mind, this tour combines carefully paced si
       'Folklore shows and cultural evenings'
     ]
   },
-  'UZB-SILK-01': {
-    id: 'UZB-SILK-01',
+  'UZB-SB-7D-006': {
+    id: 'UZB-SB-7D-006',
     fullDescription: `This journey offers a perfect introduction to Uzbekistan, combining legendary Silk Road cities with breathtaking mountain landscapes. Travel through the historic capitals of Tashkent, Samarkand, and Bukhara, where ancient architecture, vibrant bazaars, and UNESCO World Heritage monuments tell the story of centuries of civilization.
 
 The experience is enriched by a visit to the Chimgan Mountains and Charvak Lake, offering a refreshing contrast between cultural exploration and natural beauty. Carefully paced and expertly guided, this tour is ideal for travelers seeking both history and relaxation.
@@ -1780,8 +1780,8 @@ Whether you're drawn to the turquoise domes of Samarkand, the medieval trading d
       'Silk weaving demonstration'
     ]
   },
-  '4': {
-    id: '4',
+  'UZB-Z-4D-005': {
+    id: 'UZB-Z-4D-005',
     fullDescription: `Uzbekistan is a land deeply rooted in Islamic scholarship and spiritual tradition. This pilgrimage journey is designed for those seeking calm, reflection, and a meaningful connection to the great scholars of the Islamic world.
 
 The itinerary focuses on the sacred cities of Tashkent, Samarkand, and Bukhara, with time allocated for ziyarat, prayer, and contemplation. Carefully planned around daily prayer times, the journey ensures dignity, comfort, and spiritual focus.
