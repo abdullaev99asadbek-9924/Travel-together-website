@@ -8,7 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Checkbox } from '@/components/ui/checkbox';
 import { Calendar } from '@/components/ui/calendar';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import { CalendarIcon, Send } from 'lucide-react';
+import { CalendarIcon, Send, Loader2 } from 'lucide-react';
 import { format } from 'date-fns';
 import { useToast } from '@/hooks/use-toast';
 import { destinations, companyInfo } from '@/data/mockData';
@@ -17,16 +17,22 @@ import { Link } from 'wouter';
 interface TripInquiryModalProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  tourId?: string;
+  tourName?: string;
 }
 
-export default function TripInquiryModal({ open, onOpenChange }: TripInquiryModalProps) {
+const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mnjpapjo';
+
+export default function TripInquiryModal({ open, onOpenChange, tourId, tourName }: TripInquiryModalProps) {
   const { toast } = useToast();
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     phone: '',
     destinations: [] as string[],
-    travelDate: undefined as Date | undefined,
+    departureDate: undefined as Date | undefined,
+    returnDate: undefined as Date | undefined,
     travelers: '',
     budget: '',
     accommodation: '',
@@ -44,27 +50,86 @@ export default function TripInquiryModal({ open, onOpenChange }: TripInquiryModa
     }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log('Form submitted:', formData);
-    toast({
-      title: 'Inquiry Sent!',
-      description: `Thank you for choosing ${companyInfo.name}. Our team will contact you within 24 hours.`,
-    });
-    onOpenChange(false);
-    setFormData({
-      name: '',
-      email: '',
-      phone: '',
-      destinations: [],
-      travelDate: undefined,
-      travelers: '',
-      budget: '',
-      accommodation: '',
-      tripType: '',
-      message: '',
-      legalConsent: false
-    });
+    
+    if (!formData.legalConsent) {
+      toast({
+        title: 'Consent Required',
+        description: 'Please agree to the Privacy Policy, Terms of Use, and Booking Terms to proceed.',
+        variant: 'destructive'
+      });
+      return;
+    }
+
+    setIsSubmitting(true);
+
+    const selectedDestinations = destinations
+      .filter(d => formData.destinations.includes(d.id))
+      .map(d => d.name)
+      .join(', ');
+
+    const formPayload = {
+      _subject: tourId ? `Tour Inquiry: ${tourName}` : 'General Trip Inquiry',
+      form_type: tourId ? 'Tour Inquiry' : 'General Inquiry',
+      tour_id: tourId || 'N/A',
+      tour_name: tourName || 'N/A',
+      full_name: formData.name,
+      email: formData.email,
+      whatsapp_number: formData.phone || 'Not provided',
+      preferred_destinations: selectedDestinations || 'Not specified',
+      departure_date: formData.departureDate ? format(formData.departureDate, 'PPP') : 'Not specified',
+      return_date: formData.returnDate ? format(formData.returnDate, 'PPP') : 'Not specified',
+      number_of_travelers: formData.travelers || 'Not specified',
+      trip_type: formData.tripType || 'Not specified',
+      budget_range: formData.budget || 'Not specified',
+      accommodation_preference: formData.accommodation || 'Not specified',
+      message: formData.message || 'No additional message',
+      legal_consent: 'Yes - Agreed to Privacy Policy, Terms of Use, and Booking Terms'
+    };
+
+    try {
+      const response = await fetch(FORMSPREE_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify(formPayload)
+      });
+
+      if (response.ok) {
+        toast({
+          title: 'Inquiry Sent!',
+          description: `Thank you for choosing ${companyInfo.name}. Our team will contact you within 24 hours.`,
+        });
+        onOpenChange(false);
+        setFormData({
+          name: '',
+          email: '',
+          phone: '',
+          destinations: [],
+          departureDate: undefined,
+          returnDate: undefined,
+          travelers: '',
+          budget: '',
+          accommodation: '',
+          tripType: '',
+          message: '',
+          legalConsent: false
+        });
+      } else {
+        throw new Error('Form submission failed');
+      }
+    } catch (error) {
+      toast({
+        title: 'Submission Failed',
+        description: 'There was an error sending your inquiry. Please try again or contact us directly.',
+        variant: 'destructive'
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -72,7 +137,7 @@ export default function TripInquiryModal({ open, onOpenChange }: TripInquiryModa
       <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto" data-testid="modal-trip-inquiry">
         <DialogHeader>
           <DialogTitle className="font-serif text-2xl" data-testid="text-modal-title">
-            Plan Your Dream Trip
+            {tourName ? `Inquire About: ${tourName}` : 'Plan Your Dream Trip'}
           </DialogTitle>
           <DialogDescription data-testid="text-modal-description">
             Fill out this form and our travel experts at {companyInfo.name} will create a personalized itinerary just for you.
@@ -80,6 +145,17 @@ export default function TripInquiryModal({ open, onOpenChange }: TripInquiryModa
         </DialogHeader>
 
         <form onSubmit={handleSubmit} className="space-y-6 mt-4">
+          {tourId && (
+            <div className="bg-primary/10 p-3 rounded-md">
+              <p className="text-sm text-muted-foreground">
+                <span className="font-medium text-foreground">Tour ID:</span> {tourId}
+              </p>
+              <p className="text-sm text-muted-foreground">
+                <span className="font-medium text-foreground">Tour:</span> {tourName}
+              </p>
+            </div>
+          )}
+
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-2">
               <Label htmlFor="name">Full Name *</Label>
@@ -106,37 +182,69 @@ export default function TripInquiryModal({ open, onOpenChange }: TripInquiryModa
             </div>
           </div>
 
+          <div className="space-y-2">
+            <Label htmlFor="phone">WhatsApp Number</Label>
+            <Input
+              id="phone"
+              type="tel"
+              placeholder="+1 234 567 8900"
+              value={formData.phone}
+              onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+              data-testid="input-phone"
+            />
+          </div>
+
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label htmlFor="phone">WhatsApp Number</Label>
-              <Input
-                id="phone"
-                type="tel"
-                placeholder="+1 234 567 8900"
-                value={formData.phone}
-                onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                data-testid="input-phone"
-              />
-            </div>
-            <div className="space-y-2">
-              <Label>Preferred Travel Date</Label>
+              <Label>Departure Date</Label>
               <Popover>
                 <PopoverTrigger asChild>
                   <Button
                     variant="outline"
                     className="w-full justify-start text-left font-normal"
-                    data-testid="button-date-picker"
+                    data-testid="button-departure-date"
                   >
                     <CalendarIcon className="mr-2 h-4 w-4" />
-                    {formData.travelDate ? format(formData.travelDate, 'PPP') : 'Select date'}
+                    {formData.departureDate ? format(formData.departureDate, 'PPP') : 'Select departure'}
                   </Button>
                 </PopoverTrigger>
                 <PopoverContent className="w-auto p-0">
                   <Calendar
                     mode="single"
-                    selected={formData.travelDate}
-                    onSelect={(date) => setFormData({ ...formData, travelDate: date })}
+                    selected={formData.departureDate}
+                    onSelect={(date) => setFormData({ ...formData, departureDate: date })}
                     initialFocus
+                    disabled={(date) => date < new Date()}
+                  />
+                </PopoverContent>
+              </Popover>
+            </div>
+            <div className="space-y-2">
+              <Label>Return Date</Label>
+              <Popover>
+                <PopoverTrigger asChild>
+                  <Button
+                    variant="outline"
+                    className="w-full justify-start text-left font-normal"
+                    data-testid="button-return-date"
+                  >
+                    <CalendarIcon className="mr-2 h-4 w-4" />
+                    {formData.returnDate ? format(formData.returnDate, 'PPP') : 'Select return'}
+                  </Button>
+                </PopoverTrigger>
+                <PopoverContent className="w-auto p-0">
+                  <Calendar
+                    mode="single"
+                    selected={formData.returnDate}
+                    onSelect={(date) => setFormData({ ...formData, returnDate: date })}
+                    initialFocus
+                    disabled={(date) => {
+                      const today = new Date();
+                      if (formData.departureDate) {
+                        return date < formData.departureDate;
+                      }
+                      return date < today;
+                    }}
                   />
                 </PopoverContent>
               </Popover>
@@ -259,7 +367,6 @@ export default function TripInquiryModal({ open, onOpenChange }: TripInquiryModa
               id="legalConsent"
               checked={formData.legalConsent}
               onCheckedChange={(checked) => setFormData({ ...formData, legalConsent: checked as boolean })}
-              required
               data-testid="checkbox-legal-consent"
             />
             <label
@@ -278,7 +385,7 @@ export default function TripInquiryModal({ open, onOpenChange }: TripInquiryModa
               <Link href="/booking-terms" className="text-primary hover:underline" target="_blank">
                 Booking Terms & Conditions
               </Link>
-              .
+              . *
             </label>
           </div>
 
@@ -287,13 +394,23 @@ export default function TripInquiryModal({ open, onOpenChange }: TripInquiryModa
               type="button"
               variant="outline"
               onClick={() => onOpenChange(false)}
+              disabled={isSubmitting}
               data-testid="button-cancel-inquiry"
             >
               Cancel
             </Button>
-            <Button type="submit" data-testid="button-submit-inquiry">
-              <Send className="h-4 w-4 mr-2" />
-              Send Inquiry
+            <Button type="submit" disabled={isSubmitting} data-testid="button-submit-inquiry">
+              {isSubmitting ? (
+                <>
+                  <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                  Sending...
+                </>
+              ) : (
+                <>
+                  <Send className="h-4 w-4 mr-2" />
+                  Send Inquiry
+                </>
+              )}
             </Button>
           </div>
         </form>

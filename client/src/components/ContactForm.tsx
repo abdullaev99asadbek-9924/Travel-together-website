@@ -5,12 +5,15 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Send, Mail, Phone, MapPin, Clock } from 'lucide-react';
+import { Send, Mail, Phone, MapPin, Clock, Loader2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { companyInfo } from '@/data/mockData';
 
+const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mnjpapjo';
+
 export default function ContactForm() {
   const { toast } = useToast();
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -18,14 +21,47 @@ export default function ContactForm() {
     message: ''
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log('Contact form submitted:', formData);
-    toast({
-      title: 'Message Sent!',
-      description: `Thank you for contacting ${companyInfo.name}. We will respond within 24 hours.`,
-    });
-    setFormData({ name: '', email: '', subject: '', message: '' });
+    setIsSubmitting(true);
+
+    const formPayload = {
+      _subject: `Contact Form: ${formData.subject || 'General Inquiry'}`,
+      form_type: 'Contact Form',
+      full_name: formData.name,
+      email: formData.email,
+      subject: formData.subject || 'General Inquiry',
+      message: formData.message
+    };
+
+    try {
+      const response = await fetch(FORMSPREE_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify(formPayload)
+      });
+
+      if (response.ok) {
+        toast({
+          title: 'Message Sent!',
+          description: `Thank you for contacting ${companyInfo.name}. We will respond within 24 hours.`,
+        });
+        setFormData({ name: '', email: '', subject: '', message: '' });
+      } else {
+        throw new Error('Form submission failed');
+      }
+    } catch (error) {
+      toast({
+        title: 'Submission Failed',
+        description: 'There was an error sending your message. Please try again or contact us directly.',
+        variant: 'destructive'
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -97,9 +133,18 @@ export default function ContactForm() {
               />
             </div>
 
-            <Button type="submit" className="w-full" data-testid="button-send-message">
-              <Send className="h-4 w-4 mr-2" />
-              Send Message
+            <Button type="submit" className="w-full" disabled={isSubmitting} data-testid="button-send-message">
+              {isSubmitting ? (
+                <>
+                  <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                  Sending...
+                </>
+              ) : (
+                <>
+                  <Send className="h-4 w-4 mr-2" />
+                  Send Message
+                </>
+              )}
             </Button>
           </form>
         </CardContent>
@@ -151,13 +196,35 @@ export default function ContactForm() {
         </Card>
 
         <Card>
-          <CardContent className="p-0 overflow-hidden">
-            <div className="w-full h-64 bg-muted flex items-center justify-center" data-testid="map-placeholder">
-              <div className="text-center">
-                <MapPin className="h-12 w-12 text-muted-foreground mx-auto mb-2" />
-                <p className="text-muted-foreground">Map Placeholder</p>
-                <p className="text-muted-foreground text-sm">{companyInfo.contact.address}</p>
-              </div>
+          <CardContent className="p-6">
+            <h3 className="font-semibold text-lg text-foreground mb-4">Quick Contact</h3>
+            <div className="space-y-3">
+              <a 
+                href={`https://wa.me/${companyInfo.contact.whatsapp}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-3 p-3 rounded-md bg-green-500/10 hover:bg-green-500/20 transition-colors"
+              >
+                <div className="p-2 rounded-md bg-green-500 text-white">
+                  <Phone className="h-4 w-4" />
+                </div>
+                <div>
+                  <p className="font-medium text-foreground text-sm">WhatsApp</p>
+                  <p className="text-muted-foreground text-xs">Chat with us instantly</p>
+                </div>
+              </a>
+              <a 
+                href={`mailto:${companyInfo.contact.email}`}
+                className="flex items-center gap-3 p-3 rounded-md bg-primary/10 hover:bg-primary/20 transition-colors"
+              >
+                <div className="p-2 rounded-md bg-primary text-primary-foreground">
+                  <Mail className="h-4 w-4" />
+                </div>
+                <div>
+                  <p className="font-medium text-foreground text-sm">Email Us</p>
+                  <p className="text-muted-foreground text-xs">{companyInfo.contact.email}</p>
+                </div>
+              </a>
             </div>
           </CardContent>
         </Card>
