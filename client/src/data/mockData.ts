@@ -570,34 +570,34 @@ export const tours: Tour[] = [
 export const testimonials: Testimonial[] = [
   {
     id: '1',
-    name: 'Sarah Mitchell',
+    name: 'Şule',
     image: testimonial1,
-    location: 'London, UK',
-    comment: 'An absolutely magical experience! The Registan at sunset was breathtaking. Travel Together organized everything perfectly and our guide was incredibly knowledgeable.',
+    location: 'Turkey',
+    comment: 'I had a great experience with Travel Together. The team was very attentive and professional. The tours were well planned, and they helped with everything. I definitely recommend them.',
     rating: 5
   },
   {
     id: '2',
-    name: 'James Wilson',
+    name: 'Jessica',
     image: testimonial2,
-    location: 'New York, USA',
-    comment: 'Travel Together exceeded all expectations. The attention to detail and authentic experiences made this trip unforgettable. Highly recommend for anyone visiting Central Asia!',
+    location: 'China',
+    comment: 'Travel Together organized our Uzbekistan trip with great care and professionalism. Everything went smoothly from arrival to departure.',
     rating: 5
   },
   {
     id: '3',
-    name: 'Emma Thompson',
+    name: 'Harpinadi',
     image: testimonial3,
-    location: 'Sydney, Australia',
-    comment: 'From the ancient architecture to the warm hospitality, every moment was special. The team went above and beyond to create amazing memories for our family.',
+    location: 'Indonesia',
+    comment: 'We really appreciated the personal attention from the team. Transportation and guides were excellent, and communication was clear at all times.',
     rating: 5
   },
   {
     id: '4',
-    name: 'Michael Chen',
+    name: 'Mehmet',
     image: testimonial4,
-    location: 'Singapore',
-    comment: 'Professional service and incredible destinations. The Aral Sea expedition was particularly moving. A journey I will treasure forever. Thank you Travel Together!',
+    location: 'Turkey',
+    comment: 'It was all amazing visiting Central Asia, especially Samarkand. Thank you Travel Together team — Nodir bro, you did well!',
     rating: 5
   }
 ];

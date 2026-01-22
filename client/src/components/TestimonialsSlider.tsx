@@ -46,10 +46,10 @@ export default function TestimonialsSlider() {
       <div className="max-w-4xl mx-auto">
         <div className="text-center mb-12">
           <h2 className="font-serif text-3xl md:text-4xl font-bold text-foreground mb-4" data-testid="text-testimonials-title">
-            What Our Travelers Say
+            What Our Guests Share With Us
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto" data-testid="text-testimonials-subtitle">
-            Real experiences from our valued guests who have explored the Silk Road with us
+            Real experiences from guests who have explored Central Asia with us
           </p>
         </div>
 
