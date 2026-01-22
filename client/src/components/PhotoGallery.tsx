@@ -14,11 +14,17 @@ import photo7 from '@assets/Screenshot_2025-12-05_at_16.05.33_1768743790488.png'
 import photo8 from '@assets/pexels-nicole-ashley-rahayu-densmoor-3632088-9375990_1768743839073.jpg';
 import photo9 from '@assets/pexels-axp-photography-500641970-19227969_1768743843421.jpg';
 
-const galleryPhotos = [
+interface GalleryPhoto {
+  src: string;
+  alt: string;
+  objectPosition?: string;
+}
+
+const galleryPhotos: GalleryPhoto[] = [
   { src: photo1, alt: 'Rooftop dinner with sunset view in Bukhara' },
   { src: photo2, alt: 'Tour group at Ark Fortress, Bukhara' },
   { src: photo3, alt: 'Tour groups at Tashkent Metro' },
-  { src: photo4, alt: 'Traditional Uzbek dress experience' },
+  { src: photo4, alt: 'Traditional Uzbek dress experience', objectPosition: 'center 20%' },
   { src: photo5, alt: 'Tour group at Bibi-Khanym Mosque, Samarkand' },
   { src: photo6, alt: 'Travel Together team at tourism exhibition' },
   { src: photo7, alt: 'Travel Together partnership event in China' },
@@ -67,6 +73,7 @@ export default function PhotoGallery() {
                 src={photo.src}
                 alt={photo.alt}
                 className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
+                style={photo.objectPosition ? { objectPosition: photo.objectPosition } : undefined}
               />
               <div className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors" />
               <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-3 opacity-0 group-hover:opacity-100 transition-opacity">

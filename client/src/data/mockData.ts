@@ -15,14 +15,14 @@ import tashkentMetro1Image from '@assets/pexels-nicole-ashley-rahayu-densmoor-36
 import tashkentMetro2Image from '@assets/pexels-axp-photography-500641970-19227972_(1)_1767115637204.jpg';
 import tashkentMonumentImage from '@assets/pexels-mustafa-kurt-57039486-9686851_1767115895620.jpg';
 import tashkentAmirsoyImage from '@assets/pexels-osman-435432621-30425442_1767115956950.jpg';
-import kazakhstanImage from '@assets/pexels-white-noiise-77351716-16189182_(1)_1767781300512.jpg';
+import kazakhstanImage from '@assets/snowscat-bZai-fXBVIg-unsplash_1769084351388.jpg';
 import kazakhstanCharynImage from '@assets/pexels-white-noiise-77351716-16189182_1767116026012.jpg';
 import kyrgyzstanImage from '@assets/pexels-arseniy-kotov-76944228-8624849_1767116151237.jpg';
 import kyrgyzstanNatureImage from '@assets/pexels-706190175-18158474_1767116173351.jpg';
 import heroImageAsset from '@assets/sultonbek-ikromov-VtVPNYiulAM-unsplash_1767591665949.jpg';
 
 import tajikistanImage from '@assets/Screenshot_2025-12-29_at_14.08.37_1766999797337.png';
-import uzbekistanImage from '@assets/Screenshot_2025-12-26_at_21.47.44_1767781414661.png';
+import uzbekistanImage from '@assets/00_tashkent_1769084378764.jpg';
 import turkmenistanImage from '@assets/Screenshot_2025-12-29_at_14.12.18_1766999855321.png';
 import darwazeImage from '@assets/generated_images/darvaza_gas_crater_turkmenistan.png';
 import mervImage from '@assets/generated_images/merv_ruins_turkmenistan.png';
@@ -263,9 +263,9 @@ export const companyInfo = {
     yearsExperience: 10
   },
   contact: {
-    phone: '+998 90 123 45 67',
+    phone: '+998 95 867 4444',
     email: 'abdullaev99asadbek@gmail.com',
-    whatsapp: '+998901234567',
+    whatsapp: '+998958674444',
     address: 'Tashkent, Uzbekistan'
   }
 };
@@ -474,61 +474,6 @@ export const tours: Tour[] = [
     highlights: ['Spiritual heritage', 'Reflection', 'Knowledge', 'Sacred sites'],
     type: 'Pilgrimage',
     featured: true
-  },
-  {
-    id: '5',
-    name: 'Samarkand Explorer',
-    image: samarkandSherdorImage,
-    description: 'Deep dive into the wonders of Samarkand, the heart of the ancient Silk Road empire.',
-    duration: '5 days',
-    price: 899,
-    route: 'Tashkent – Samarkand – Tashkent',
-    highlights: ['Shah-i-Zinda', 'Gur-e-Amir', 'Bibi-Khanym', 'Paper Making'],
-    type: 'Private'
-  },
-  {
-    id: '6',
-    name: 'Bukhara Heritage Tour',
-    image: bukharaImage,
-    description: 'Immerse yourself in the medieval atmosphere of historic Bukhara, a UNESCO World Heritage gem.',
-    duration: '4 days',
-    price: 749,
-    route: 'Tashkent – Bukhara – Tashkent',
-    highlights: ['Poi Kalon', 'Ark Fortress', 'Lyabi-Hauz', 'Carpet Workshops'],
-    type: 'Private'
-  },
-  {
-    id: '7',
-    name: 'Khiva Ancient Wonders',
-    image: khivaImage,
-    description: 'Explore the perfectly preserved ancient city of Khiva, frozen in time within its mud-brick walls.',
-    duration: '3 days',
-    price: 599,
-    route: 'Urgench – Khiva – Urgench',
-    highlights: ['Itchan Kala', 'Islam Khodja', 'Tosh-Hovli Palace', 'Sunset Views'],
-    type: 'Private'
-  },
-  {
-    id: '8',
-    name: 'Turkmenistan Discovery',
-    image: ashgabatImage,
-    description: 'Explore the mysterious and surreal landscapes of Turkmenistan, from marble cities to burning craters.',
-    duration: '5 days',
-    price: 1499,
-    route: 'Ashgabat – Darvaza – Merv – Ashgabat',
-    highlights: ['Door to Hell', 'Ancient Merv', 'Marble Architecture', 'Desert Camping'],
-    type: 'Private'
-  },
-  {
-    id: '9',
-    name: 'Kazakhstan Highlights',
-    image: kazakhstanCharynImage,
-    description: 'Discover the natural wonders and vibrant cities of Kazakhstan, from Almaty to Charyn Canyon.',
-    duration: '6 days',
-    price: 1299,
-    route: 'Almaty – Charyn Canyon – Almaty',
-    highlights: ['Charyn Canyon', 'Big Almaty Lake', 'Mountain Hiking', 'City Tours'],
-    type: 'Group'
   },
   {
     id: 'CA-G-14D-007',

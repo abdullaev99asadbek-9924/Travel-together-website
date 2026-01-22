@@ -69,19 +69,44 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="font-semibold text-lg mb-4">Popular Destinations</h3>
+            <h3 className="font-semibold text-lg mb-4">Legal</h3>
             <ul className="space-y-2">
-              {['Samarkand', 'Bukhara', 'Khiva', 'Tashkent', 'Fergana Valley', 'Aral Sea'].map((item) => (
-                <li key={item}>
-                  <Link
-                    href="/destinations"
-                    className="text-sidebar-foreground/70 hover:text-primary transition-colors text-sm"
-                    data-testid={`link-footer-dest-${item.toLowerCase().replace(' ', '-')}`}
-                  >
-                    {item}
-                  </Link>
-                </li>
-              ))}
+              <li>
+                <Link
+                  href="/privacy-policy"
+                  className="text-sidebar-foreground/70 hover:text-primary transition-colors text-sm"
+                  data-testid="link-footer-privacy"
+                >
+                  Privacy Policy
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/terms-of-service"
+                  className="text-sidebar-foreground/70 hover:text-primary transition-colors text-sm"
+                  data-testid="link-footer-terms"
+                >
+                  Terms of Service
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/booking-terms"
+                  className="text-sidebar-foreground/70 hover:text-primary transition-colors text-sm"
+                  data-testid="link-footer-booking"
+                >
+                  Booking Terms
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/sustainability"
+                  className="text-sidebar-foreground/70 hover:text-primary transition-colors text-sm"
+                  data-testid="link-footer-sustainability"
+                >
+                  Sustainability Policy
+                </Link>
+              </li>
             </ul>
           </div>
 
