@@ -51,7 +51,7 @@ export default function About() {
               About {companyInfo.name}
             </h1>
             <p className="text-white/80 text-lg max-w-2xl mx-auto" data-testid="text-about-subtitle">
-              Your trusted partner for authentic Central Asian adventures since 2014
+              Your trusted partner for authentic Central Asian adventures
             </p>
           </motion.div>
         </div>
@@ -84,13 +84,25 @@ export default function About() {
             </h2>
             <div className="prose prose-lg text-muted-foreground space-y-4" data-testid="text-story-content">
               <p>
-                Founded in 2014, {companyInfo.name} began with a simple dream: to share the wonders of Uzbekistan and Central Asia with the world. What started as a small local tour company has grown into a trusted name in cultural travel.
+                Travel Together was born from experience, vision, and a deep belief in the power of meaningful travel.
               </p>
               <p>
-                Our founders, passionate about their homeland's rich history, saw the untapped potential of the ancient Silk Road cities. They set out to create immersive travel experiences that go beyond typical tourism, offering authentic encounters with local traditions, cuisine, and people.
+                Our journey began with our CEO, who previously served as Head of the Financial Department at the Uzbekistan Tourism Committee. Years spent shaping tourism at a national level provided a rare and comprehensive understanding of the industry — from policy and infrastructure to international market dynamics.
               </p>
               <p>
-                Today, we proudly serve thousands of travelers from around the globe, each journey carefully crafted to create lasting memories. Our team of expert guides, many of whom are historians and cultural specialists, bring the stories of the Silk Road to life.
+                That experience inspired a clear idea: to build a travel company that goes beyond standard itineraries and delivers journeys with purpose, precision, and authenticity.
+              </p>
+              <p>
+                With this vision, Travel Together was established as a destination management company designed to raise the standard of travel in Central Asia. A dedicated team of passionate, forward-thinking professionals came together — specialists who genuinely love tourism and care deeply about every guest.
+              </p>
+              <p>
+                Over the past two years, even while working largely behind the scenes, our team has achieved strong results through trusted partnerships and satisfied travelers across international markets.
+              </p>
+              <p>
+                Today, we proudly operate as an inbound travel agency and DMC, crafting journeys that feel personal, seamless, and unforgettable.
+              </p>
+              <p className="font-medium text-foreground italic">
+                Travel Together is not just about where you go — it's about how you experience it.
               </p>
             </div>
           </div>
