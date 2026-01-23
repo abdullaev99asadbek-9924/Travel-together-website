@@ -1,0 +1,125 @@
+INTEGRATE EMAILJS WITH OUR INQUIRY FORM - Complete Implementation
+
+Replace the current Formspree integration with EmailJS.
+
+MY EMAILJS CREDENTIALS (REPLACE THESE WITH YOUR ACTUAL VALUES):
+- Public Key: [PASTE YOUR PUBLIC KEY HERE]
+- Service ID: [PASTE YOUR SERVICE ID HERE]
+- Template ID 1 (to company): [PASTE TEMPLATE 1 ID HERE]
+- Template ID 2 (auto-reply): [PASTE TEMPLATE 2 ID HERE]
+
+REQUIREMENTS:
+
+1. REMOVE ALL FORMSPREE CODE
+   - Remove any Formspree action URLs
+   - Remove Formspree-specific code
+   - Clean up any old form submission logic
+
+2. ADD EMAILJS LIBRARY
+   - Add this script to the HTML <head> section:
+   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+3. INITIALIZE EMAILJS
+   - Add initialization code with my Public Key:
+   <script>
+   emailjs.init('[YOUR_PUBLIC_KEY]');
+   </script>
+
+4. ADD HIDDEN FIELDS TO THE INQUIRY FORM
+   Add these hidden input fields to track inquiry source and tour information:
+   - <input type="hidden" name="inquiry_source" id="inquiry_source" value="">
+   - <input type="hidden" name="tour_name" id="tour_name" value="">
+   - <input type="hidden" name="tour_id" id="tour_id" value="">
+
+5. SET HIDDEN FIELD VALUES BASED ON PAGE/SOURCE
+   When form is accessed from different pages, set the hidden fields:
+   
+   FROM TOUR PAGE (when user clicks "Inquire" on a tour):
+   - inquiry_source = "Tour Inquiry"
+   - tour_name = [the specific tour name they clicked]
+   - tour_id = [the tour's ID]
+   
+   FROM CONTACT PAGE:
+   - inquiry_source = "Contact Form"
+   - tour_name = "" (empty)
+   - tour_id = "" (empty)
+   
+   FROM B2B PARTNERSHIP PAGE:
+   - inquiry_source = "B2B Partnership Inquiry"
+   - tour_name = "" (empty)
+   - tour_id = "" (empty)
+   
+   FROM GENERAL INQUIRY PAGE:
+   - inquiry_source = "General Inquiry"
+   - tour_name = "" (empty)
+   - tour_id = "" (empty)
+
+6. MAP FORM FIELDS TO EMAILJS TEMPLATE VARIABLES
+   Make sure form field names match the EmailJS template variables:
+   
+   Form Field Name → EmailJS Variable Name:
+   - Customer name field → from_name
+   - Customer email field → reply_to
+   - WhatsApp number field → whatsapp
+   - Departure date field → departure_date
+   - Return date field → return_date
+   - Destinations checkboxes → destinations (combine into comma-separated string)
+   - Number of travelers field → travelers
+   - Trip type field → trip_type
+   - Budget range field → budget
+   - Accommodation field → accommodation
+   - Special requests/message field → message
+   - Hidden field inquiry_source → inquiry_source
+   - Hidden field tour_name → tour_name
+   - Hidden field tour_id → tour_id
+
+7. FORM SUBMISSION LOGIC
+   When the form is submitted:
+   
+   a) Prevent default form submission
+   b) Show loading indicator (e.g., "Sending...")
+   c) Collect all form data into an object
+   d) Send EMAIL 1 to company using:
+      emailjs.send('[SERVICE_ID]', '[TEMPLATE_1_ID]', formDataObject)
+   e) Send EMAIL 2 auto-reply using:
+      emailjs.send('[SERVICE_ID]', '[TEMPLATE_2_ID]', formDataObject)
+   f) If both emails send successfully:
+      - Hide loading indicator
+      - Show success message: "✓ Thank you! Your inquiry has been sent. Please check your email for confirmation."
+      - Clear/reset the form
+   g) If error occurs:
+      - Hide loading indicator
+      - Show error message: "✗ Sorry, something went wrong. Please try again or contact us directly at uztraveltogether@gmail.com"
+      - Log error to console for debugging
+
+8. ERROR HANDLING
+   - Wrap email sending in try-catch blocks
+   - Handle network errors gracefully
+   - Validate form fields before sending
+   - Show clear error messages to users
+
+9. KEEP EXISTING DESIGN
+   - Maintain all current form styling
+   - Keep the form layout exactly as it is
+   - Ensure responsive design works on all devices
+   - Don't change colors, fonts, or visual appearance
+
+10. TEST ALL SCENARIOS
+    Make sure the form works correctly when accessed from:
+    - Tour pages (with tour name and ID)
+    - Contact page (no tour info)
+    - B2B page
+    - General inquiry page
+
+IMPORTANT NOTES:
+- Use the Service ID for BOTH email sends (Template 1 and Template 2 use the same Service)
+- The form should send TWO emails every time: one to company, one auto-reply to customer
+- Hidden fields must be set BEFORE form submission
+- If destinations are checkboxes, combine selected values into a comma-separated string
+- Test that emails arrive at: uztraveltogether@gmail.com
+- Test that customers receive auto-reply at their email address
+- Company email: uztraveltogether@gmail.com
+- WhatsApp: +998 95 867 4444
+- Website: www.uztraveltogether.com
+
+After implementation, I need to test the form from all pages to ensure hidden fields work correctly and both emails are sent.

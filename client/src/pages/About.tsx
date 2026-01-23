@@ -180,9 +180,13 @@ export default function About() {
             >
               <Card className="text-center hover-elevate" data-testid={`card-team-${index}`}>
                 <CardContent className="p-6">
-                  <Avatar className="h-24 w-24 mx-auto mb-4 border-2 border-primary/20">
-                    <AvatarImage src={member.image} alt={member.name} />
-                    <AvatarFallback>{member.name.charAt(0)}</AvatarFallback>
+                  <Avatar className="h-32 w-32 mx-auto mb-4 border-2 border-primary/20">
+                    <AvatarImage 
+                      src={member.image} 
+                      alt={member.name} 
+                      className="object-cover object-top"
+                    />
+                    <AvatarFallback className="text-2xl">{member.name.charAt(0)}</AvatarFallback>
                   </Avatar>
                   <h3 className="font-semibold text-lg text-foreground">{member.name}</h3>
                   <p className="text-muted-foreground text-sm">{member.role}</p>

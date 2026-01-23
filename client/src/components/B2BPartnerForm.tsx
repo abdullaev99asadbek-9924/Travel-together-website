@@ -5,12 +5,21 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Send, Handshake, Globe, Users, BadgePercent } from 'lucide-react';
+import { Checkbox } from '@/components/ui/checkbox';
+import { Send, Handshake, Globe, Users, BadgePercent, Loader2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { companyInfo } from '@/data/mockData';
+import { Link } from 'wouter';
+import emailjs from '@emailjs/browser';
+
+const EMAILJS_SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID || 'service_m8zuybs';
+const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || 'template_zf2jxuv';
+const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || '_Df__WyAEP7wGiang';
 
 export default function B2BPartnerForm() {
   const { toast } = useToast();
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [consentChecked, setConsentChecked] = useState(false);
   const [formData, setFormData] = useState({
     companyName: '',
     contactName: '',
@@ -21,22 +30,60 @@ export default function B2BPartnerForm() {
     message: ''
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log('B2B form submitted:', formData);
-    toast({
-      title: 'Partnership Request Sent!',
-      description: `Our ${companyInfo.name} B2B team will review your application and contact you within 48 hours.`,
-    });
-    setFormData({
-      companyName: '',
-      contactName: '',
-      email: '',
-      phone: '',
-      website: '',
-      partnerType: '',
-      message: ''
-    });
+    
+    if (!consentChecked) {
+      toast({
+        title: 'Consent Required',
+        description: 'Please agree to the Privacy Policy and Terms of Service to proceed.',
+        variant: 'destructive'
+      });
+      return;
+    }
+
+    setIsSubmitting(true);
+
+    const templateParams = {
+      from_name: formData.contactName,
+      reply_to: formData.email,
+      company_name: formData.companyName,
+      whatsapp: formData.phone || 'Not provided',
+      website: formData.website || 'Not provided',
+      partner_type: formData.partnerType || 'Not specified',
+      message: formData.message || 'No additional message',
+      inquiry_source: 'B2B Partnership Inquiry',
+      tour_name: '',
+      tour_id: ''
+    };
+
+    try {
+      await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams, EMAILJS_PUBLIC_KEY);
+      
+      toast({
+        title: 'Partnership Request Sent!',
+        description: `Our ${companyInfo.name} B2B team will review your application and contact you within 48 hours.`,
+      });
+      setFormData({
+        companyName: '',
+        contactName: '',
+        email: '',
+        phone: '',
+        website: '',
+        partnerType: '',
+        message: ''
+      });
+      setConsentChecked(false);
+    } catch (error) {
+      console.error('EmailJS error:', error);
+      toast({
+        title: 'Submission Failed',
+        description: 'There was an error sending your request. Please try again or contact us directly at uztraveltogether@gmail.com',
+        variant: 'destructive'
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const benefits = [
@@ -178,9 +225,41 @@ export default function B2BPartnerForm() {
               />
             </div>
 
-            <Button type="submit" className="w-full" data-testid="button-submit-partnership">
-              <Send className="h-4 w-4 mr-2" />
-              Submit Application
+            <div className="flex items-start space-x-3 py-2">
+              <Checkbox
+                id="b2b-consent"
+                checked={consentChecked}
+                onCheckedChange={(checked) => setConsentChecked(checked as boolean)}
+                data-testid="checkbox-b2b-consent"
+              />
+              <label
+                htmlFor="b2b-consent"
+                className="text-sm text-muted-foreground leading-relaxed cursor-pointer"
+              >
+                I agree to the{' '}
+                <Link href="/privacy-policy" className="text-foreground underline hover:text-foreground/80">
+                  Privacy Policy
+                </Link>{' '}
+                and{' '}
+                <Link href="/terms-of-service" className="text-foreground underline hover:text-foreground/80">
+                  Terms of Service
+                </Link>
+                . I consent to Travel Together processing my data to respond to my inquiry.
+              </label>
+            </div>
+
+            <Button type="submit" className="w-full" disabled={isSubmitting} data-testid="button-submit-partnership">
+              {isSubmitting ? (
+                <>
+                  <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                  Sending...
+                </>
+              ) : (
+                <>
+                  <Send className="h-4 w-4 mr-2" />
+                  Submit Application
+                </>
+              )}
             </Button>
           </form>
         </CardContent>

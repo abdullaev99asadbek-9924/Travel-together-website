@@ -236,7 +236,7 @@ export default function TermsOfService() {
             <h2 className="text-2xl font-semibold text-foreground mb-4">16. Contact Information</h2>
             <p className="text-muted-foreground leading-relaxed">
               For questions regarding these Website Terms & Conditions:<br />
-              Email: abdullaev99asadbek@gmail.com
+              Email: uztraveltogether@gmail.com
             </p>
           </section>
         </div>

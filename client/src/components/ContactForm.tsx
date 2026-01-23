@@ -5,15 +5,21 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Checkbox } from '@/components/ui/checkbox';
 import { Send, Mail, Phone, MapPin, Clock, Loader2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { companyInfo } from '@/data/mockData';
+import { Link } from 'wouter';
+import emailjs from '@emailjs/browser';
 
-const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mnjpapjo';
+const EMAILJS_SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID || 'service_m8zuybs';
+const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || 'template_zf2jxuv';
+const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || '_Df__WyAEP7wGiang';
 
 export default function ContactForm() {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [consentChecked, setConsentChecked] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -23,40 +29,42 @@ export default function ContactForm() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    
+    if (!consentChecked) {
+      toast({
+        title: 'Consent Required',
+        description: 'Please agree to the Privacy Policy and Terms of Service to proceed.',
+        variant: 'destructive'
+      });
+      return;
+    }
+
     setIsSubmitting(true);
 
-    const formPayload = {
-      _subject: `Contact Form: ${formData.subject || 'General Inquiry'}`,
-      form_type: 'Contact Form',
-      full_name: formData.name,
-      email: formData.email,
+    const templateParams = {
+      from_name: formData.name,
+      reply_to: formData.email,
       subject: formData.subject || 'General Inquiry',
-      message: formData.message
+      message: formData.message,
+      inquiry_source: 'Contact Form',
+      tour_name: '',
+      tour_id: ''
     };
 
     try {
-      const response = await fetch(FORMSPREE_ENDPOINT, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
-        },
-        body: JSON.stringify(formPayload)
+      await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams, EMAILJS_PUBLIC_KEY);
+      
+      toast({
+        title: 'Message Sent!',
+        description: `Thank you for contacting ${companyInfo.name}. We will respond within 24 hours.`,
       });
-
-      if (response.ok) {
-        toast({
-          title: 'Message Sent!',
-          description: `Thank you for contacting ${companyInfo.name}. We will respond within 24 hours.`,
-        });
-        setFormData({ name: '', email: '', subject: '', message: '' });
-      } else {
-        throw new Error('Form submission failed');
-      }
+      setFormData({ name: '', email: '', subject: '', message: '' });
+      setConsentChecked(false);
     } catch (error) {
+      console.error('EmailJS error:', error);
       toast({
         title: 'Submission Failed',
-        description: 'There was an error sending your message. Please try again or contact us directly.',
+        description: 'There was an error sending your message. Please try again or contact us directly at uztraveltogether@gmail.com',
         variant: 'destructive'
       });
     } finally {
@@ -131,6 +139,29 @@ export default function ContactForm() {
                 required
                 data-testid="textarea-contact-message"
               />
+            </div>
+
+            <div className="flex items-start space-x-3 py-2">
+              <Checkbox
+                id="contact-consent"
+                checked={consentChecked}
+                onCheckedChange={(checked) => setConsentChecked(checked as boolean)}
+                data-testid="checkbox-contact-consent"
+              />
+              <label
+                htmlFor="contact-consent"
+                className="text-sm text-muted-foreground leading-relaxed cursor-pointer"
+              >
+                I agree to the{' '}
+                <Link href="/privacy-policy" className="text-foreground underline hover:text-foreground/80">
+                  Privacy Policy
+                </Link>{' '}
+                and{' '}
+                <Link href="/terms-of-service" className="text-foreground underline hover:text-foreground/80">
+                  Terms of Service
+                </Link>
+                . I consent to Travel Together processing my data to respond to my inquiry.
+              </label>
             </div>
 
             <Button type="submit" className="w-full" disabled={isSubmitting} data-testid="button-send-message">

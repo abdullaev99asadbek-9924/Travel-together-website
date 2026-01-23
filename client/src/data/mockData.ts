@@ -266,7 +266,7 @@ export const companyInfo = {
   },
   contact: {
     phone: '+998 95 867 4444',
-    email: 'abdullaev99asadbek@gmail.com',
+    email: 'uztraveltogether@gmail.com',
     whatsapp: '+998958674444',
     address: 'Tashkent, Uzbekistan'
   }
@@ -842,11 +842,6 @@ Whether this is your first visit to Uzbekistan or a long-awaited dream, this Sil
   },
   'UZB-C-10D-002': {
     id: 'UZB-C-10D-002',
-    overviewImage: { 
-      src: '/attached_assets/Screenshot_2025-12-26_at_21.43.44_1767776494608.png', 
-      alt: 'Samarkand Islamic Center at twilight with reflection', 
-      city: 'Samarkand' 
-    },
     fullDescription: `Discover the Silk Road not only through its monuments, but through the hands, stories, and traditions that still keep it alive today.
 
 Living Silk Road: Crafts, Culture & Ancient Cities is an in-depth cultural journey designed for travelers who seek authenticity, creativity, and meaningful human connection. This experience takes you beyond famous landmarks into the heart of Uzbekistan's artisan communities, where centuries-old crafts are still practiced with pride and passion.
@@ -1064,11 +1059,6 @@ Thoughtfully paced with late-morning sightseeing starts and comfortable travel d
   },
   'UZB-A-10D-003': {
     id: 'UZB-A-10D-003',
-    overviewImage: { 
-      src: '/attached_assets/Screenshot_2025-12-26_at_21.46.53_1767776501783.png', 
-      alt: 'Grand white mosque with turquoise domes and minarets', 
-      city: 'Tashkent' 
-    },
     fullDescription: `This extraordinary journey reveals a lesser-known, deeply moving side of Uzbekistan — where legendary Silk Road cities meet vast deserts, disappearing seas, and resilient cultures shaped by nature and history.
 
 The Uzbekistan & Aral Sea Discovery Journey is designed for travelers who seek more than classical sightseeing. It combines the grandeur of UNESCO-listed cities with remote landscapes and powerful human stories, offering insight into both the past glories and modern realities of Central Asia.
