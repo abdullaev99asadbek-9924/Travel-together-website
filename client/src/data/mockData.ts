@@ -148,10 +148,10 @@ export interface StanTour {
 export const stanTours: StanTour[] = [
   {
     id: 'CA-N-12D-004',
-    name: 'Central Asia Silk Road & Nomadic Heritage Tour',
+    name: '12-Day Central Asia Silk Road and Nomadic Heritage Tour',
     countries: ['Uzbekistan', 'Kazakhstan', 'Kyrgyzstan'],
     duration: '12 days',
-    price: 2499,
+    price: 2490,
     description: 'This immersive journey invites you to experience Central Asia at the crossroads of empires, cultures, and nomadic traditions. From the grand Silk Road cities to the open landscapes and living traditions of the steppe and mountains.',
     highlights: ['UNESCO Silk Road Cities', 'Charyn Canyon', 'Issyk-Kul Yurt Stay', 'Eagle Hunting Demo'],
     image: tour3StanCardImage
@@ -230,6 +230,8 @@ export interface Tour {
   highlights: string[];
   type?: 'Private' | 'Group' | 'MICE' | 'Pilgrimage';
   featured?: boolean;
+  groupSize?: string;
+  priceNote?: string;
 }
 
 export interface Testimonial {
@@ -260,7 +262,7 @@ export const companyInfo = {
     uniqueTours: 28,
     happyTravelers: '2300+',
     averageRating: 4.8,
-    yearsExperience: 10
+    yearsExperience: 3
   },
   contact: {
     phone: '+998 95 867 4444',
@@ -433,82 +435,96 @@ export const tours: Tour[] = [
     image: tour1CardImage,
     description: 'Experience the legendary Silk Road cities on this comprehensive journey through Uzbekistan\'s most iconic destinations.',
     duration: '8 days',
-    price: 1599,
+    price: 1350,
     route: 'Tashkent – Khiva – Bukhara – Samarkand – Tashkent',
     highlights: ['Rest day on arrival', 'Comfortable pace', 'Authentic experiences', 'Local cuisine'],
     type: 'Group',
-    featured: true
+    featured: true,
+    groupSize: '1-20 (can be more on request)',
+    priceNote: 'For groups of 1-5 travelers, prices may vary. Please leave an inquiry.'
   },
   {
     id: 'UZB-C-10D-002',
-    name: '10-Day Uzbekistan Cultural & Craft Heritage Journey',
+    name: '10-Day Uzbekistan Cultural and Craft Heritage Journey',
     image: tour2CardImage,
     description: 'Discover the rich artisan traditions of Uzbekistan, from silk weaving to ceramics, across the Fergana Valley and ancient cities.',
     duration: '10 days',
-    price: 1999,
+    price: 1550,
     route: 'Tashkent – Fergana Valley – Samarkand – Bukhara – Khiva – Tashkent',
     highlights: ['Artisan workshops', 'Silk & ceramics', 'UNESCO heritage', 'Master craftsmen'],
     type: 'Group',
-    featured: true
+    featured: true,
+    groupSize: '1-20 (can be more on request)',
+    priceNote: 'For groups of 1-5 travelers, prices may vary. Please leave an inquiry.'
   },
   {
     id: 'UZB-A-10D-003',
-    name: '10-Day Uzbekistan & Aral Sea Discovery Journey',
+    name: '10-Day Uzbekistan and Aral Sea Discovery Journey',
     image: aralSeaImage,
     description: 'Journey from ancient cities to the dramatic Aral Sea, experiencing UNESCO heritage, desert landscapes, and cultural encounters.',
     duration: '10 days',
-    price: 2199,
+    price: 1590,
     route: 'Tashkent – Nukus – Aral Sea – Khiva – Bukhara – Aydarkul – Samarkand – Tashkent',
     highlights: ['UNESCO heritage', 'Desert landscapes', 'Cultural encounters', 'Ship graveyard'],
     type: 'Group',
-    featured: true
+    featured: true,
+    groupSize: '1-20 (can be more on request)',
+    priceNote: 'For groups of 1-5 travelers, prices may vary. Please leave an inquiry.'
   },
   {
     id: 'UZB-Z-4D-005',
-    name: 'Ziyarat of the Great Scholars',
+    name: '4-Day Ziyarat of the Great Scholars',
     image: samarkandGuriAmirImage,
     description: 'A spiritual pilgrimage journey through Uzbekistan\'s sacred cities, visiting the tombs and shrines of great Islamic scholars.',
     duration: '4 days',
-    price: 899,
+    price: 480,
     route: 'Uzbekistan\'s Sacred Cities Pilgrimage Journey',
     highlights: ['Spiritual heritage', 'Reflection', 'Knowledge', 'Sacred sites'],
     type: 'Pilgrimage',
-    featured: true
+    featured: true,
+    groupSize: '1-20 (can be more on request)',
+    priceNote: 'For groups of 1-5 travelers, prices may vary. Please leave an inquiry.'
   },
   {
     id: 'CA-G-14D-007',
-    name: 'Grand Central Asia',
+    name: '14-Day Grand Central Asia',
     image: tashkentImage,
     description: 'The ultimate Central Asia adventure covering Uzbekistan, Turkmenistan, Kazakhstan, and Kyrgyzstan.',
     duration: '14 days',
-    price: 4999,
+    price: 4870,
     route: 'Tashkent – All Central Asia Highlights – Tashkent',
     highlights: ['4 Countries', 'All Major Cities', 'UNESCO Sites', 'Cultural Immersion'],
-    type: 'MICE'
+    type: 'MICE',
+    groupSize: '1-20 (can be more on request)',
+    priceNote: 'For groups of 1-5 travelers, prices may vary. Please leave an inquiry.'
   },
   {
     id: 'CA-N-12D-004',
-    name: 'Central Asia Silk Road & Nomadic Heritage Tour',
+    name: '12-Day Central Asia Silk Road and Nomadic Heritage Tour',
     image: tour3StanCardImage,
     description: 'Experience Central Asia at the crossroads of empires, cultures, and nomadic traditions across three remarkable countries.',
     duration: '12 days',
-    price: 2499,
+    price: 2490,
     route: 'Uzbekistan – Kazakhstan – Kyrgyzstan',
     highlights: ['3 Countries', 'Charyn Canyon', 'Yurt Stay', 'Eagle Hunting'],
     type: 'Group',
-    featured: true
+    featured: true,
+    groupSize: '1-20 (can be more on request)',
+    priceNote: 'For groups of 1-5 travelers, prices may vary. Please leave an inquiry.'
   },
   {
     id: 'UZB-SB-7D-006',
-    name: 'Uzbekistan Silk Road & Beautiful Mountains',
+    name: '7-Day Uzbekistan Silk Road and Beautiful Mountains',
     image: samarkandSherdorImage,
     description: 'This journey offers a perfect introduction to Uzbekistan, combining legendary Silk Road cities with breathtaking mountain landscapes. Travel through Tashkent, Samarkand, and Bukhara, enriched by a visit to the Chimgan Mountains and Charvak Lake.',
     duration: '7 days',
-    price: 1299,
+    price: 1290,
     route: 'Tashkent – Samarkand – Bukhara – Chimgan Mountains',
     highlights: ['UNESCO Heritage Sites', 'Registan Square', 'Chimgan Mountains', 'Charvak Lake', 'Gijduvan Ceramics'],
     type: 'Group',
-    featured: true
+    featured: true,
+    groupSize: '1-20 (can be more on request)',
+    priceNote: 'For groups of 1-5 travelers, prices may vary. Please leave an inquiry.'
   }
 ];
 

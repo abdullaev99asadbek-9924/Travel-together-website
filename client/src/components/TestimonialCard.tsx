@@ -1,5 +1,4 @@
 import { Card, CardContent } from '@/components/ui/card';
-import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 import { Star, Quote } from 'lucide-react';
 import type { Testimonial } from '@/data/mockData';
 
@@ -19,10 +18,11 @@ export default function TestimonialCard({ testimonial }: TestimonialCardProps) {
           {testimonial.comment}
         </p>
         <div className="flex items-center gap-4">
-          <Avatar className="h-12 w-12 border-2 border-primary/20">
-            <AvatarImage src={testimonial.image} alt={testimonial.name} />
-            <AvatarFallback>{testimonial.name.charAt(0)}</AvatarFallback>
-          </Avatar>
+          <div className="h-12 w-12 rounded-full bg-primary/10 flex items-center justify-center border-2 border-primary/20">
+            <span className="text-primary font-semibold text-lg">
+              {testimonial.name.charAt(0)}
+            </span>
+          </div>
           <div className="flex-1">
             <h4
               className="font-semibold text-foreground"

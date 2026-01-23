@@ -10,17 +10,19 @@ import { Target, Eye, Heart, MapPin, Users, Award, Clock } from 'lucide-react';
 import { heroImage, companyInfo } from '@/data/mockData';
 import { motion } from 'framer-motion';
 
-import teamMember1 from '@assets/stock_images/professional_man_por_72f2f550.jpg';
-import teamMember2 from '@assets/stock_images/professional_woman_p_b30e7e36.jpg';
-import teamMember3 from '@assets/stock_images/professional_man_por_aa18cf74.jpg';
+import ceoPhoto from '@assets/IMAGE_2026-01-23_17:58:33_1769177564061.jpg';
+import reservationPhoto from '@assets/IMG_1174_1769177567973.jpg';
+import salesEuUsPhoto from '@assets/IMG_20240615_235547_594_1769177573804.jpg';
+import salesAsiaPhoto from '@assets/IMG_5756_1769177577104.png';
 
 export default function About() {
   const [modalOpen, setModalOpen] = useState(false);
 
   const team = [
-    { name: 'Timur Karimov', role: 'Founder & CEO', image: teamMember1 },
-    { name: 'Dilnoza Usmanova', role: 'Operations Director', image: teamMember2 },
-    { name: 'Bekzod Rashidov', role: 'Lead Tour Guide', image: teamMember3 }
+    { name: 'Bobirjon Mirzahmedov', role: 'CEO', image: ceoPhoto },
+    { name: 'Nadir Shavkatov', role: 'Head of Reservation Department', image: reservationPhoto },
+    { name: 'Asadbek Abdullaev', role: 'Sales Manager - EU and US', image: salesEuUsPhoto },
+    { name: 'Khudoyor Ahmedov', role: 'Sales Manager - Asia and US', image: salesAsiaPhoto }
   ];
 
   const stats = [
@@ -167,7 +169,7 @@ export default function About() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
           {team.map((member, index) => (
             <motion.div
               key={index}
