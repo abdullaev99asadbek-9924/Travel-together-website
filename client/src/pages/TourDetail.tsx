@@ -53,7 +53,7 @@ export default function TourDetail() {
           </Link>
         </main>
         <Footer />
-        <TripInquiryModal open={modalOpen} onOpenChange={setModalOpen} />
+        <TripInquiryModal open={modalOpen} onOpenChange={setModalOpen} tourId={tourId} />
       </div>
     );
   }
@@ -539,7 +539,12 @@ export default function TourDetail() {
 
       <Footer />
       <WhatsAppButton />
-      <TripInquiryModal open={modalOpen} onOpenChange={setModalOpen} />
+      <TripInquiryModal 
+        open={modalOpen} 
+        onOpenChange={setModalOpen} 
+        tourId={tourId}
+        tourName={basicTour.name}
+      />
     </div>
   );
 }

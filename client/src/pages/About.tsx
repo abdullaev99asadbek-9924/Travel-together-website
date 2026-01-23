@@ -10,7 +10,7 @@ import { Target, Eye, Heart, MapPin, Users, Award, Clock } from 'lucide-react';
 import { heroImage, companyInfo } from '@/data/mockData';
 import { motion } from 'framer-motion';
 
-import ceoPhoto from '@assets/IMAGE_2026-01-23_17:58:33_1769177564061.jpg';
+import ceoPhoto from '@assets/ceo-new.jpg';
 import reservationPhoto from '@assets/IMG_1174_1769177567973.jpg';
 import salesEuUsPhoto from '@assets/IMG_20240615_235547_594_1769177573804.jpg';
 import salesAsiaPhoto from '@assets/IMG_5756_1769177577104.png';
