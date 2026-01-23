@@ -41,7 +41,7 @@ waitForPort = 5000
 [userenv]
 
 [userenv.shared]
-VITE_EMAILJS_SERVICE_ID = "service_m8zuybs"
+VITE_EMAILJS_SERVICE_ID = "service_ee1lwui"
 VITE_EMAILJS_TEMPLATE_ID = "template_zf2jxuv"
 VITE_EMAILJS_TEMPLATE_2_ID = "template_5zal9rh"
 VITE_EMAILJS_PUBLIC_KEY = "_Df__WyAEP7wGiang"

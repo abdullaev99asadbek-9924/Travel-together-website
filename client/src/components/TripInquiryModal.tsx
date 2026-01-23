@@ -22,7 +22,7 @@ interface TripInquiryModalProps {
   tourName?: string;
 }
 
-const EMAILJS_SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID || 'service_m8zuybs';
+const EMAILJS_SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID || 'service_ee1lwui';
 const EMAILJS_TEMPLATE_1_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || 'template_zf2jxuv';
 const EMAILJS_TEMPLATE_2_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_2_ID || 'template_5zal9rh';
 const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || '_Df__WyAEP7wGiang';
