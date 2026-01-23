@@ -10,11 +10,8 @@ import { Send, Mail, Phone, MapPin, Clock, Loader2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { companyInfo } from '@/data/mockData';
 import { Link } from 'wouter';
-import emailjs from '@emailjs/browser';
 
-const EMAILJS_SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID || 'service_ee1lwui';
-const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || 'template_zf2jxuv';
-const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || '_Df__WyAEP7wGiang';
+const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xkojzeaq';
 
 export default function ContactForm() {
   const { toast } = useToast();
@@ -41,27 +38,37 @@ export default function ContactForm() {
 
     setIsSubmitting(true);
 
-    const templateParams = {
-      from_name: formData.name,
-      reply_to: formData.email,
+    const formPayload = {
+      form_type: 'Contact Message',
+      full_name: formData.name,
+      email: formData.email,
       subject: formData.subject || 'General Inquiry',
       message: formData.message,
-      inquiry_source: 'Contact Form',
-      tour_name: '',
-      tour_id: ''
+      legal_consent: 'Yes - Agreed to Privacy Policy and Terms of Service'
     };
 
     try {
-      await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams, EMAILJS_PUBLIC_KEY);
-      
-      toast({
-        title: 'Message Sent!',
-        description: `Thank you for contacting ${companyInfo.name}. We will respond within 24 hours.`,
+      const response = await fetch(FORMSPREE_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify(formPayload)
       });
-      setFormData({ name: '', email: '', subject: '', message: '' });
-      setConsentChecked(false);
+
+      if (response.ok) {
+        toast({
+          title: 'Message Sent!',
+          description: `Thank you for contacting ${companyInfo.name}. We will respond within 24 hours.`,
+        });
+        setFormData({ name: '', email: '', subject: '', message: '' });
+        setConsentChecked(false);
+      } else {
+        throw new Error('Form submission failed');
+      }
     } catch (error) {
-      console.error('EmailJS error:', error);
+      console.error('Formspree error:', error);
       toast({
         title: 'Submission Failed',
         description: 'There was an error sending your message. Please try again or contact us directly at uztraveltogether@gmail.com',

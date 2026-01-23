@@ -10,11 +10,8 @@ import { Send, Handshake, Globe, Users, BadgePercent, Loader2 } from 'lucide-rea
 import { useToast } from '@/hooks/use-toast';
 import { companyInfo } from '@/data/mockData';
 import { Link } from 'wouter';
-import emailjs from '@emailjs/browser';
 
-const EMAILJS_SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID || 'service_ee1lwui';
-const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || 'template_zf2jxuv';
-const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || '_Df__WyAEP7wGiang';
+const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xkojzeaq';
 
 export default function B2BPartnerForm() {
   const { toast } = useToast();
@@ -44,38 +41,48 @@ export default function B2BPartnerForm() {
 
     setIsSubmitting(true);
 
-    const templateParams = {
-      from_name: formData.contactName,
-      reply_to: formData.email,
+    const formPayload = {
+      form_type: 'B2B Partnership',
       company_name: formData.companyName,
-      whatsapp: formData.phone || 'Not provided',
+      contact_person: formData.contactName,
+      email: formData.email,
+      phone: formData.phone || 'Not provided',
       website: formData.website || 'Not provided',
       partner_type: formData.partnerType || 'Not specified',
       message: formData.message || 'No additional message',
-      inquiry_source: 'B2B Partnership Inquiry',
-      tour_name: '',
-      tour_id: ''
+      legal_consent: 'Yes - Agreed to Privacy Policy and Terms of Service'
     };
 
     try {
-      await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams, EMAILJS_PUBLIC_KEY);
-      
-      toast({
-        title: 'Partnership Request Sent!',
-        description: `Our ${companyInfo.name} B2B team will review your application and contact you within 48 hours.`,
+      const response = await fetch(FORMSPREE_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify(formPayload)
       });
-      setFormData({
-        companyName: '',
-        contactName: '',
-        email: '',
-        phone: '',
-        website: '',
-        partnerType: '',
-        message: ''
-      });
-      setConsentChecked(false);
+
+      if (response.ok) {
+        toast({
+          title: 'Partnership Request Sent!',
+          description: `Our ${companyInfo.name} B2B team will review your application and contact you within 48 hours.`,
+        });
+        setFormData({
+          companyName: '',
+          contactName: '',
+          email: '',
+          phone: '',
+          website: '',
+          partnerType: '',
+          message: ''
+        });
+        setConsentChecked(false);
+      } else {
+        throw new Error('Form submission failed');
+      }
     } catch (error) {
-      console.error('EmailJS error:', error);
+      console.error('Formspree error:', error);
       toast({
         title: 'Submission Failed',
         description: 'There was an error sending your request. Please try again or contact us directly at uztraveltogether@gmail.com',

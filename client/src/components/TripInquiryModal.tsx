@@ -13,7 +13,6 @@ import { format } from 'date-fns';
 import { useToast } from '@/hooks/use-toast';
 import { destinations, companyInfo } from '@/data/mockData';
 import { Link } from 'wouter';
-import emailjs from '@emailjs/browser';
 
 interface TripInquiryModalProps {
   open: boolean;
@@ -22,10 +21,7 @@ interface TripInquiryModalProps {
   tourName?: string;
 }
 
-const EMAILJS_SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID || 'service_ee1lwui';
-const EMAILJS_TEMPLATE_1_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || 'template_zf2jxuv';
-const EMAILJS_TEMPLATE_2_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_2_ID || 'template_5zal9rh';
-const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || '_Df__WyAEP7wGiang';
+const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xkojzeaq';
 
 export default function TripInquiryModal({ open, onOpenChange, tourId, tourName }: TripInquiryModalProps) {
   const { toast } = useToast();
@@ -73,53 +69,59 @@ export default function TripInquiryModal({ open, onOpenChange, tourId, tourName 
       .map(d => d.name)
       .join(', ');
 
-    const templateParams = {
-      from_name: formData.name,
-      reply_to: formData.email,
-      whatsapp: formData.phone || 'Not provided',
-      destinations: selectedDestinations || 'Not specified',
+    const formPayload = {
+      form_type: tourId ? 'Tour Inquiry' : 'General Trip Inquiry',
+      tour_id: tourId || 'N/A',
+      tour_name: tourName || 'N/A',
+      full_name: formData.name,
+      email: formData.email,
+      whatsapp_number: formData.phone || 'Not provided',
+      preferred_destinations: selectedDestinations || 'Not specified',
       departure_date: formData.departureDate ? format(formData.departureDate, 'PPP') : 'Not specified',
       return_date: formData.returnDate ? format(formData.returnDate, 'PPP') : 'Not specified',
-      travelers: formData.travelers || 'Not specified',
+      number_of_travelers: formData.travelers || 'Not specified',
       trip_type: formData.tripType || 'Not specified',
-      budget: formData.budget || 'Not specified',
-      accommodation: formData.accommodation || 'Not specified',
+      budget_range: formData.budget || 'Not specified',
+      accommodation_preference: formData.accommodation || 'Not specified',
       message: formData.message || 'No additional message',
-      inquiry_source: tourId ? 'Tour Inquiry' : 'General Inquiry',
-      tour_name: tourName || '',
-      tour_id: tourId || ''
+      legal_consent: 'Yes - Agreed to Privacy Policy, Terms of Use, and Booking Terms'
     };
 
     try {
-      await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_1_ID, templateParams, EMAILJS_PUBLIC_KEY);
-      
-      try {
-        await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_2_ID, templateParams, EMAILJS_PUBLIC_KEY);
-      } catch (autoReplyError) {
-        console.log('Auto-reply email failed, but main inquiry was sent:', autoReplyError);
-      }
+      const response = await fetch(FORMSPREE_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify(formPayload)
+      });
 
-      toast({
-        title: 'Inquiry Sent!',
-        description: `Thank you for choosing ${companyInfo.name}. Our team will contact you within 24 hours. Please check your email for confirmation.`,
-      });
-      onOpenChange(false);
-      setFormData({
-        name: '',
-        email: '',
-        phone: '',
-        destinations: [],
-        departureDate: undefined,
-        returnDate: undefined,
-        travelers: '',
-        budget: '',
-        accommodation: '',
-        tripType: '',
-        message: '',
-        legalConsent: false
-      });
+      if (response.ok) {
+        toast({
+          title: 'Inquiry Sent!',
+          description: `Thank you for choosing ${companyInfo.name}. Our team will contact you within 24 hours.`,
+        });
+        onOpenChange(false);
+        setFormData({
+          name: '',
+          email: '',
+          phone: '',
+          destinations: [],
+          departureDate: undefined,
+          returnDate: undefined,
+          travelers: '',
+          budget: '',
+          accommodation: '',
+          tripType: '',
+          message: '',
+          legalConsent: false
+        });
+      } else {
+        throw new Error('Form submission failed');
+      }
     } catch (error) {
-      console.error('EmailJS error:', error);
+      console.error('Formspree error:', error);
       toast({
         title: 'Submission Failed',
         description: 'There was an error sending your inquiry. Please try again or contact us directly at uztraveltogether@gmail.com',
@@ -372,15 +374,15 @@ export default function TripInquiryModal({ open, onOpenChange, tourId, tourName 
               className="text-sm text-muted-foreground leading-relaxed cursor-pointer"
             >
               I agree to the{' '}
-              <Link href="/privacy-policy" className="text-primary hover:underline" target="_blank">
+              <Link href="/privacy-policy" className="text-foreground underline hover:text-foreground/80">
                 Privacy Policy
               </Link>
               ,{' '}
-              <Link href="/terms-of-service" className="text-primary hover:underline" target="_blank">
+              <Link href="/terms-of-service" className="text-foreground underline hover:text-foreground/80">
                 Terms of Use
               </Link>
               , and{' '}
-              <Link href="/booking-terms" className="text-primary hover:underline" target="_blank">
+              <Link href="/booking-terms" className="text-foreground underline hover:text-foreground/80">
                 Booking Terms & Conditions
               </Link>
               . *
