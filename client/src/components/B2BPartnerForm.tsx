@@ -27,7 +27,7 @@ export default function B2BPartnerForm() {
     message: ''
   });
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     
     if (!consentChecked) {
@@ -41,56 +41,49 @@ export default function B2BPartnerForm() {
 
     setIsSubmitting(true);
 
-    const formPayload = {
-      form_type: 'B2B Partnership',
-      company_name: formData.companyName,
-      contact_person: formData.contactName,
-      email: formData.email,
-      phone: formData.phone || 'Not provided',
-      website: formData.website || 'Not provided',
-      partner_type: formData.partnerType || 'Not specified',
-      message: formData.message || 'No additional message',
-      legal_consent: 'Yes - Agreed to Privacy Policy and Terms of Service'
-    };
+    const form = e.target as HTMLFormElement;
+    const formDataObj = new FormData(form);
+    formDataObj.append('form_type', 'B2B Partnership');
+    formDataObj.append('legal_consent', 'Yes - Agreed to Privacy Policy and Terms of Service');
 
-    try {
-      const response = await fetch(FORMSPREE_ENDPOINT, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
-        },
-        body: JSON.stringify(formPayload)
-      });
-
-      if (response.ok) {
-        toast({
-          title: 'Partnership Request Sent!',
-          description: `Our ${companyInfo.name} B2B team will review your application and contact you within 48 hours.`,
-        });
-        setFormData({
-          companyName: '',
-          contactName: '',
-          email: '',
-          phone: '',
-          website: '',
-          partnerType: '',
-          message: ''
-        });
-        setConsentChecked(false);
-      } else {
-        throw new Error('Form submission failed');
+    fetch(FORMSPREE_ENDPOINT, {
+      method: 'POST',
+      body: formDataObj,
+      headers: {
+        'Accept': 'application/json'
       }
-    } catch (error) {
-      console.error('Formspree error:', error);
-      toast({
-        title: 'Submission Failed',
-        description: 'There was an error sending your request. Please try again or contact us directly at uztraveltogether@gmail.com',
-        variant: 'destructive'
+    })
+      .then(response => {
+        if (response.ok) {
+          toast({
+            title: 'Partnership Request Sent!',
+            description: `Our ${companyInfo.name} B2B team will review your application and contact you within 48 hours.`,
+          });
+          setFormData({
+            companyName: '',
+            contactName: '',
+            email: '',
+            phone: '',
+            website: '',
+            partnerType: '',
+            message: ''
+          });
+          setConsentChecked(false);
+        } else {
+          throw new Error('Form submission failed');
+        }
+      })
+      .catch(error => {
+        console.error('Formspree error:', error);
+        toast({
+          title: 'Submission Failed',
+          description: 'There was an error sending your request. Please try again or contact us directly at uztraveltogether@gmail.com',
+          variant: 'destructive'
+        });
+      })
+      .finally(() => {
+        setIsSubmitting(false);
       });
-    } finally {
-      setIsSubmitting(false);
-    }
   };
 
   const benefits = [
@@ -143,6 +136,7 @@ export default function B2BPartnerForm() {
                 <Label htmlFor="company-name">Company Name *</Label>
                 <Input
                   id="company-name"
+                  name="company_name"
                   placeholder="Your Company"
                   value={formData.companyName}
                   onChange={(e) => setFormData({ ...formData, companyName: e.target.value })}
@@ -154,6 +148,7 @@ export default function B2BPartnerForm() {
                 <Label htmlFor="contact-name">Contact Person *</Label>
                 <Input
                   id="contact-name"
+                  name="contact_person"
                   placeholder="John Smith"
                   value={formData.contactName}
                   onChange={(e) => setFormData({ ...formData, contactName: e.target.value })}
@@ -168,6 +163,7 @@ export default function B2BPartnerForm() {
                 <Label htmlFor="b2b-email">Email *</Label>
                 <Input
                   id="b2b-email"
+                  name="email"
                   type="email"
                   placeholder="partner@company.com"
                   value={formData.email}
@@ -180,6 +176,7 @@ export default function B2BPartnerForm() {
                 <Label htmlFor="b2b-phone">Phone</Label>
                 <Input
                   id="b2b-phone"
+                  name="phone"
                   type="tel"
                   placeholder="+1 234 567 8900"
                   value={formData.phone}
@@ -194,6 +191,7 @@ export default function B2BPartnerForm() {
                 <Label htmlFor="website">Website</Label>
                 <Input
                   id="website"
+                  name="website"
                   placeholder="https://yourcompany.com"
                   value={formData.website}
                   onChange={(e) => setFormData({ ...formData, website: e.target.value })}
@@ -203,6 +201,7 @@ export default function B2BPartnerForm() {
               <div className="space-y-2">
                 <Label htmlFor="partner-type">Partner Type</Label>
                 <Select
+                  name="partner_type"
                   value={formData.partnerType}
                   onValueChange={(value) => setFormData({ ...formData, partnerType: value })}
                 >
@@ -210,11 +209,11 @@ export default function B2BPartnerForm() {
                     <SelectValue placeholder="Select type" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="travel-agency">Travel Agency</SelectItem>
-                    <SelectItem value="tour-operator">Tour Operator</SelectItem>
-                    <SelectItem value="ota">Online Travel Agency (OTA)</SelectItem>
-                    <SelectItem value="dmc">DMC</SelectItem>
-                    <SelectItem value="other">Other</SelectItem>
+                    <SelectItem value="Travel Agency">Travel Agency</SelectItem>
+                    <SelectItem value="Tour Operator">Tour Operator</SelectItem>
+                    <SelectItem value="Online Travel Agency (OTA)">Online Travel Agency (OTA)</SelectItem>
+                    <SelectItem value="DMC">DMC</SelectItem>
+                    <SelectItem value="Other">Other</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
@@ -224,6 +223,7 @@ export default function B2BPartnerForm() {
               <Label htmlFor="b2b-message">Tell Us About Your Business</Label>
               <Textarea
                 id="b2b-message"
+                name="message"
                 placeholder="Describe your company, target markets, and how you would like to partner with us..."
                 value={formData.message}
                 onChange={(e) => setFormData({ ...formData, message: e.target.value })}

@@ -24,7 +24,7 @@ export default function ContactForm() {
     message: ''
   });
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     
     if (!consentChecked) {
@@ -38,45 +38,41 @@ export default function ContactForm() {
 
     setIsSubmitting(true);
 
-    const formPayload = {
-      form_type: 'Contact Message',
-      full_name: formData.name,
-      email: formData.email,
-      subject: formData.subject || 'General Inquiry',
-      message: formData.message,
-      legal_consent: 'Yes - Agreed to Privacy Policy and Terms of Service'
-    };
+    const form = e.target as HTMLFormElement;
+    const formDataObj = new FormData(form);
+    formDataObj.append('form_type', 'Contact Message');
+    formDataObj.append('legal_consent', 'Yes - Agreed to Privacy Policy and Terms of Service');
 
-    try {
-      const response = await fetch(FORMSPREE_ENDPOINT, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
-        },
-        body: JSON.stringify(formPayload)
-      });
-
-      if (response.ok) {
-        toast({
-          title: 'Message Sent!',
-          description: `Thank you for contacting ${companyInfo.name}. We will respond within 24 hours.`,
-        });
-        setFormData({ name: '', email: '', subject: '', message: '' });
-        setConsentChecked(false);
-      } else {
-        throw new Error('Form submission failed');
+    fetch(FORMSPREE_ENDPOINT, {
+      method: 'POST',
+      body: formDataObj,
+      headers: {
+        'Accept': 'application/json'
       }
-    } catch (error) {
-      console.error('Formspree error:', error);
-      toast({
-        title: 'Submission Failed',
-        description: 'There was an error sending your message. Please try again or contact us directly at uztraveltogether@gmail.com',
-        variant: 'destructive'
+    })
+      .then(response => {
+        if (response.ok) {
+          toast({
+            title: 'Message Sent!',
+            description: `Thank you for contacting ${companyInfo.name}. We will respond within 24 hours.`,
+          });
+          setFormData({ name: '', email: '', subject: '', message: '' });
+          setConsentChecked(false);
+        } else {
+          throw new Error('Form submission failed');
+        }
+      })
+      .catch(error => {
+        console.error('Formspree error:', error);
+        toast({
+          title: 'Submission Failed',
+          description: 'There was an error sending your message. Please try again or contact us directly at uztraveltogether@gmail.com',
+          variant: 'destructive'
+        });
+      })
+      .finally(() => {
+        setIsSubmitting(false);
       });
-    } finally {
-      setIsSubmitting(false);
-    }
   };
 
   return (
@@ -95,6 +91,7 @@ export default function ContactForm() {
                 <Label htmlFor="contact-name">Your Name *</Label>
                 <Input
                   id="contact-name"
+                  name="full_name"
                   placeholder="John Smith"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -106,6 +103,7 @@ export default function ContactForm() {
                 <Label htmlFor="contact-email">Email Address *</Label>
                 <Input
                   id="contact-email"
+                  name="email"
                   type="email"
                   placeholder="john@example.com"
                   value={formData.email}
@@ -119,6 +117,7 @@ export default function ContactForm() {
             <div className="space-y-2">
               <Label htmlFor="contact-subject">Subject</Label>
               <Select
+                name="subject"
                 value={formData.subject}
                 onValueChange={(value) => setFormData({ ...formData, subject: value })}
               >
@@ -126,11 +125,11 @@ export default function ContactForm() {
                   <SelectValue placeholder="Select a subject" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="general">General Inquiry</SelectItem>
-                  <SelectItem value="booking">Tour Booking</SelectItem>
-                  <SelectItem value="custom">Custom Tour Request</SelectItem>
-                  <SelectItem value="partnership">Partnership</SelectItem>
-                  <SelectItem value="feedback">Feedback</SelectItem>
+                  <SelectItem value="General Inquiry">General Inquiry</SelectItem>
+                  <SelectItem value="Tour Booking">Tour Booking</SelectItem>
+                  <SelectItem value="Custom Tour Request">Custom Tour Request</SelectItem>
+                  <SelectItem value="Partnership">Partnership</SelectItem>
+                  <SelectItem value="Feedback">Feedback</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -139,6 +138,7 @@ export default function ContactForm() {
               <Label htmlFor="contact-message">Your Message *</Label>
               <Textarea
                 id="contact-message"
+                name="message"
                 placeholder="How can we help you?"
                 value={formData.message}
                 onChange={(e) => setFormData({ ...formData, message: e.target.value })}

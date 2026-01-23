@@ -50,7 +50,7 @@ export default function TripInquiryModal({ open, onOpenChange, tourId, tourName 
     }));
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     
     if (!formData.legalConsent) {
@@ -69,67 +69,66 @@ export default function TripInquiryModal({ open, onOpenChange, tourId, tourName 
       .map(d => d.name)
       .join(', ');
 
-    const formPayload = {
-      form_type: tourId ? 'Tour Inquiry' : 'General Trip Inquiry',
-      tour_id: tourId || 'N/A',
-      tour_name: tourName || 'N/A',
-      full_name: formData.name,
-      email: formData.email,
-      whatsapp_number: formData.phone || 'Not provided',
-      preferred_destinations: selectedDestinations || 'Not specified',
-      departure_date: formData.departureDate ? format(formData.departureDate, 'PPP') : 'Not specified',
-      return_date: formData.returnDate ? format(formData.returnDate, 'PPP') : 'Not specified',
-      number_of_travelers: formData.travelers || 'Not specified',
-      trip_type: formData.tripType || 'Not specified',
-      budget_range: formData.budget || 'Not specified',
-      accommodation_preference: formData.accommodation || 'Not specified',
-      message: formData.message || 'No additional message',
-      legal_consent: 'Yes - Agreed to Privacy Policy, Terms of Use, and Booking Terms'
-    };
+    const formDataObj = new FormData();
+    formDataObj.append('form_type', tourId ? 'Tour Inquiry' : 'General Trip Inquiry');
+    formDataObj.append('tour_id', tourId || 'N/A');
+    formDataObj.append('tour_name', tourName || 'N/A');
+    formDataObj.append('full_name', formData.name);
+    formDataObj.append('email', formData.email);
+    formDataObj.append('whatsapp_number', formData.phone || 'Not provided');
+    formDataObj.append('preferred_destinations', selectedDestinations || 'Not specified');
+    formDataObj.append('departure_date', formData.departureDate ? format(formData.departureDate, 'PPP') : 'Not specified');
+    formDataObj.append('return_date', formData.returnDate ? format(formData.returnDate, 'PPP') : 'Not specified');
+    formDataObj.append('number_of_travelers', formData.travelers || 'Not specified');
+    formDataObj.append('trip_type', formData.tripType || 'Not specified');
+    formDataObj.append('budget_range', formData.budget || 'Not specified');
+    formDataObj.append('accommodation_preference', formData.accommodation || 'Not specified');
+    formDataObj.append('message', formData.message || 'No additional message');
+    formDataObj.append('legal_consent', 'Yes - Agreed to Privacy Policy, Terms of Use, and Booking Terms');
 
-    try {
-      const response = await fetch(FORMSPREE_ENDPOINT, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
-        },
-        body: JSON.stringify(formPayload)
-      });
-
-      if (response.ok) {
-        toast({
-          title: 'Inquiry Sent!',
-          description: `Thank you for choosing ${companyInfo.name}. Our team will contact you within 24 hours.`,
-        });
-        onOpenChange(false);
-        setFormData({
-          name: '',
-          email: '',
-          phone: '',
-          destinations: [],
-          departureDate: undefined,
-          returnDate: undefined,
-          travelers: '',
-          budget: '',
-          accommodation: '',
-          tripType: '',
-          message: '',
-          legalConsent: false
-        });
-      } else {
-        throw new Error('Form submission failed');
+    fetch(FORMSPREE_ENDPOINT, {
+      method: 'POST',
+      body: formDataObj,
+      headers: {
+        'Accept': 'application/json'
       }
-    } catch (error) {
-      console.error('Formspree error:', error);
-      toast({
-        title: 'Submission Failed',
-        description: 'There was an error sending your inquiry. Please try again or contact us directly at uztraveltogether@gmail.com',
-        variant: 'destructive'
+    })
+      .then(response => {
+        if (response.ok) {
+          toast({
+            title: 'Inquiry Sent!',
+            description: `Thank you for choosing ${companyInfo.name}. Our team will contact you within 24 hours.`,
+          });
+          onOpenChange(false);
+          setFormData({
+            name: '',
+            email: '',
+            phone: '',
+            destinations: [],
+            departureDate: undefined,
+            returnDate: undefined,
+            travelers: '',
+            budget: '',
+            accommodation: '',
+            tripType: '',
+            message: '',
+            legalConsent: false
+          });
+        } else {
+          throw new Error('Form submission failed');
+        }
+      })
+      .catch(error => {
+        console.error('Formspree error:', error);
+        toast({
+          title: 'Submission Failed',
+          description: 'There was an error sending your inquiry. Please try again or contact us directly at uztraveltogether@gmail.com',
+          variant: 'destructive'
+        });
+      })
+      .finally(() => {
+        setIsSubmitting(false);
       });
-    } finally {
-      setIsSubmitting(false);
-    }
   };
 
   return (
